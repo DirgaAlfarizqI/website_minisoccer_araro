@@ -403,7 +403,8 @@
           <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
             <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">Lokasi & Waktu</p>
             <p class="font-semibold text-white">Achilles Minisoccer, Jln. Sunggal</p>
-            <p>Senin, 14 Desember 2026 | 19.00 – 23.00 WIB</p>
+            <p>Fase Grup: Senin, 14 Desember 2026 | 19.00 – 23.00 WIB</p>
+            <p>Semifinal & Final: <strong class="text-[#00E676]">Senin, 21 Desember 2026</strong></p>
           </div>
 
           <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
@@ -643,9 +644,9 @@
     ];
 
     const DEFAULT_KNOCKOUT = {
-      sf1: { id: 'sf1', title: 'Semifinal 1', estTime: '22.00 - 22.10', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
-      sf2: { id: 'sf2', title: 'Semifinal 2', estTime: '22.15 - 22.25', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
-      final: { id: 'final', title: 'GRAND FINAL', estTime: '22.30 - 22.40', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null }
+      sf1: { id: 'sf1', title: 'Semifinal 1', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
+      sf2: { id: 'sf2', title: 'Semifinal 2', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
+      final: { id: 'final', title: 'GRAND FINAL', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null }
     };
 
     // ==========================================
@@ -659,7 +660,7 @@
       // activeTimer tracks the currently running match using real-time Date.now()
       activeTimer: null, // { type: 'group'|'knockout', id: string, startTimestamp: number, targetEndTimestamp: number, paused: boolean, remainingMsWhenPaused: number, startWIB: string, targetEndWIB: string, alerted: boolean }
       activeTab: 'jadwal',
-      matchFilter: 'ALL',
+      matchFilter: 'KO',
       expandedTeams: { A: true }
     };
 
@@ -912,6 +913,7 @@
               ...DEFAULT_KNOCKOUT[key],
               ...k,
               title: cleanTitle || DEFAULT_KNOCKOUT[key].title,
+              estTime: DEFAULT_KNOCKOUT[key].estTime,
               homeScore: sanitizeScore(k.homeScore),
               awayScore: sanitizeScore(k.awayScore),
               finished: !!k.finished,
@@ -1914,9 +1916,9 @@
       const hasB = state.matches.some(m => m.group === 'B' && m.finished);
 
       const sf1Home = hasA ? standA[0].name : 'Juara Grup A';
-      const sf1Away = hasA ? standA[1].name : 'Runner-up Grup A';
+      const sf1Away = hasB ? standB[1].name : 'Runner-up Grup B';
       const sf2Home = hasB ? standB[0].name : 'Juara Grup B';
-      const sf2Away = hasB ? standB[1].name : 'Runner-up Grup B';
+      const sf2Away = hasA ? standA[1].name : 'Runner-up Grup A';
 
       function getWinner(key, h, a) {
         const k = state.knockout[key];
@@ -2438,11 +2440,11 @@
       state.matches.forEach(m => {
         text += `${m.num}. ${m.estTime} | [Grup ${m.group}] ${getTeamLabel(m.home)} vs ${getTeamLabel(m.away)}\n`;
       });
-      text += `\n*FASE GUGUR*\n`;
-      text += `• 22.00 - 22.10 | SEMIFINAL 1 (Juara A vs Runner-up A)\n`;
-      text += `• 22.15 - 22.25 | SEMIFINAL 2 (Juara B vs Runner-up B)\n`;
-      text += `• 22.30 - 22.40 | GRAND FINAL\n`;
-      text += `• 22.40 - 23.00 | Trophy Ceremony & Foto Bersama`;
+      text += `\n*FASE GUGUR (Senin, 21 Desember 2026)*\n`;
+      text += `• SEMIFINAL 1 (Juara A vs Runner-up B)\n`;
+      text += `• SEMIFINAL 2 (Juara B vs Runner-up A)\n`;
+      text += `• GRAND FINAL\n`;
+      text += `• Trophy Ceremony & Foto Bersama`;
       copyText(text, 'Hasil Undian & Jadwal tersalin untuk WA!');
     }
 
@@ -2595,10 +2597,10 @@
 
     function renderJadwalTab() {
       const filters = [
+        { id: 'KO', label: 'Knockout' },
         { id: 'ALL', label: 'Semua' },
         { id: 'A', label: 'Grup A' },
-        { id: 'B', label: 'Grup B' },
-        { id: 'KO', label: 'Knockout' }
+        { id: 'B', label: 'Grup B' }
       ];
 
       let html = `
@@ -2636,47 +2638,41 @@
       if (state.matchFilter === 'KO') {
         const matchups = getKnockoutMatchups();
         html += `
+          <div class="bg-[#121212] border border-[#00E676]/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-[#00E676]">Senin, 21 Des 2026</span>
+            <span class="font-semibold text-neutral-200">Semifinal & Final</span>
+          </div>
           <div class="space-y-3">
             ${renderKnockoutCard('sf1', matchups.sf1)}
             ${renderKnockoutCard('sf2', matchups.sf2)}
             ${renderKnockoutCard('final', matchups.final, true)}
+          </div>
+          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-neutral-400 tabular-nums">21 Des 2026</span>
+            <span class="font-semibold text-[#00E676]">Trophy Ceremony & Foto Bersama</span>
           </div>
         `;
         return html;
       }
 
-      if (state.matchFilter === 'ALL') {
-        html += `
-          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
-            <span class="font-bold text-neutral-400 tabular-nums">19.00 - 19.15</span>
-            <span class="font-semibold text-neutral-200">Pembukaan, Briefing & Rompi</span>
-          </div>
-        `;
-      }
-
+      const historyTitle = state.matchFilter === 'ALL'
+        ? 'History Fase Grup (A & B)'
+        : `History Grup ${state.matchFilter}`;
       const filtered = state.matches.filter(m => state.matchFilter === 'ALL' ? true : m.group === state.matchFilter);
-      html += `<div class="space-y-3">`;
+      const doneCount = filtered.filter(m => m.finished).length;
+
+      html += `
+        <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-bold text-slate-200 truncate">${historyTitle}</span>
+            <span class="text-[10px] font-semibold text-slate-500 shrink-0">• 14 Des 2026</span>
+          </div>
+          <span class="text-[10px] font-extrabold tabular-nums text-[#00E676] shrink-0">${doneCount}/${filtered.length} Selesai</span>
+        </div>
+        <div class="space-y-3">
+      `;
       filtered.forEach(m => { html += renderGroupMatchCard(m); });
       html += `</div>`;
-
-      if (state.matchFilter === 'ALL') {
-        const matchups = getKnockoutMatchups();
-        html += `
-          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
-            <span class="font-bold text-neutral-400 tabular-nums">21.48 - 22.00</span>
-            <span class="font-semibold text-[#00E676]">Rekap Klasemen & Istirahat</span>
-          </div>
-          <div class="space-y-3">
-            ${renderKnockoutCard('sf1', matchups.sf1)}
-            ${renderKnockoutCard('sf2', matchups.sf2)}
-            ${renderKnockoutCard('final', matchups.final, true)}
-          </div>
-          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
-            <span class="font-bold text-neutral-400 tabular-nums">22.40 - 23.00</span>
-            <span class="font-semibold text-[#00E676]">Trophy Ceremony & Foto Bersama</span>
-          </div>
-        `;
-      }
 
       return html;
     }
@@ -2932,7 +2928,7 @@
               <h2 class="text-xs font-black uppercase tracking-wider text-white">Bracket Fase Gugur</h2>
               <p class="text-[10px] text-neutral-500">${isAdmin ? 'Tap kotak match untuk atur skor & timer' : 'Tap kotak match untuk lihat detail skor'}</p>
             </div>
-            <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#00E676]/15 text-[#00E676] border border-[#00E676]/30">Top 4</span>
+            <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#00E676]/15 text-[#00E676] border border-[#00E676]/30">21 Des 2026</span>
           </div>
 
           <div class="grid grid-cols-[1fr_24px_1fr] items-stretch">
@@ -2980,7 +2976,7 @@
             </div>
             <p class="text-[10px] font-black uppercase tracking-widest text-[#00E676]">Champion • Trophy Ceremony</p>
             <h2 class="text-2xl font-black text-white uppercase">${escapeHtml(m.final.winner)}</h2>
-            <p class="text-xs text-neutral-400">Achilles Minisoccer Cup • 14 Des 2026</p>
+            <p class="text-xs text-neutral-400">Achilles Minisoccer Cup • 21 Des 2026</p>
           </div>
         `;
       }
@@ -2997,7 +2993,7 @@
           ${renderKnockoutCard('sf2', m.sf2)}
           ${renderKnockoutCard('final', m.final, true)}
           <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
-            <span class="font-bold text-neutral-400 tabular-nums">22.40 - 23.00</span>
+            <span class="font-bold text-neutral-400 tabular-nums">21 Des 2026</span>
             <span class="font-semibold text-[#00E676]">Trophy Ceremony & Foto Bersama</span>
           </div>
         </div>
