@@ -7,10 +7,10 @@
   <title>Achilles Minisoccer Cup • Real-Time WIB Edition</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet" />
   <script>
     tailwind.config = {
@@ -18,13 +18,13 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
-            stravaBg: '#000000',
-            stravaCard: '#121212',
-            stravaElevated: '#1A1A1A',
-            stravaBorder: '#222222',
+            stravaBg: '#070B0F',
+            stravaCard: '#0F161E',
+            stravaElevated: '#16202B',
+            stravaBorder: '#1E2A38',
             stravaGreen: '#00E676',
             stravaGreenDark: '#00C853',
           },
@@ -33,15 +33,47 @@
     };
   </script>
   <style>
+    :root {
+      color-scheme: dark;
+    }
+
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #000000;
-      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      background-color: #05080C;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(0, 230, 118, 0.14), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 85% 15%, rgba(56, 189, 248, 0.08), transparent 60%);
+      background-attachment: fixed;
+      color: #F8FAFC;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
 
+    .app-shell {
+      background: linear-gradient(180deg, rgba(11, 17, 24, 0.94) 0%, rgba(7, 11, 16, 0.98) 100%);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Unified fresh Midnight-Slate surface overrides for crisp depth */
+    .bg-\[\#121212\] {
+      background-color: rgba(15, 23, 32, 0.88) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .bg-\[\#1A1A1A\] {
+      background-color: rgba(24, 35, 48, 0.85) !important;
+    }
+
+    .border-\[\#222222\] {
+      border-color: rgba(148, 163, 184, 0.14) !important;
+    }
+
+    .divide-\[\#222222\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(148, 163, 184, 0.12) !important;
+    }
+
     .tabular-nums {
+      font-family: 'Inter', system-ui, sans-serif;
       font-variant-numeric: tabular-nums;
     }
 
@@ -51,12 +83,27 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: #000000;
+      background: transparent;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #222222;
+      background: rgba(148, 163, 184, 0.22);
       border-radius: 9999px;
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fade-up 0.22s ease-out both;
     }
 
     @keyframes pulse-live {
@@ -113,42 +160,41 @@
   </style>
 </head>
 
-<body class="bg-black text-white min-h-screen flex justify-center">
+<body class="text-slate-50 min-h-screen flex justify-center">
 
   <!-- Mobile-First App Shell -->
-  <div class="w-full max-w-md min-h-screen bg-black flex flex-col relative pb-24 border-x border-[#222222]">
+  <div class="app-shell w-full max-w-md min-h-screen flex flex-col relative pb-28 border-x border-slate-400/10">
 
     <!-- Top Sticky App Bar with Live WIB Clock -->
     <header
-      class="sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-[#222222] px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+      class="sticky top-0 z-30 bg-[#080D13]/85 backdrop-blur-xl border-b border-slate-400/10 px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
         <div
-          class="w-9 h-9 rounded-xl bg-[#00E676] flex items-center justify-center shadow-[0_0_16px_rgba(0,230,118,0.28)] shrink-0">
-          <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+          class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#00E676] to-teal-400 flex items-center justify-center shadow-[0_6px_20px_rgba(0,230,118,0.3)] shrink-0">
+          <svg class="w-5 h-5 text-[#04110B]" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-black tracking-tight text-white uppercase truncate">Achilles Cup</h1>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-extrabold tracking-tight text-white uppercase truncate">Achilles Cup</h1>
             <span
-              class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#00E676]/15 border border-[#00E676]/40 text-[9px] font-extrabold text-[#00E676] tracking-wider uppercase shrink-0">
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676]/12 border border-[#00E676]/35 text-[9px] font-extrabold text-[#00E676] tracking-wider uppercase shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-[#00E676] live-dot"></span>
               LIVE
             </span>
           </div>
           <!-- Live Real-Time WIB Clock -->
           <div class="flex items-center gap-1.5 mt-0.5">
-            <span id="wib-clock" class="text-[11px] font-extrabold text-[#00E676] tabular-nums tracking-tight">--:--:--
+            <span id="wib-clock" class="text-[11px] font-bold text-[#00E676] tabular-nums tracking-tight">--:--:--
               WIB</span>
-            <span class="text-[10px] text-neutral-500 font-medium truncate">• 14 Des 2026 • 19.00–23.00 • Jln.
-              Sunggal</span>
+            <span class="text-[10px] text-slate-400 font-medium truncate">• 14 Des 2026 • Jln. Sunggal</span>
           </div>
         </div>
       </div>
 
-      <button onclick="openInfoModal()" aria-label="Info & Pengaturan"
-        class="p-2 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 active:scale-95 text-neutral-300 hover:text-white transition shrink-0">
+      <button type="button" onclick="openInfoModal()" aria-label="Info & Pengaturan"
+        class="p-2.5 rounded-2xl bg-[#16202B]/90 border border-slate-400/15 hover:border-[#00E676]/50 active:scale-95 text-slate-300 hover:text-white transition shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round"
             d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -157,64 +203,63 @@
       </button>
     </header>
 
-    <!-- Strava-Style Telemetry / KPI Stat Strip -->
-    <section id="telemetry-strip"
-      class="grid grid-cols-3 divide-x divide-[#222222] bg-[#121212] border-b border-[#222222] px-2 py-2.5">
+    <!-- Fresh Glass KPI Stat Cards -->
+    <section id="telemetry-strip" class="grid grid-cols-3 gap-2 px-4 pt-3.5 pb-1">
       <!-- Rendered dynamically -->
     </section>
 
     <!-- Sticky Active Match Telemetry Banner (Visible when a match is live) -->
     <section id="active-match-banner"
-      class="sticky top-[61px] z-20 hidden bg-[#0B1610]/95 backdrop-blur-md border-b border-[#00E676]/40 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.7)]">
+      class="sticky top-[65px] z-20 hidden bg-[#091A14]/95 backdrop-blur-xl border-y border-[#00E676]/35 px-4 py-3 mt-2 shadow-[0_12px_28px_rgba(0,0,0,0.55)]">
       <!-- Rendered dynamically -->
     </section>
 
     <!-- Main Dynamic Content -->
-    <main id="app-content" class="flex-1 px-4 py-4 space-y-4">
+    <main id="app-content" class="flex-1 px-4 py-3.5 space-y-4">
       <!-- Rendered dynamically -->
     </main>
 
-    <!-- Signature Strava-Style Fixed Bottom Navigation Bar -->
+    <!-- Floating Glass Bottom Navigation Dock -->
     <nav
-      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#0A0A0A]/95 backdrop-blur-lg border-t border-[#222222] px-2 pt-1 pb-2 flex justify-around items-center">
-      <button onclick="switchTab('jadwal')" id="nav-jadwal"
-        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+      class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[424px] z-40 bg-[#0D151E]/90 backdrop-blur-xl border border-slate-400/15 rounded-2xl px-1.5 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.65)] flex justify-around items-center gap-1">
+      <button type="button" onclick="switchTab('jadwal')" id="nav-jadwal"
+        class="nav-btn relative flex flex-col items-center justify-center flex-1 py-2 rounded-xl transition-all duration-200">
         <span
-          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
-        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          class="nav-indicator absolute inset-0 rounded-xl bg-[#00E676]/12 border border-[#00E676]/25 opacity-0 transition-opacity pointer-events-none"></span>
+        <svg class="w-5 h-5 mb-0.5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span class="text-[10px] font-bold tracking-wide uppercase">Jadwal</span>
+        <span class="text-[10px] font-bold tracking-wide relative z-10">Jadwal</span>
       </button>
-      <button onclick="switchTab('klasemen')" id="nav-klasemen"
-        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+      <button type="button" onclick="switchTab('klasemen')" id="nav-klasemen"
+        class="nav-btn relative flex flex-col items-center justify-center flex-1 py-2 rounded-xl transition-all duration-200">
         <span
-          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
-        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          class="nav-indicator absolute inset-0 rounded-xl bg-[#00E676]/12 border border-[#00E676]/25 opacity-0 transition-opacity pointer-events-none"></span>
+        <svg class="w-5 h-5 mb-0.5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round"
             d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
-        <span class="text-[10px] font-bold tracking-wide uppercase">Klasemen</span>
+        <span class="text-[10px] font-bold tracking-wide relative z-10">Klasemen</span>
       </button>
-      <button onclick="switchTab('bagan')" id="nav-bagan"
-        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+      <button type="button" onclick="switchTab('bagan')" id="nav-bagan"
+        class="nav-btn relative flex flex-col items-center justify-center flex-1 py-2 rounded-xl transition-all duration-200">
         <span
-          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
-        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          class="nav-indicator absolute inset-0 rounded-xl bg-[#00E676]/12 border border-[#00E676]/25 opacity-0 transition-opacity pointer-events-none"></span>
+        <svg class="w-5 h-5 mb-0.5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round"
             d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
         </svg>
-        <span class="text-[10px] font-bold tracking-wide uppercase">Bagan</span>
+        <span class="text-[10px] font-bold tracking-wide relative z-10">Bagan</span>
       </button>
-      <button onclick="switchTab('tim')" id="nav-tim"
-        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+      <button type="button" onclick="switchTab('tim')" id="nav-tim"
+        class="nav-btn relative flex flex-col items-center justify-center flex-1 py-2 rounded-xl transition-all duration-200">
         <span
-          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
-        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          class="nav-indicator absolute inset-0 rounded-xl bg-[#00E676]/12 border border-[#00E676]/25 opacity-0 transition-opacity pointer-events-none"></span>
+        <svg class="w-5 h-5 mb-0.5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round"
             d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
-        <span class="text-[10px] font-bold tracking-wide uppercase">Tim & HTM</span>
+        <span class="text-[10px] font-bold tracking-wide relative z-10">Tim & HTM</span>
       </button>
     </nav>
 
@@ -1160,17 +1205,17 @@
       const htm = getHTMStats();
 
       strip.innerHTML = `
-        <div class="text-center px-1">
-          <p class="text-[9px] font-bold uppercase tracking-wider text-neutral-500">Match Selesai</p>
-          <p class="text-sm font-black tabular-nums text-white mt-0.5">${totalMatchesDone}<span class="text-neutral-500 text-xs">/15</span></p>
+        <div class="bg-[#121212] border border-[#222222] rounded-2xl px-2.5 py-2.5 text-center">
+          <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Match Selesai</p>
+          <p class="text-base font-black tabular-nums text-white mt-0.5">${totalMatchesDone}<span class="text-slate-500 text-xs font-bold">/15</span></p>
         </div>
-        <div class="text-center px-1">
-          <p class="text-[9px] font-bold uppercase tracking-wider text-neutral-500">Total Gol</p>
-          <p class="text-sm font-black tabular-nums text-[#00E676] mt-0.5">${totalGoals}</p>
+        <div class="bg-[#121212] border border-[#222222] rounded-2xl px-2.5 py-2.5 text-center">
+          <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Total Gol</p>
+          <p class="text-base font-black tabular-nums text-[#00E676] mt-0.5">${totalGoals}</p>
         </div>
-        <div class="text-center px-1">
-          <p class="text-[9px] font-bold uppercase tracking-wider text-neutral-500">HTM Masuk</p>
-          <p class="text-sm font-black tabular-nums text-white mt-0.5">${formatCompactRupiah(htm.totalCollected)}</p>
+        <div class="bg-[#121212] border border-[#222222] rounded-2xl px-2.5 py-2.5 text-center">
+          <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">HTM Masuk</p>
+          <p class="text-base font-black tabular-nums text-sky-400 mt-0.5">${formatCompactRupiah(htm.totalCollected)}</p>
         </div>
       `;
     }
@@ -1771,6 +1816,12 @@
       state.activeTab = tab;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
+      const container = document.getElementById('app-content');
+      if (container) {
+        container.classList.remove('animate-fade-up');
+        void container.offsetWidth;
+        container.classList.add('animate-fade-up');
+      }
     }
 
     function updateNavStyles() {
@@ -1794,7 +1845,7 @@
       const isLive = state.activeTimer && state.activeTimer.type === 'group' && state.activeTimer.id === m.id;
       const badgeClass = m.group === 'A'
         ? 'bg-[#00E676]/15 text-[#00E676] border-[#00E676]/30'
-        : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        : 'bg-sky-400/15 text-sky-300 border-sky-400/30';
 
       let timeDisplay = `<span class="text-[11px] font-semibold text-neutral-500 tabular-nums">Est. ${m.estTime}</span>`;
       if (isLive) {
@@ -1937,14 +1988,17 @@
     }
 
     function renderStandingsTable(groupName, data) {
+      const isA = groupName === 'A';
+      const dotClass = isA ? 'bg-[#00E676]' : 'bg-sky-400';
+      const qualTextClass = isA ? 'text-[#00E676]' : 'text-sky-400';
       return `
         <div class="bg-[#121212] border border-[#222222] rounded-2xl overflow-hidden">
           <div class="px-4 py-3 bg-[#1A1A1A] border-b border-[#222222] flex items-center justify-between">
             <h2 class="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#00E676]"></span>
+              <span class="w-2 h-2 rounded-full ${dotClass}"></span>
               Klasemen Grup ${groupName}
             </h2>
-            <span class="text-[10px] font-bold text-[#00E676] uppercase">Top 2 Lolos</span>
+            <span class="text-[10px] font-bold ${qualTextClass} uppercase">Top 2 Lolos</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -2027,7 +2081,7 @@
       }
 
       return `
-        <div class="bg-[#121212] border ${isLive ? 'border-[#00E676] shadow-[0_0_20px_rgba(0,230,118,0.2)]' : isFinal ? 'border-[#00E676]/60' : k.finished ? 'border-[#00E676]/40' : 'border-[#222222]'} rounded-2xl p-4 space-y-3.5 transition">
+        <div id="ko-card-${key}" class="bg-[#121212] border ${isLive ? 'border-[#00E676] shadow-[0_0_20px_rgba(0,230,118,0.2)]' : isFinal ? 'border-[#00E676]/60' : k.finished ? 'border-[#00E676]/40' : 'border-[#222222]'} rounded-2xl p-4 space-y-3.5 transition scroll-mt-24">
           <div class="flex items-center justify-between border-b border-[#222222] pb-2.5 gap-2">
             <div class="flex items-center flex-wrap">
               <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${isFinal ? 'bg-[#00E676] text-black' : 'bg-[#00E676]/15 text-[#00E676]'}">${k.title}</span>
@@ -2095,6 +2149,110 @@
       `;
     }
 
+    function scrollToKnockoutCard(key) {
+      const el = document.getElementById(`ko-card-${key}`);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('ring-2', 'ring-[#00E676]');
+      setTimeout(() => el.classList.remove('ring-2', 'ring-[#00E676]'), 1100);
+    }
+
+    function renderVisualBracket(m) {
+      const renderNode = (key, label, matchup, isFinal = false) => {
+        const k = state.knockout[key];
+        const isLive = state.activeTimer && state.activeTimer.type === 'knockout' && state.activeTimer.id === key;
+        const hasActivity = isLive || k.finished || k.homeScore > 0 || k.awayScore > 0;
+        const homeWon = k.finished && ((k.homeScore > k.awayScore) || (k.homeScore === k.awayScore && k.penWinner === 'home'));
+        const awayWon = k.finished && ((k.awayScore > k.homeScore) || (k.homeScore === k.awayScore && k.penWinner === 'away'));
+        const homePen = k.finished && k.homeScore === k.awayScore && k.penWinner === 'home';
+        const awayPen = k.finished && k.homeScore === k.awayScore && k.penWinner === 'away';
+
+        const homeScoreText = hasActivity ? `${k.homeScore}${homePen ? 'P' : ''}` : '-';
+        const awayScoreText = hasActivity ? `${k.awayScore}${awayPen ? 'P' : ''}` : '-';
+
+        const borderCol = isLive
+          ? 'border-[#00E676] shadow-[0_0_14px_rgba(0,230,118,0.22)]'
+          : isFinal && k.finished
+            ? 'border-[#00E676]'
+            : k.finished
+              ? 'border-[#00E676]/50'
+              : isFinal
+                ? 'border-[#00E676]/35'
+                : 'border-[#262626]';
+
+        return `
+          <button type="button" onclick="scrollToKnockoutCard('${key}')" class="w-full text-left bg-[#1A1A1A] border ${borderCol} rounded-xl overflow-hidden hover:border-[#00E676]/70 active:scale-[0.98] transition">
+            <div class="px-2 py-1 bg-[#141414] border-b border-[#242424] flex items-center justify-between gap-1">
+              <span class="text-[9px] font-black uppercase tracking-wider ${isFinal ? 'text-[#00E676]' : 'text-neutral-400'}">${label}</span>
+              ${isLive
+                ? '<span class="inline-flex items-center gap-1 text-[8px] font-black text-[#00E676] uppercase"><span class="w-1.5 h-1.5 rounded-full bg-[#00E676] live-dot"></span>LIVE</span>'
+                : k.finished
+                  ? '<span class="text-[8px] font-bold text-[#00E676] uppercase">FT</span>'
+                  : `<span class="text-[8px] font-semibold text-neutral-500 tabular-nums">${k.estTime.split(' - ')[0]}</span>`}
+            </div>
+            <div class="divide-y divide-[#242424]">
+              <div class="px-2 py-1.5 flex items-center justify-between gap-1.5 ${homeWon ? 'bg-[#00E676]/10' : ''}">
+                <span class="text-[10px] font-bold truncate ${homeWon ? 'text-[#00E676]' : awayWon ? 'text-neutral-500' : 'text-white'}">${escapeHtml(matchup.home)}</span>
+                <span class="text-[11px] font-black tabular-nums shrink-0 ${homeWon ? 'text-[#00E676]' : awayWon ? 'text-neutral-500' : 'text-neutral-300'}">${homeScoreText}</span>
+              </div>
+              <div class="px-2 py-1.5 flex items-center justify-between gap-1.5 ${awayWon ? 'bg-[#00E676]/10' : ''}">
+                <span class="text-[10px] font-bold truncate ${awayWon ? 'text-[#00E676]' : homeWon ? 'text-neutral-500' : 'text-white'}">${escapeHtml(matchup.away)}</span>
+                <span class="text-[11px] font-black tabular-nums shrink-0 ${awayWon ? 'text-[#00E676]' : homeWon ? 'text-neutral-500' : 'text-neutral-300'}">${awayScoreText}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      };
+
+      const sf1Done = !!m.sf1.winner;
+      const sf2Done = !!m.sf2.winner;
+      const finalDone = !!m.final.winner;
+      const topLine = sf1Done ? '#00E676' : '#2E2E2E';
+      const botLine = sf2Done ? '#00E676' : '#2E2E2E';
+      const outLine = (sf1Done || sf2Done) ? '#00E676' : '#2E2E2E';
+
+      return `
+        <div class="bg-[#121212] border border-[#222222] rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#222222] pb-2">
+            <div>
+              <h2 class="text-xs font-black uppercase tracking-wider text-white">Bracket Fase Gugur</h2>
+              <p class="text-[10px] text-neutral-500">Tap kotak match untuk atur skor & timer</p>
+            </div>
+            <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#00E676]/15 text-[#00E676] border border-[#00E676]/30">Top 4</span>
+          </div>
+
+          <div class="grid grid-cols-[1fr_24px_1fr] items-stretch">
+            <!-- Left Column: Semifinals -->
+            <div class="flex flex-col justify-between gap-3">
+              ${renderNode('sf1', 'Semifinal 1', m.sf1)}
+              ${renderNode('sf2', 'Semifinal 2', m.sf2)}
+            </div>
+
+            <!-- Middle Column: SVG Bracket Connectors -->
+            <div class="relative flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 24 160" preserveAspectRatio="none" fill="none">
+                <!-- SF1 to center -->
+                <path d="M 0 38 H 12 V 80" stroke="${topLine}" stroke-width="2" vector-effect="non-scaling-stroke" />
+                <!-- SF2 to center -->
+                <path d="M 0 122 H 12 V 80" stroke="${botLine}" stroke-width="2" vector-effect="non-scaling-stroke" />
+                <!-- Center to Final -->
+                <path d="M 12 80 H 24" stroke="${outLine}" stroke-width="2" vector-effect="non-scaling-stroke" />
+              </svg>
+            </div>
+
+            <!-- Right Column: Grand Final & Champion -->
+            <div class="flex flex-col justify-center gap-2">
+              ${renderNode('final', 'Grand Final', m.final, true)}
+              <div class="rounded-xl border ${finalDone ? 'border-[#00E676] bg-[#00E676]/15' : 'border-[#242424] bg-[#161616]'} px-2.5 py-2 text-center">
+                <p class="text-[8px] font-black uppercase tracking-widest ${finalDone ? 'text-[#00E676]' : 'text-neutral-500'}">Champion</p>
+                <p class="text-[11px] font-black truncate mt-0.5 ${finalDone ? 'text-white' : 'text-neutral-500'}">${finalDone ? escapeHtml(m.final.winner) : 'Menunggu Final'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderBaganTab() {
       const m = getKnockoutMatchups();
       let banner = '';
@@ -2116,11 +2274,13 @@
       return `
         <div class="space-y-4">
           ${banner}
+          ${renderVisualBracket(m)}
+          <div class="flex items-center justify-between px-1 pt-1">
+            <span class="text-[10px] font-black uppercase tracking-wider text-neutral-400">Kontrol Skor & Timer</span>
+            <span class="text-[10px] font-semibold text-neutral-500">1 x 10 Menit</span>
+          </div>
           ${renderKnockoutCard('sf1', m.sf1)}
           ${renderKnockoutCard('sf2', m.sf2)}
-          <div class="flex justify-center">
-            <div class="w-0.5 h-4 bg-[#222222]"></div>
-          </div>
           ${renderKnockoutCard('final', m.final, true)}
           <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
             <span class="font-bold text-neutral-400 tabular-nums">22.40 - 23.00</span>
