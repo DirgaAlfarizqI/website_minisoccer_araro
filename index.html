@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -9,7 +10,8 @@
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -38,52 +40,90 @@
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
     }
+
     ::-webkit-scrollbar-track {
       background: #000000;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #222222;
       border-radius: 9999px;
     }
+
     @keyframes pulse-live {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.35;
+        transform: scale(0.85);
+      }
     }
+
     .live-dot {
       animation: pulse-live 1.4s infinite ease-in-out;
     }
+
     @keyframes pulse-alert {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); border-color: #ef4444; }
-      50% { box-shadow: 0 0 24px 4px rgba(239, 68, 68, 0.25); border-color: #f87171; }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+        border-color: #ef4444;
+      }
+
+      50% {
+        box-shadow: 0 0 24px 4px rgba(239, 68, 68, 0.25);
+        border-color: #f87171;
+      }
     }
+
     .alert-pulse {
       animation: pulse-alert 1.1s infinite ease-in-out;
     }
+
     @keyframes bounce-trophy {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
     }
+
     .trophy-bounce {
       animation: bounce-trophy 2s infinite ease-in-out;
     }
   </style>
 </head>
+
 <body class="bg-black text-white min-h-screen flex justify-center">
 
   <!-- Mobile-First App Shell -->
   <div class="w-full max-w-md min-h-screen bg-black flex flex-col relative pb-24 border-x border-[#222222]">
 
     <!-- Top Sticky App Bar with Live WIB Clock -->
-    <header class="sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-[#222222] px-4 py-3 flex items-center justify-between gap-2">
+    <header
+      class="sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-[#222222] px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-[#00E676] flex items-center justify-center shadow-[0_0_16px_rgba(0,230,118,0.28)] shrink-0">
+        <div
+          class="w-9 h-9 rounded-xl bg-[#00E676] flex items-center justify-center shadow-[0_0_16px_rgba(0,230,118,0.28)] shrink-0">
           <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
@@ -91,34 +131,41 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="text-sm font-black tracking-tight text-white uppercase truncate">Achilles Cup</h1>
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#00E676]/15 border border-[#00E676]/40 text-[9px] font-extrabold text-[#00E676] tracking-wider uppercase shrink-0">
+            <span
+              class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#00E676]/15 border border-[#00E676]/40 text-[9px] font-extrabold text-[#00E676] tracking-wider uppercase shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-[#00E676] live-dot"></span>
               LIVE
             </span>
           </div>
           <!-- Live Real-Time WIB Clock -->
           <div class="flex items-center gap-1.5 mt-0.5">
-            <span id="wib-clock" class="text-[11px] font-extrabold text-[#00E676] tabular-nums tracking-tight">--:--:-- WIB</span>
-            <span class="text-[10px] text-neutral-500 font-medium truncate">• 14 Des 2026 • 19.00–23.00 • Jln. Sunggal</span>
+            <span id="wib-clock" class="text-[11px] font-extrabold text-[#00E676] tabular-nums tracking-tight">--:--:--
+              WIB</span>
+            <span class="text-[10px] text-neutral-500 font-medium truncate">• 14 Des 2026 • 19.00–23.00 • Jln.
+              Sunggal</span>
           </div>
         </div>
       </div>
 
-      <button onclick="openInfoModal()" aria-label="Info & Pengaturan" class="p-2 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 active:scale-95 text-neutral-300 hover:text-white transition shrink-0">
+      <button onclick="openInfoModal()" aria-label="Info & Pengaturan"
+        class="p-2 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 active:scale-95 text-neutral-300 hover:text-white transition shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
       </button>
     </header>
 
     <!-- Strava-Style Telemetry / KPI Stat Strip -->
-    <section id="telemetry-strip" class="grid grid-cols-3 divide-x divide-[#222222] bg-[#121212] border-b border-[#222222] px-2 py-2.5">
+    <section id="telemetry-strip"
+      class="grid grid-cols-3 divide-x divide-[#222222] bg-[#121212] border-b border-[#222222] px-2 py-2.5">
       <!-- Rendered dynamically -->
     </section>
 
     <!-- Sticky Active Match Telemetry Banner (Visible when a match is live) -->
-    <section id="active-match-banner" class="sticky top-[61px] z-20 hidden bg-[#0B1610]/95 backdrop-blur-md border-b border-[#00E676]/40 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.7)]">
+    <section id="active-match-banner"
+      class="sticky top-[61px] z-20 hidden bg-[#0B1610]/95 backdrop-blur-md border-b border-[#00E676]/40 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.7)]">
       <!-- Rendered dynamically -->
     </section>
 
@@ -128,40 +175,54 @@
     </main>
 
     <!-- Signature Strava-Style Fixed Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#0A0A0A]/95 backdrop-blur-lg border-t border-[#222222] px-2 pt-1 pb-2 flex justify-around items-center">
-      <button onclick="switchTab('jadwal')" id="nav-jadwal" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
-        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+    <nav
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#0A0A0A]/95 backdrop-blur-lg border-t border-[#222222] px-2 pt-1 pb-2 flex justify-around items-center">
+      <button onclick="switchTab('jadwal')" id="nav-jadwal"
+        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span
+          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
         <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <span class="text-[10px] font-bold tracking-wide uppercase">Jadwal</span>
       </button>
-      <button onclick="switchTab('klasemen')" id="nav-klasemen" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
-        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+      <button onclick="switchTab('klasemen')" id="nav-klasemen"
+        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span
+          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
         <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
         <span class="text-[10px] font-bold tracking-wide uppercase">Klasemen</span>
       </button>
-      <button onclick="switchTab('bagan')" id="nav-bagan" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
-        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+      <button onclick="switchTab('bagan')" id="nav-bagan"
+        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span
+          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
         <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
         </svg>
         <span class="text-[10px] font-bold tracking-wide uppercase">Bagan</span>
       </button>
-      <button onclick="switchTab('tim')" id="nav-tim" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
-        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+      <button onclick="switchTab('tim')" id="nav-tim"
+        class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span
+          class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
         <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
         <span class="text-[10px] font-bold tracking-wide uppercase">Tim & HTM</span>
       </button>
     </nav>
 
     <!-- Non-Blocking Toast Notification -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
-      <div class="bg-[#00E676] text-black font-extrabold text-xs px-4 py-2.5 rounded-full shadow-[0_0_20px_rgba(0,230,118,0.45)] flex items-center gap-2 whitespace-nowrap">
+    <div id="toast"
+      class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+      <div
+        class="bg-[#00E676] text-black font-extrabold text-xs px-4 py-2.5 rounded-full shadow-[0_0_20px_rgba(0,230,118,0.45)] flex items-center gap-2 whitespace-nowrap">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
         </svg>
@@ -170,10 +231,13 @@
     </div>
 
     <!-- TIME'S UP Full-Screen Alert Overlay -->
-    <div id="timeup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
-      <div class="bg-[#121212] border-2 border-red-500 alert-pulse rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-center">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-400 text-[11px] font-black uppercase tracking-widest">
-          ⏱️ WAKTU HABIS!
+    <div id="timeup-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+      <div
+        class="bg-[#121212] border-2 border-red-500 alert-pulse rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-center">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-400 text-[11px] font-black uppercase tracking-widest">
+          WAKTU HABIS!
         </div>
         <div>
           <h2 class="text-xl font-black text-white uppercase tracking-tight">Pertandingan Selesai!</h2>
@@ -186,15 +250,18 @@
         </div>
 
         <div class="space-y-2 pt-1">
-          <button onclick="finishActiveMatchFromModal()" class="w-full py-3.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-xs uppercase tracking-wider transition">
-            ✓ Simpan & Selesaikan Match
+          <button onclick="finishActiveMatchFromModal()"
+            class="w-full py-3.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-xs uppercase tracking-wider transition">
+            Simpan & Selesaikan Match
           </button>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="addExtraTimeFromModal()" class="w-full py-3 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 active:scale-95 text-[#00E676] font-extrabold text-xs uppercase tracking-wider transition">
+            <button onclick="addExtraTimeFromModal()"
+              class="w-full py-3 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 active:scale-95 text-[#00E676] font-extrabold text-xs uppercase tracking-wider transition">
               +1 Menit
             </button>
-            <button onclick="cancelActiveMatchFromModal()" class="w-full py-3 rounded-xl bg-red-500/15 border border-red-500/40 hover:bg-red-500/25 active:scale-95 text-red-400 font-extrabold text-xs uppercase tracking-wider transition">
-              ✕ Batalkan Match
+            <button onclick="cancelActiveMatchFromModal()"
+              class="w-full py-3 rounded-xl bg-red-500/15 border border-red-500/40 hover:bg-red-500/25 active:scale-95 text-red-400 font-extrabold text-xs uppercase tracking-wider transition">
+              Batalkan Match
             </button>
           </div>
         </div>
@@ -202,22 +269,27 @@
     </div>
 
     <!-- Cancel Match Confirmation Modal -->
-    <div id="cancel-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-      <div class="bg-[#121212] border border-red-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+    <div id="cancel-match-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+      <div
+        class="bg-[#121212] border border-red-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center mx-auto">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </div>
         <div>
-          <h3 class="text-base font-extrabold text-white">Batalkan Pertandingan?</h3>
-          <p id="cancel-match-desc" class="text-xs text-neutral-400 mt-1.5 leading-relaxed">Timer, jam mulai aktual, dan skor pertandingan ini akan di-reset kembali ke status Belum Mulai (0 - 0).</p>
+          <h3 class="text-base font-extrabold text-white">Batalkan Pertandingan</h3>
+          <p id="cancel-match-desc" class="text-xs text-neutral-400 mt-1.5 leading-relaxed">Timer, jam mulai aktual, dan
+            skor pertandingan ini akan di-reset kembali ke status Belum Mulai (0 - 0).</p>
         </div>
         <div class="flex gap-2 pt-1">
-          <button onclick="closeCancelMatchModal()" class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
+          <button onclick="closeCancelMatchModal()"
+            class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
             Kembali
           </button>
-          <button onclick="confirmCancelMatch()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs active:scale-95 transition">
+          <button onclick="confirmCancelMatch()"
+            class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs active:scale-95 transition">
             Ya, Batalkan
           </button>
         </div>
@@ -225,8 +297,10 @@
     </div>
 
     <!-- Switch Active Match Warning Modal -->
-    <div id="switch-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-      <div class="bg-[#121212] border border-amber-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+    <div id="switch-match-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+      <div
+        class="bg-[#121212] border border-amber-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
         <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -234,13 +308,16 @@
         </div>
         <div>
           <h3 class="text-base font-extrabold text-white">Ada Match Sedang Berjalan</h3>
-          <p id="switch-match-desc" class="text-xs text-neutral-400 mt-1">Selesaikan match yang sedang aktif terlebih dahulu sebelum memulai match baru.</p>
+          <p id="switch-match-desc" class="text-xs text-neutral-400 mt-1">Selesaikan match yang sedang aktif terlebih
+            dahulu sebelum memulai match baru.</p>
         </div>
         <div class="flex flex-col gap-2">
-          <button onclick="confirmSwitchAndStart()" class="w-full py-2.5 rounded-xl bg-[#00E676] text-black font-black text-xs active:scale-95 transition">
+          <button onclick="confirmSwitchAndStart()"
+            class="w-full py-2.5 rounded-xl bg-[#00E676] text-black font-black text-xs active:scale-95 transition">
             Selesaikan Match Lama & Mulai Baru
           </button>
-          <button onclick="closeSwitchMatchModal()" class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs">
+          <button onclick="closeSwitchMatchModal()"
+            class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs">
             Batal
           </button>
         </div>
@@ -249,7 +326,8 @@
 
     <!-- Info & Settings Modal -->
     <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div class="bg-[#121212] border border-[#222222] rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div
+        class="bg-[#121212] border border-[#222222] rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-[#222222] pb-3">
           <h2 class="text-sm font-black uppercase tracking-wider text-white">Info & Pengaturan</h2>
           <button onclick="closeInfoModal()" class="p-1.5 rounded-lg bg-[#1A1A1A] text-neutral-400 hover:text-white">
@@ -261,71 +339,81 @@
 
         <div class="space-y-3 text-xs text-neutral-300">
           <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
-            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">📍 Lokasi & Waktu</p>
+            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">Lokasi & Waktu</p>
             <p class="font-semibold text-white">Achilles Minisoccer, Jln. Sunggal</p>
             <p>Senin, 14 Desember 2026 | 19.00 – 23.00 WIB</p>
           </div>
 
           <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
-            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">⏱️ Sistem Timer Real-Time WIB</p>
-            <p>• Klik <strong>▶ Mulai Match</strong> saat wasit meniup peluit kickoff.</p>
+            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">Sistem Timer Real-Time WIB</p>
+            <p>• Klik <strong>Mulai Match</strong> saat wasit meniup peluit kickoff.</p>
             <p>• Jam mulai & target selesai otomatis tercatat sesuai waktu WIB.</p>
             <p>• Durasi 10 menit berjalan akurat meski layar HP mati.</p>
             <p>• Bunyi peluit & notifikasi muncul otomatis saat 10 menit habis.</p>
           </div>
 
           <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
-            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">🎁 HTM & Include</p>
-            <p>• Pemain: <strong class="text-white">Rp40.000</strong> | Kiper (GK): <strong class="text-white">Rp35.000</strong></p>
+            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">HTM & Include</p>
+            <p>• Pemain: <strong class="text-white">Rp40.000</strong> | Kiper (GK): <strong
+                class="text-white">Rp35.000</strong></p>
             <p>• DANA: <strong class="text-[#00E676]">Sandro Sihombing</strong></p>
-            <p>• Include: 📸 Fotografer, 🏆 Trophy Ceremony, 💧 Air Mineral, ⚽ Wasit.</p>
+            <p>• Include: Fotografer, Trophy Ceremony, Air Mineral, Wasit.</p>
           </div>
 
           <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 space-y-1 text-amber-200">
-            <p class="font-bold text-amber-400 uppercase text-[10px] tracking-wider">⚠️ Catatan Sportivitas</p>
-            <p>1. Yang ngelist izin bertanggung jawab ya 🙏</p>
+            <p class="font-bold text-amber-400 uppercase text-[10px] tracking-wider">Catatan Sportivitas</p>
+            <p>1. Yang ngelist izin bertanggung jawab ya.</p>
             <p>2. Bermain tetap fun, jangan main kasar & berantem.</p>
             <p>3. Setiap tim bertanggung jawab melalui Captain Team.</p>
           </div>
         </div>
 
         <div class="pt-2 border-t border-[#222222] space-y-2">
-          <button onclick="playWhistle(); showToast('🔊 Tes Bunyi Peluit Wasit');" class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 text-[#00E676] font-bold text-xs transition active:scale-95">
-            🔊 Tes Bunyi Peluit Wasit
+          <button onclick="playWhistle(); showToast('Tes Bunyi Peluit Wasit');"
+            class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 text-[#00E676] font-bold text-xs transition active:scale-95">
+            Tes Bunyi Peluit Wasit
           </button>
-          <button onclick="openResetConfirm()" class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 font-bold text-xs transition active:scale-95">
+          <button onclick="openResetConfirm()"
+            class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 font-bold text-xs transition active:scale-95">
             Reset Semua Data Turnamen
           </button>
-          <p class="text-[10px] text-neutral-500 text-center">Semua data & timer aktif tersimpan otomatis di memori HP.</p>
+          <p class="text-[10px] text-neutral-500 text-center">Semua data & timer aktif tersimpan otomatis di memori HP.
+          </p>
         </div>
       </div>
     </div>
 
     <!-- Reset Confirmation Modal -->
-    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-      <div class="bg-[#121212] border border-red-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+    <div id="reset-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+      <div
+        class="bg-[#121212] border border-red-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center mx-auto">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
         </div>
         <div>
           <h3 class="text-base font-extrabold text-white">Reset Semua Data?</h3>
-          <p class="text-xs text-neutral-400 mt-1">Skor pertandingan, timer aktif, bagan semifinal/final, pemain tambahan, dan checklist HTM akan dikembalikan ke awal.</p>
+          <p class="text-xs text-neutral-400 mt-1">Skor pertandingan, timer aktif, bagan semifinal/final, pemain
+            tambahan, dan checklist HTM akan dikembalikan ke awal.</p>
         </div>
         <div class="flex gap-2">
-          <button onclick="closeResetConfirm()" class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs">Batal</button>
-          <button onclick="confirmResetData()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-extrabold text-xs">Ya, Reset</button>
+          <button onclick="closeResetConfirm()"
+            class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs">Batal</button>
+          <button onclick="confirmResetData()"
+            class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-extrabold text-xs">Ya, Reset</button>
         </div>
       </div>
     </div>
 
     <!-- Live Drawing (Acak Grup & Jadwal) Modal -->
     <div id="draw-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-      <div class="bg-[#121212] border border-[#00E676]/40 rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div
+        class="bg-[#121212] border border-[#00E676]/40 rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-[#222222] pb-3">
           <div class="flex items-center gap-2">
-            <span class="text-lg">🎲</span>
             <div>
               <h2 class="text-sm font-black uppercase tracking-wider text-white">Undian Grup & Jadwal</h2>
               <p class="text-[10px] text-neutral-400">Live Drawing • Data HTM tetap aman</p>
@@ -349,44 +437,54 @@
 
         <!-- 3 Clear Drawing Actions -->
         <div class="space-y-2">
-          <button id="btn-draw-full" onclick="requestDrawAction('full')" class="w-full py-3 px-3 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-[0.98] text-black font-black text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
-            <span>🎲</span> Acak Grup A & B + Jadwal
+          <button id="btn-draw-full" onclick="requestDrawAction('full')"
+            class="w-full py-3 px-3 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-[0.98] text-black font-black text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
+            Acak Grup A & B + Jadwal
           </button>
-          <button id="btn-draw-schedule" onclick="requestDrawAction('schedule')" class="w-full py-2.5 px-3 rounded-xl bg-[#1A1A1A] border border-[#00E676]/40 hover:bg-[#00E676]/10 active:scale-[0.98] text-[#00E676] font-extrabold text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
-            <span>🔀</span> Acak Jadwal Saja (Siapa Jumpa Siapa)
+          <button id="btn-draw-schedule" onclick="requestDrawAction('schedule')"
+            class="w-full py-2.5 px-3 rounded-xl bg-[#1A1A1A] border border-[#00E676]/40 hover:bg-[#00E676]/10 active:scale-[0.98] text-[#00E676] font-extrabold text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
+            Acak Jadwal Saja (Siapa Jumpa Siapa)
           </button>
-          <button id="btn-draw-default" onclick="requestDrawAction('default')" class="w-full py-2.5 px-3 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-neutral-500 active:scale-[0.98] text-neutral-300 font-bold text-xs transition flex items-center justify-center gap-2">
-            <span>↺</span> Reset ke Default (A–D / E–H)
+          <button id="btn-draw-default" onclick="requestDrawAction('default')"
+            class="w-full py-2.5 px-3 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-neutral-500 active:scale-[0.98] text-neutral-300 font-bold text-xs transition flex items-center justify-center gap-2">
+            Reset ke Default (A–D / E–H)
           </button>
         </div>
 
         <div class="pt-2 border-t border-[#222222]">
-          <button onclick="copyDrawToWA()" class="w-full py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 font-extrabold text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
-            <span>📋</span> Salin Hasil Undian & Jadwal ke WA
+          <button onclick="copyDrawToWA()"
+            class="w-full py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 font-extrabold text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
+            Salin Hasil Undian & Jadwal ke WA
           </button>
         </div>
       </div>
     </div>
 
     <!-- Drawing Safety Confirmation Modal -->
-    <div id="draw-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
-      <div class="bg-[#121212] border border-amber-500/50 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+    <div id="draw-confirm-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+      <div
+        class="bg-[#121212] border border-amber-500/50 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
         <div class="w-12 h-12 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
         </div>
         <div>
           <h3 class="text-base font-extrabold text-white">Sudah Ada Skor / Match Aktif!</h3>
           <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
-            Mengacak ulang akan me-reset skor pertandingan & bagan semifinal/final. <strong class="text-[#00E676]">Data pemain & HTM tetap aman.</strong> Lanjutkan?
+            Mengacak ulang akan me-reset skor pertandingan & bagan semifinal/final. <strong class="text-[#00E676]">Data
+              pemain & HTM tetap aman.</strong> Lanjutkan?
           </p>
         </div>
         <div class="flex gap-2 pt-1">
-          <button onclick="closeDrawConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
+          <button onclick="closeDrawConfirmModal()"
+            class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
             Batal
           </button>
-          <button onclick="confirmDrawAction()" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs active:scale-95 transition">
+          <button onclick="confirmDrawAction()"
+            class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs active:scale-95 transition">
             Ya, Acak Ulang
           </button>
         </div>
@@ -414,24 +512,24 @@
     ];
 
     const DEFAULT_MATCHES = [
-      { id: 'm1',  num: 1,  estTime: '19.15 - 19.25', group: 'A', home: 'A', away: 'B', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm2',  num: 2,  estTime: '19.28 - 19.38', group: 'B', home: 'E', away: 'F', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm3',  num: 3,  estTime: '19.41 - 19.51', group: 'A', home: 'C', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm4',  num: 4,  estTime: '19.54 - 20.04', group: 'B', home: 'G', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm5',  num: 5,  estTime: '20.07 - 20.17', group: 'A', home: 'A', away: 'C', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm6',  num: 6,  estTime: '20.20 - 20.30', group: 'B', home: 'E', away: 'G', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm7',  num: 7,  estTime: '20.33 - 20.43', group: 'A', home: 'B', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm8',  num: 8,  estTime: '20.46 - 20.56', group: 'B', home: 'F', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
-      { id: 'm9',  num: 9,  estTime: '20.59 - 21.09', group: 'A', home: 'A', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm1', num: 1, estTime: '19.15 - 19.25', group: 'A', home: 'A', away: 'B', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm2', num: 2, estTime: '19.28 - 19.38', group: 'B', home: 'E', away: 'F', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm3', num: 3, estTime: '19.41 - 19.51', group: 'A', home: 'C', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm4', num: 4, estTime: '19.54 - 20.04', group: 'B', home: 'G', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm5', num: 5, estTime: '20.07 - 20.17', group: 'A', home: 'A', away: 'C', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm6', num: 6, estTime: '20.20 - 20.30', group: 'B', home: 'E', away: 'G', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm7', num: 7, estTime: '20.33 - 20.43', group: 'A', home: 'B', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm8', num: 8, estTime: '20.46 - 20.56', group: 'B', home: 'F', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm9', num: 9, estTime: '20.59 - 21.09', group: 'A', home: 'A', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
       { id: 'm10', num: 10, estTime: '21.12 - 21.22', group: 'B', home: 'E', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
       { id: 'm11', num: 11, estTime: '21.25 - 21.35', group: 'A', home: 'B', away: 'C', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
       { id: 'm12', num: 12, estTime: '21.38 - 21.48', group: 'B', home: 'F', away: 'G', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null }
     ];
 
     const DEFAULT_KNOCKOUT = {
-      sf1:   { id: 'sf1',   title: 'Semifinal 1',   estTime: '22.00 - 22.10', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
-      sf2:   { id: 'sf2',   title: 'Semifinal 2',   estTime: '22.15 - 22.25', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
-      final: { id: 'final', title: 'GRAND FINAL 🏆', estTime: '22.30 - 22.40', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null }
+      sf1: { id: 'sf1', title: 'Semifinal 1', estTime: '22.00 - 22.10', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
+      sf2: { id: 'sf2', title: 'Semifinal 2', estTime: '22.15 - 22.25', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
+      final: { id: 'final', title: 'GRAND FINAL', estTime: '22.30 - 22.40', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null }
     };
 
     // ==========================================
@@ -454,16 +552,65 @@
     let pendingDrawAction = null;   // 'full' | 'schedule' | 'default'
     let isDrawing = false;
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeScore(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 0;
+      return Math.min(99, Math.max(0, Math.floor(n)));
+    }
+
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.teams) state.teams = parsed.teams;
-          if (parsed.matches) state.matches = parsed.matches;
-          if (parsed.knockout) state.knockout = parsed.knockout;
-          if (parsed.paidPlayers) state.paidPlayers = parsed.paidPlayers;
-          if (parsed.activeTimer) state.activeTimer = parsed.activeTimer;
+          if (Array.isArray(parsed.teams) && parsed.teams.length > 0) {
+            state.teams = parsed.teams.map(t => ({
+              ...t,
+              players: Array.isArray(t.players) ? t.players.filter(p => typeof p === 'string' && p.trim()) : []
+            }));
+          }
+          if (Array.isArray(parsed.matches) && parsed.matches.length > 0) {
+            state.matches = parsed.matches.map(m => ({
+              ...m,
+              homeScore: sanitizeScore(m.homeScore),
+              awayScore: sanitizeScore(m.awayScore),
+              finished: !!m.finished
+            }));
+          }
+          if (parsed.knockout && typeof parsed.knockout === 'object') {
+            ['sf1', 'sf2', 'final'].forEach(key => {
+              if (parsed.knockout[key]) {
+                const k = parsed.knockout[key];
+                const cleanTitle = typeof k.title === 'string'
+                  ? k.title.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').trim()
+                  : '';
+                state.knockout[key] = {
+                  ...DEFAULT_KNOCKOUT[key],
+                  ...k,
+                  title: cleanTitle || DEFAULT_KNOCKOUT[key].title,
+                  homeScore: sanitizeScore(k.homeScore),
+                  awayScore: sanitizeScore(k.awayScore),
+                  finished: !!k.finished,
+                  penWinner: k.penWinner === 'home' || k.penWinner === 'away' ? k.penWinner : null
+                };
+              }
+            });
+          }
+          if (parsed.paidPlayers && typeof parsed.paidPlayers === 'object' && !Array.isArray(parsed.paidPlayers)) {
+            state.paidPlayers = parsed.paidPlayers;
+          }
+          if (parsed.activeTimer && typeof parsed.activeTimer === 'object' && parsed.activeTimer.id) {
+            state.activeTimer = parsed.activeTimer;
+          }
         }
       } catch (e) {
         console.error('Gagal memuat data:', e);
@@ -530,7 +677,7 @@
         const ctx = new AudioContext();
         // Triple referee whistle + final chime
         const pattern = [
-          { start: 0.0,  dur: 0.25, freq: 2650 },
+          { start: 0.0, dur: 0.25, freq: 2650 },
           { start: 0.35, dur: 0.25, freq: 2650 },
           { start: 0.70, dur: 0.65, freq: 2800 },
           { start: 1.45, dur: 0.40, freq: 1046 }
@@ -556,7 +703,7 @@
         if (navigator.vibrate) {
           navigator.vibrate([300, 150, 300, 150, 500]);
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function sendBrowserNotification(title, body) {
@@ -564,7 +711,7 @@
         if ('Notification' in window && Notification.permission === 'granted') {
           new Notification(title, { body });
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // ==========================================
@@ -612,7 +759,7 @@
         if ('Notification' in window && Notification.permission === 'default') {
           Notification.requestPermission();
         }
-      } catch (e) {}
+      } catch (e) { }
 
       // Check if another match is already active
       if (state.activeTimer && !(state.activeTimer.type === type && state.activeTimer.id === id)) {
@@ -683,7 +830,7 @@
 
       saveState();
       render();
-      showToast(`▶ Match dimulai (${startWIB})`);
+      showToast(`Match dimulai (${startWIB})`);
     }
 
     function togglePauseActiveMatch() {
@@ -695,12 +842,12 @@
         t.targetEndTimestamp = now + t.remainingMsWhenPaused;
         t.targetEndWIB = formatWIB(new Date(t.targetEndTimestamp), false);
         t.paused = false;
-        showToast('▶ Timer dilanjutkan');
+        showToast('Timer dilanjutkan');
       } else {
         // Pause
         t.remainingMsWhenPaused = Math.max(0, t.targetEndTimestamp - Date.now());
         t.paused = true;
-        showToast('⏸ Timer dijeda');
+        showToast('Timer dijeda');
       }
       saveState();
       renderActiveMatchBanner();
@@ -747,7 +894,16 @@
       closeTimeUpModal();
       saveState();
       render();
-      if (showMsg) showToast(`✓ Match selesai (${endWIB})`);
+      if (showMsg) {
+        if (type === 'knockout') {
+          const k = state.knockout[id];
+          if (k && k.homeScore === k.awayScore && !k.penWinner) {
+            showToast(`Match seri (${endWIB}) - pilih pemenang adu penalti`);
+            return;
+          }
+        }
+        showToast(`Match selesai (${endWIB})`);
+      }
     }
 
     function openCancelMatchModal(type, id) {
@@ -771,7 +927,7 @@
 
       const desc = document.getElementById('cancel-match-desc');
       if (desc) {
-        desc.innerHTML = `Timer, jam mulai aktual, dan skor untuk <strong class="text-white">${homeName} vs ${awayName}</strong> (${label}) akan di-reset kembali ke status <strong class="text-neutral-200">Belum Mulai (0 - 0)</strong>.`;
+        desc.innerHTML = `Timer, jam mulai aktual, dan skor untuk <strong class="text-white">${escapeHtml(homeName)} vs ${escapeHtml(awayName)}</strong> (${escapeHtml(label)}) akan di-reset kembali ke status <strong class="text-neutral-200">Belum Mulai (0 - 0)</strong>.`;
       }
 
       const modal = document.getElementById('cancel-match-modal');
@@ -871,9 +1027,9 @@
       if (!info) return;
 
       const nowWIB = formatWIB(new Date(), false);
-      showToast(`⏱️ WAKTU HABIS! ${info.homeName} vs ${info.awayName}`);
+      showToast(`WAKTU HABIS! ${info.homeName} vs ${info.awayName}`);
       sendBrowserNotification(
-        '⏱️ WAKTU HABIS! Pertandingan Selesai',
+        'WAKTU HABIS! Pertandingan Selesai',
         `${info.homeName} ${info.homeScore} - ${info.awayScore} ${info.awayName} (${state.activeTimer.startWIB} - ${nowWIB})`
       );
 
@@ -897,20 +1053,20 @@
         box.innerHTML = `
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-2">
-              <span class="text-xs font-black text-white">${info.homeName}</span>
+              <span class="text-xs font-black text-white">${escapeHtml(info.homeName)}</span>
               <div class="flex items-center gap-1.5">
-                <button onclick="adjustActiveScore('home', -1)" class="w-8 h-8 rounded-lg bg-[#121212] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <button type="button" onclick="adjustActiveScore('home', -1)" ${info.homeScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#121212] border border-[#222222] text-neutral-200 font-bold ${info.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
                 <span class="w-6 text-center text-2xl font-black tabular-nums text-[#00E676]">${info.homeScore}</span>
-                <button onclick="adjustActiveScore('home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/20 border border-[#00E676]/50 text-[#00E676] font-bold">+</button>
+                <button type="button" onclick="adjustActiveScore('home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/20 border border-[#00E676]/50 text-[#00E676] font-bold">+</button>
               </div>
             </div>
             <span class="text-xs font-black text-neutral-600">VS</span>
             <div class="flex flex-col items-center gap-2">
-              <span class="text-xs font-black text-white">${info.awayName}</span>
+              <span class="text-xs font-black text-white">${escapeHtml(info.awayName)}</span>
               <div class="flex items-center gap-1.5">
-                <button onclick="adjustActiveScore('away', -1)" class="w-8 h-8 rounded-lg bg-[#121212] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <button type="button" onclick="adjustActiveScore('away', -1)" ${info.awayScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#121212] border border-[#222222] text-neutral-200 font-bold ${info.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
                 <span class="w-6 text-center text-2xl font-black tabular-nums text-[#00E676]">${info.awayScore}</span>
-                <button onclick="adjustActiveScore('away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/20 border border-[#00E676]/50 text-[#00E676] font-bold">+</button>
+                <button type="button" onclick="adjustActiveScore('away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/20 border border-[#00E676]/50 text-[#00E676] font-bold">+</button>
               </div>
             </div>
           </div>
@@ -1048,9 +1204,9 @@
           <div class="flex items-center justify-between gap-2">
             <!-- Score Quick Control -->
             <div class="flex items-center gap-1.5 min-w-0">
-              <button onclick="adjustActiveScore('home', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${info.homeName}</button>
+              <button type="button" title="Tambah +1 gol" onclick="adjustActiveScore('home', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${escapeHtml(info.homeName)}</button>
               <span class="text-lg font-black tabular-nums text-white px-1">${info.homeScore}-${info.awayScore}</span>
-              <button onclick="adjustActiveScore('away', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${info.awayName}</button>
+              <button type="button" title="Tambah +1 gol" onclick="adjustActiveScore('away', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${escapeHtml(info.awayName)}</button>
             </div>
 
             <!-- Big Countdown -->
@@ -1062,17 +1218,17 @@
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button onclick="togglePauseActiveMatch()" class="flex-1 py-1.5 rounded-lg ${t.paused ? 'bg-[#00E676] text-black' : 'bg-amber-400/20 border border-amber-400/40 text-amber-300'} font-extrabold text-[11px] active:scale-95 transition">
-              ${t.paused ? '▶ Lanjut' : '⏸ Pause'}
+            <button type="button" onclick="togglePauseActiveMatch()" class="flex-1 py-1.5 rounded-lg ${t.paused ? 'bg-[#00E676] text-black' : 'bg-amber-400/20 border border-amber-400/40 text-amber-300'} font-extrabold text-[11px] active:scale-95 transition">
+              ${t.paused ? 'Lanjut' : 'Pause'}
             </button>
-            <button onclick="addExtraMinuteToActive()" class="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#222222] text-[#00E676] font-extrabold text-[11px] active:scale-95 transition">
+            <button type="button" onclick="addExtraMinuteToActive()" class="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#222222] text-[#00E676] font-extrabold text-[11px] active:scale-95 transition">
               +1m
             </button>
-            <button onclick="openCancelMatchModal('${t.type}', '${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-400 font-extrabold text-[11px] active:scale-95 transition">
-              ✕ Batal
+            <button type="button" onclick="openCancelMatchModal('${t.type}', '${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-400 font-extrabold text-[11px] active:scale-95 transition">
+              Batal
             </button>
-            <button onclick="finishActiveMatch(true)" class="flex-1 py-1.5 rounded-lg bg-[#00E676] text-black font-black text-[11px] active:scale-95 transition">
-              ✓ Selesai
+            <button type="button" onclick="finishActiveMatch(true)" class="flex-1 py-1.5 rounded-lg bg-[#00E676] text-black font-black text-[11px] active:scale-95 transition">
+              Selesai
             </button>
           </div>
         </div>
@@ -1148,8 +1304,11 @@
     function updateMatchScore(matchId, side, delta) {
       const m = state.matches.find(x => x.id === matchId);
       if (!m) return;
-      if (side === 'home') m.homeScore = Math.max(0, m.homeScore + delta);
-      else m.awayScore = Math.max(0, m.awayScore + delta);
+      const key = side === 'home' ? 'homeScore' : 'awayScore';
+      const current = sanitizeScore(m[key]);
+      const next = sanitizeScore(current + delta);
+      if (next === current) return;
+      m[key] = next;
       saveState();
       render();
     }
@@ -1162,8 +1321,11 @@
     function updateKnockoutScore(key, side, delta) {
       const k = state.knockout[key];
       if (!k) return;
-      if (side === 'home') k.homeScore = Math.max(0, k.homeScore + delta);
-      else k.awayScore = Math.max(0, k.awayScore + delta);
+      const field = side === 'home' ? 'homeScore' : 'awayScore';
+      const current = sanitizeScore(k[field]);
+      const next = sanitizeScore(current + delta);
+      if (next === current) return;
+      k[field] = next;
       if (k.homeScore !== k.awayScore) k.penWinner = null;
       saveState();
       render();
@@ -1193,16 +1355,38 @@
       const input = document.getElementById(`add-player-${teamId}`);
       const gkCheck = document.getElementById(`add-gk-${teamId}`);
       if (!input) return;
-      let name = input.value.trim();
+      let name = input.value.trim().replace(/\s+/g, ' ');
       if (!name) {
         showToast('Masukkan nama pemain dulu');
+        input.focus();
         return;
       }
-      if (gkCheck && gkCheck.checked && !isGK(name)) {
-        name += ' (GK)';
+      if (name.length > 40) {
+        showToast('Nama pemain maksimal 40 karakter');
+        input.focus();
+        return;
+      }
+      if (gkCheck && gkCheck.checked) {
+        const cleanedBase = name.replace(/\s*\(?\s*gk\s*\)?$/i, '').trim();
+        if (!cleanedBase) {
+          showToast('Masukkan nama pemain dulu');
+          input.focus();
+          return;
+        }
+        name = `${cleanedBase} (GK)`;
       }
       const team = getTeamById(teamId);
       if (!team) return;
+
+      const normalizeBase = (str) => str.replace(/\s*\(\s*gk\s*\)\s*/gi, '').trim().toLowerCase();
+      const targetBase = normalizeBase(name);
+      const alreadyExists = team.players.some(p => normalizeBase(p) === targetBase);
+      if (alreadyExists) {
+        showToast(`Pemain "${name}" sudah ada di ${team.name}`);
+        input.focus();
+        return;
+      }
+
       team.players.push(name);
       saveState();
       render();
@@ -1225,38 +1409,49 @@
     }
 
     function copyText(text, msg) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(msg || 'Tersalin ke Clipboard!');
-      } catch (e) {
-        showToast('Gagal menyalin');
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? (msg || 'Tersalin ke Clipboard!') : 'Gagal menyalin');
+        } catch (e) {
+          showToast('Gagal menyalin');
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg || 'Tersalin ke Clipboard!'))
+          .catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
       }
     }
 
     function copyStandingsToWA() {
       const standA = calculateStandings('A');
       const standB = calculateStandings('B');
-      let text = `🏆 *UPDATE KLASEMEN ACHILLES CUP*\n📅 Senin, 14 Des 2026 | 19.00–23.00 WIB\n\n*GRUP A*\n`;
+      let text = `*UPDATE KLASEMEN ACHILLES CUP*\nSenin, 14 Des 2026 | 19.00–23.00 WIB\n\n*GRUP A*\n`;
       standA.forEach((t, i) => {
-        text += `${i < 2 ? '✅' : '▫️'} ${i + 1}. ${t.name} | M:${t.played} | SG:${t.gd >= 0 ? '+' + t.gd : t.gd} | *${t.points} Poin*\n`;
+        text += `${i < 2 ? '[Lolos]' : '-'} ${i + 1}. ${t.name} | M:${t.played} | SG:${t.gd >= 0 ? '+' + t.gd : t.gd} | *${t.points} Poin*\n`;
       });
       text += `\n*GRUP B*\n`;
       standB.forEach((t, i) => {
-        text += `${i < 2 ? '✅' : '▫️'} ${i + 1}. ${t.name} | M:${t.played} | SG:${t.gd >= 0 ? '+' + t.gd : t.gd} | *${t.points} Poin*\n`;
+        text += `${i < 2 ? '[Lolos]' : '-'} ${i + 1}. ${t.name} | M:${t.played} | SG:${t.gd >= 0 ? '+' + t.gd : t.gd} | *${t.points} Poin*\n`;
       });
       const done = state.matches.filter(m => m.finished);
       if (done.length > 0) {
-        text += `\n⚽ *HASIL MATCH*\n`;
+        text += `\n*HASIL MATCH*\n`;
         done.forEach(m => {
-          const timeInfo = m.actualStartWIB ? ` (${m.actualStartWIB.replace(' WIB','')}-${(m.actualEndWIB||'').replace(' WIB','')})` : '';
+          const timeInfo = m.actualStartWIB ? ` (${m.actualStartWIB.replace(' WIB', '')}-${(m.actualEndWIB || '').replace(' WIB', '')})` : '';
           text += `• [Grup ${m.group}] ${getTeamLabel(m.home)} ${m.homeScore} - ${m.awayScore} ${getTeamLabel(m.away)}${timeInfo}\n`;
         });
       }
@@ -1271,10 +1466,10 @@
         details += `\n*${team.name}${sub}*\n`;
         team.players.forEach((p, idx) => {
           const paid = !!state.paidPlayers[`${team.id}_${idx}`];
-          details += `${idx + 1}. ${p} ${paid ? '✅' : '⬜'}\n`;
+          details += `${idx + 1}. ${p} ${paid ? '[Lunas]' : '[Belum]'}\n`;
         });
       });
-      let text = `💰 *REKAP HTM ACHILLES CUP*\n`;
+      let text = `*REKAP HTM ACHILLES CUP*\n`;
       text += `Terkumpul: *${formatRupiah(htm.totalCollected)}* / ${formatRupiah(htm.totalTarget)}\n`;
       text += `Lunas: *${htm.totalPaid}/${htm.totalPlayers}* pemain\n`;
       text += `DANA: *Sandro Sihombing* (Pemain 40k | GK 35k)\n`;
@@ -1299,7 +1494,7 @@
       const anyGroup = state.matches.some(m => m.finished || m.homeScore > 0 || m.awayScore > 0 || m.actualStartWIB);
       const anyKO = ['sf1', 'sf2', 'final'].some(k => {
         const ko = state.knockout[k];
-        return ko.finished || ko.homeScore > 0 || ko.awayScore > 0 || ko.actualStartWIB;
+        return ko.finished || ko.homeScore > 0 || ko.awayScore > 0 || ko.actualStartWIB || ko.penWinner;
       });
       return anyGroup || anyKO;
     }
@@ -1442,7 +1637,7 @@
       isDrawing = true;
       const statusEl = document.getElementById('draw-status-text');
       if (statusEl) {
-        statusEl.textContent = action === 'default' ? 'Mengembalikan ke pengaturan default...' : '🎲 Mengacak undian secara live...';
+        statusEl.textContent = action === 'default' ? 'Mengembalikan ke pengaturan default...' : 'Mengacak undian secara live...';
         statusEl.className = 'text-[11px] text-center text-amber-400 font-extrabold';
       }
 
@@ -1459,11 +1654,11 @@
         isDrawing = false;
         renderDrawModalGroups(false, true);
         if (statusEl) {
-          statusEl.textContent = '✓ Grup & Jadwal dikembalikan ke Default (A–D / E–H).';
+          statusEl.textContent = 'Grup & Jadwal dikembalikan ke Default (A–D / E–H).';
           statusEl.className = 'text-[11px] text-center text-[#00E676] font-extrabold';
         }
         render();
-        showToast('↺ Grup & Jadwal dikembalikan ke Default');
+        showToast('Grup & Jadwal dikembalikan ke Default');
         return;
       }
 
@@ -1508,12 +1703,12 @@
           renderDrawModalGroups(false, true);
           if (statusEl) {
             statusEl.textContent = action === 'full'
-              ? '✅ Undian Grup A & B + 12 Jadwal baru terkunci!'
-              : '✅ Jadwal baru (Siapa Jumpa Siapa) terkunci!';
+              ? 'Undian Grup A & B + 12 Jadwal baru terkunci!'
+              : 'Jadwal baru (Siapa Jumpa Siapa) terkunci!';
             statusEl.className = 'text-[11px] text-center text-[#00E676] font-extrabold';
           }
           render();
-          showToast(action === 'full' ? '🎲 Grup & Jadwal berhasil diacak!' : '🔀 Jadwal pertandingan berhasil diacak!');
+          showToast(action === 'full' ? 'Grup & Jadwal berhasil diacak!' : 'Jadwal pertandingan berhasil diacak!');
         }
       }, 90);
     }
@@ -1521,9 +1716,9 @@
     function copyDrawToWA() {
       const gA = state.teams.filter(t => t.group === 'A').map(t => t.name).join(' | ');
       const gB = state.teams.filter(t => t.group === 'B').map(t => t.name).join(' | ');
-      let text = `🎲 *HASIL UNDIAN & JADWAL ACHILLES CUP*\n`;
-      text += `📅 Senin, 14 Desember 2026 | ⏰ 19.00 – 23.00 WIB\n`;
-      text += `📍 Achilles Minisoccer, Jln. Sunggal\n\n`;
+      let text = `*HASIL UNDIAN & JADWAL ACHILLES CUP*\n`;
+      text += `Senin, 14 Desember 2026 | 19.00 – 23.00 WIB\n`;
+      text += `Achilles Minisoccer, Jln. Sunggal\n\n`;
       text += `*PEMBAGIAN GRUP*\n`;
       text += `• *Grup A:* ${gA}\n`;
       text += `• *Grup B:* ${gB}\n\n`;
@@ -1534,8 +1729,8 @@
       text += `\n*FASE GUGUR*\n`;
       text += `• 22.00 - 22.10 | SEMIFINAL 1 (Juara A vs Runner-up B)\n`;
       text += `• 22.15 - 22.25 | SEMIFINAL 2 (Juara B vs Runner-up A)\n`;
-      text += `• 22.30 - 22.40 | GRAND FINAL 🏆\n`;
-      text += `• 22.40 - 23.00 | Trophy Ceremony & Foto Bersama 📸`;
+      text += `• 22.30 - 22.40 | GRAND FINAL\n`;
+      text += `• 22.40 - 23.00 | Trophy Ceremony & Foto Bersama`;
       copyText(text, 'Hasil Undian & Jadwal tersalin untuk WA!');
     }
 
@@ -1605,7 +1800,7 @@
       if (isLive) {
         timeDisplay = `<span class="text-[11px] font-extrabold text-[#00E676] tabular-nums">Mulai ${state.activeTimer.startWIB}</span>`;
       } else if (m.finished && m.actualStartWIB) {
-        timeDisplay = `<span class="text-[11px] font-bold text-[#00E676] tabular-nums">${m.actualStartWIB.replace(' WIB','')} - ${m.actualEndWIB || ''}</span>`;
+        timeDisplay = `<span class="text-[11px] font-bold text-[#00E676] tabular-nums">${m.actualStartWIB.replace(' WIB', '')} - ${m.actualEndWIB || ''}</span>`;
       }
 
       return `
@@ -1621,20 +1816,20 @@
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676] text-black text-[10px] font-black uppercase">
                   <span class="w-1.5 h-1.5 rounded-full bg-black live-dot"></span> LIVE
                 </span>
-                <button onclick="openCancelMatchModal('group', '${m.id}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
-                  ✕ Batal
+                <button type="button" onclick="openCancelMatchModal('group', '${m.id}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
+                  Batal
                 </button>
               </div>
             ` : m.finished ? `
               <div class="flex items-center gap-1.5 shrink-0">
-                <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">✓ SELESAI</span>
-                <button onclick="openCancelMatchModal('group', '${m.id}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
-                  ✕ Batal
+                <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">SELESAI</span>
+                <button type="button" onclick="openCancelMatchModal('group', '${m.id}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
+                  Batal
                 </button>
               </div>
             ` : `
-              <button onclick="requestStartMatch('group', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition">
-                ▶ Mulai Match
+              <button type="button" onclick="requestStartMatch('group', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition">
+                Mulai Match
               </button>
             `}
           </div>
@@ -1642,22 +1837,22 @@
           <!-- Score Row -->
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-2">
-              <span class="text-sm font-black text-white text-center">${getTeamLabel(m.home)}</span>
+              <span class="text-sm font-black text-white text-center">${escapeHtml(getTeamLabel(m.home))}</span>
               <div class="flex items-center gap-2">
-                <button onclick="updateMatchScore('${m.id}', 'home', -1)" class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center">−</button>
+                <button type="button" onclick="updateMatchScore('${m.id}', 'home', -1)" ${m.homeScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
                 <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.homeScore}</span>
-                <button onclick="updateMatchScore('${m.id}', 'home', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
+                <button type="button" onclick="updateMatchScore('${m.id}', 'home', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
               </div>
             </div>
 
             <div class="text-[11px] font-black text-neutral-600 px-1">VS</div>
 
             <div class="flex flex-col items-center gap-2">
-              <span class="text-sm font-black text-white text-center">${getTeamLabel(m.away)}</span>
+              <span class="text-sm font-black text-white text-center">${escapeHtml(getTeamLabel(m.away))}</span>
               <div class="flex items-center gap-2">
-                <button onclick="updateMatchScore('${m.id}', 'away', -1)" class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center">−</button>
+                <button type="button" onclick="updateMatchScore('${m.id}', 'away', -1)" ${m.awayScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
                 <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.awayScore}</span>
-                <button onclick="updateMatchScore('${m.id}', 'away', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
+                <button type="button" onclick="updateMatchScore('${m.id}', 'away', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
               </div>
             </div>
           </div>
@@ -1676,20 +1871,20 @@
       let html = `
         <!-- Live Drawing & Copy Schedule Action Bar -->
         <div class="grid grid-cols-[1fr_auto] gap-2">
-          <button onclick="openDrawModal()" class="py-2.5 px-3 rounded-xl bg-[#00E676]/15 border border-[#00E676]/50 hover:bg-[#00E676]/25 active:scale-[0.98] text-[#00E676] font-black text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition">
-            <span>🎲</span> Acak Grup & Jadwal
+          <button type="button" onclick="openDrawModal()" class="py-2.5 px-3 rounded-xl bg-[#00E676]/15 border border-[#00E676]/50 hover:bg-[#00E676]/25 active:scale-[0.98] text-[#00E676] font-black text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition">
+            Acak Grup & Jadwal
           </button>
-          <button onclick="copyDrawToWA()" title="Salin Hasil Undian & Jadwal ke WA" class="py-2.5 px-3 rounded-xl bg-[#121212] border border-[#222222] hover:border-[#00E676]/40 active:scale-[0.98] text-neutral-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-            <span>📋</span> WA
+          <button type="button" onclick="copyDrawToWA()" title="Salin Hasil Undian & Jadwal ke WA" class="py-2.5 px-3 rounded-xl bg-[#121212] border border-[#222222] hover:border-[#00E676]/40 active:scale-[0.98] text-neutral-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            Salin WA
           </button>
         </div>
 
         <!-- Filter Pills -->
         <div class="grid grid-cols-4 gap-1.5">
           ${filters.map(f => {
-            const active = state.matchFilter === f.id;
-            return `<button onclick="setMatchFilter('${f.id}')" class="py-2 rounded-xl text-[11px] font-extrabold tracking-wide transition ${active ? 'bg-[#00E676] text-black' : 'bg-[#121212] text-neutral-400 border border-[#222222] hover:text-white'}">${f.label}</button>`;
-          }).join('')}
+        const active = state.matchFilter === f.id;
+        return `<button onclick="setMatchFilter('${f.id}')" class="py-2 rounded-xl text-[11px] font-extrabold tracking-wide transition ${active ? 'bg-[#00E676] text-black' : 'bg-[#121212] text-neutral-400 border border-[#222222] hover:text-white'}">${f.label}</button>`;
+      }).join('')}
         </div>
       `;
 
@@ -1733,7 +1928,7 @@
           </div>
           <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
             <span class="font-bold text-neutral-400 tabular-nums">22.40 - 23.00</span>
-            <span class="font-semibold text-[#00E676]">🏆 Trophy Ceremony & Foto Bersama</span>
+            <span class="font-semibold text-[#00E676]">Trophy Ceremony & Foto Bersama</span>
           </div>
         `;
       }
@@ -1767,8 +1962,8 @@
               </thead>
               <tbody class="divide-y divide-[#222222]/70 text-xs">
                 ${data.map((t, idx) => {
-                  const isQual = idx < 2;
-                  return `
+        const isQual = idx < 2;
+        return `
                     <tr class="${isQual ? 'bg-[#00E676]/[0.06]' : ''}">
                       <td class="py-3 pl-3 pr-1 font-extrabold tabular-nums ${isQual ? 'text-[#00E676]' : 'text-neutral-500'}">
                         <div class="flex items-center gap-1.5">
@@ -1791,7 +1986,7 @@
                       <td class="py-3 pl-1 pr-3 text-center font-black text-sm tabular-nums ${isQual ? 'text-[#00E676]' : 'text-white'}">${t.points}</td>
                     </tr>
                   `;
-                }).join('')}
+      }).join('')}
               </tbody>
             </table>
           </div>
@@ -1828,7 +2023,7 @@
       if (isLive) {
         timeDisplay = `<span class="text-[11px] text-[#00E676] font-extrabold tabular-nums ml-1.5">Mulai ${state.activeTimer.startWIB}</span>`;
       } else if (k.finished && k.actualStartWIB) {
-        timeDisplay = `<span class="text-[11px] text-[#00E676] font-bold tabular-nums ml-1.5">${k.actualStartWIB.replace(' WIB','')} - ${k.actualEndWIB || ''}</span>`;
+        timeDisplay = `<span class="text-[11px] text-[#00E676] font-bold tabular-nums ml-1.5">${k.actualStartWIB.replace(' WIB', '')} - ${k.actualEndWIB || ''}</span>`;
       }
 
       return `
@@ -1843,55 +2038,55 @@
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676] text-black text-[10px] font-black uppercase">
                   <span class="w-1.5 h-1.5 rounded-full bg-black live-dot"></span> LIVE
                 </span>
-                <button onclick="openCancelMatchModal('knockout', '${key}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
-                  ✕ Batal
+                <button type="button" onclick="openCancelMatchModal('knockout', '${key}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
+                  Batal
                 </button>
               </div>
             ` : k.finished ? `
               <div class="flex items-center gap-1.5 shrink-0">
-                <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">✓ SELESAI</span>
-                <button onclick="openCancelMatchModal('knockout', '${key}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
-                  ✕ Batal
+                <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">SELESAI</span>
+                <button type="button" onclick="openCancelMatchModal('knockout', '${key}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
+                  Batal
                 </button>
               </div>
             ` : `
-              <button onclick="requestStartMatch('knockout', '${key}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition shrink-0">
-                ▶ Mulai Match
+              <button type="button" onclick="requestStartMatch('knockout', '${key}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition shrink-0">
+                Mulai Match
               </button>
             `}
           </div>
 
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-2">
-              <span class="text-xs font-extrabold text-white text-center leading-tight">${matchup.home}</span>
+              <span class="text-xs font-extrabold text-white text-center leading-tight">${escapeHtml(matchup.home)}</span>
               <div class="flex items-center gap-1.5">
-                <button onclick="updateKnockoutScore('${key}', 'home', -1)" class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <button type="button" onclick="updateKnockoutScore('${key}', 'home', -1)" ${k.homeScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
                 <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.homeScore}</span>
-                <button onclick="updateKnockoutScore('${key}', 'home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
+                <button type="button" onclick="updateKnockoutScore('${key}', 'home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
               </div>
             </div>
 
             <div class="text-[11px] font-black text-neutral-600">VS</div>
 
             <div class="flex flex-col items-center gap-2">
-              <span class="text-xs font-extrabold text-white text-center leading-tight">${matchup.away}</span>
+              <span class="text-xs font-extrabold text-white text-center leading-tight">${escapeHtml(matchup.away)}</span>
               <div class="flex items-center gap-1.5">
-                <button onclick="updateKnockoutScore('${key}', 'away', -1)" class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <button type="button" onclick="updateKnockoutScore('${key}', 'away', -1)" ${k.awayScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
                 <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.awayScore}</span>
-                <button onclick="updateKnockoutScore('${key}', 'away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
+                <button type="button" onclick="updateKnockoutScore('${key}', 'away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
               </div>
             </div>
           </div>
 
-          ${isTied ? `
+          ${isTied && (isLive || k.finished) ? `
             <div class="pt-2.5 border-t border-[#222222]">
               <p class="text-[10px] text-[#00E676] font-bold uppercase tracking-wider text-center mb-2">Skor Seri — Pilih Pemenang Adu Penalti:</p>
               <div class="grid grid-cols-2 gap-2">
-                <button onclick="setKnockoutPenWinner('${key}', 'home')" class="py-2 px-2 rounded-xl text-[11px] font-extrabold border transition ${k.penWinner === 'home' ? 'bg-[#00E676] text-black border-[#00E676]' : 'bg-[#1A1A1A] text-neutral-300 border-[#222222]'}">
-                  ⚽ ${matchup.home}
+                <button type="button" onclick="setKnockoutPenWinner('${key}', 'home')" class="py-2 px-2 rounded-xl text-[11px] font-extrabold border transition ${k.penWinner === 'home' ? 'bg-[#00E676] text-black border-[#00E676]' : 'bg-[#1A1A1A] text-neutral-300 border-[#222222]'}">
+                  ${escapeHtml(matchup.home)}
                 </button>
-                <button onclick="setKnockoutPenWinner('${key}', 'away')" class="py-2 px-2 rounded-xl text-[11px] font-extrabold border transition ${k.penWinner === 'away' ? 'bg-[#00E676] text-black border-[#00E676]' : 'bg-[#1A1A1A] text-neutral-300 border-[#222222]'}">
-                  ⚽ ${matchup.away}
+                <button type="button" onclick="setKnockoutPenWinner('${key}', 'away')" class="py-2 px-2 rounded-xl text-[11px] font-extrabold border transition ${k.penWinner === 'away' ? 'bg-[#00E676] text-black border-[#00E676]' : 'bg-[#1A1A1A] text-neutral-300 border-[#222222]'}">
+                  ${escapeHtml(matchup.away)}
                 </button>
               </div>
             </div>
@@ -1906,9 +2101,13 @@
       if (m.final.winner) {
         banner = `
           <div class="bg-gradient-to-b from-[#00E676]/25 to-[#121212] border border-[#00E676] rounded-2xl p-5 text-center space-y-1.5 shadow-[0_0_28px_rgba(0,230,118,0.22)]">
-            <div class="text-5xl trophy-bounce inline-block">🏆</div>
+            <div class="w-12 h-12 rounded-2xl bg-[#00E676]/20 border border-[#00E676]/40 text-[#00E676] trophy-bounce inline-flex items-center justify-center mx-auto">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-14h10v4a5 5 0 01-10 0V7zm10 1h2a2 2 0 010 4h-2M7 8H5a2 2 0 000 4h2" />
+              </svg>
+            </div>
             <p class="text-[10px] font-black uppercase tracking-widest text-[#00E676]">Champion • Trophy Ceremony</p>
-            <h2 class="text-2xl font-black text-white uppercase">${m.final.winner}</h2>
+            <h2 class="text-2xl font-black text-white uppercase">${escapeHtml(m.final.winner)}</h2>
             <p class="text-xs text-neutral-400">Achilles Minisoccer Cup • 14 Des 2026</p>
           </div>
         `;
@@ -1925,7 +2124,7 @@
           ${renderKnockoutCard('final', m.final, true)}
           <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
             <span class="font-bold text-neutral-400 tabular-nums">22.40 - 23.00</span>
-            <span class="font-semibold text-[#00E676]">🏆 Trophy Ceremony & Foto Bersama</span>
+            <span class="font-semibold text-[#00E676]">Trophy Ceremony & Foto Bersama</span>
           </div>
         </div>
       `;
@@ -2014,30 +2213,30 @@
               <div class="px-3 pb-3 pt-1 border-t border-[#222222] space-y-2">
                 <div class="divide-y divide-[#222222]/60">
                   ${team.players.map((p, idx) => {
-                    const paid = !!state.paidPlayers[`${team.id}_${idx}`];
-                    const gk = isGK(p);
-                    return `
-                      <label onclick="togglePlayerPaid('${team.id}', ${idx})" class="flex items-center justify-between py-2.5 px-1.5 rounded-lg cursor-pointer hover:bg-[#1A1A1A] transition">
-                        <div class="flex items-center gap-3">
-                          <div class="w-5 h-5 rounded-md border flex items-center justify-center transition ${paid ? 'bg-[#00E676] border-[#00E676] text-black' : 'border-neutral-600 bg-[#1A1A1A]'}">
+          const paid = !!state.paidPlayers[`${team.id}_${idx}`];
+          const gk = isGK(p);
+          return `
+                      <button type="button" onclick="togglePlayerPaid('${team.id}', ${idx})" class="w-full text-left flex items-center justify-between py-2.5 px-1.5 rounded-lg cursor-pointer hover:bg-[#1A1A1A] transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${paid ? 'bg-[#00E676] border-[#00E676] text-black' : 'border-neutral-600 bg-[#1A1A1A]'}">
                             ${paid ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                           </div>
-                          <span class="text-xs font-semibold ${paid ? 'text-neutral-500 line-through' : 'text-white'}">${idx + 1}. ${p}</span>
+                          <span class="text-xs font-semibold truncate ${paid ? 'text-neutral-500 line-through' : 'text-white'}">${idx + 1}. ${escapeHtml(p)}</span>
                         </div>
-                        <span class="text-[10px] font-extrabold tabular-nums px-2 py-0.5 rounded-md ${gk ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-[#1A1A1A] text-neutral-300 border border-[#222222]'}">${gk ? '35k' : '40k'}</span>
-                      </label>
+                        <span class="text-[10px] font-extrabold tabular-nums px-2 py-0.5 rounded-md shrink-0 ${gk ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-[#1A1A1A] text-neutral-300 border border-[#222222]'}">${gk ? '35k' : '40k'}</span>
+                      </button>
                     `;
-                  }).join('')}
+        }).join('')}
                 </div>
 
                 <!-- Add Player Inline Form with GK Toggle -->
                 <div class="flex items-center gap-1.5 pt-2 border-t border-[#222222]">
-                  <input id="add-player-${team.id}" type="text" placeholder="Nama pemain baru..." class="flex-1 min-w-0 bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 outline-none" />
+                  <input id="add-player-${team.id}" type="text" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();addPlayerToTeam('${team.id}');}" placeholder="Nama pemain baru..." class="flex-1 min-w-0 bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 outline-none" />
                   <label class="flex items-center gap-1 px-2 py-2 rounded-xl bg-[#1A1A1A] border border-[#222222] text-[10px] font-bold text-amber-400 cursor-pointer shrink-0">
                     <input id="add-gk-${team.id}" type="checkbox" class="accent-[#00E676]" />
                     GK
                   </label>
-                  <button onclick="addPlayerToTeam('${team.id}')" class="px-3 py-2 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-extrabold text-xs hover:bg-[#00E676] hover:text-black transition active:scale-95 shrink-0">
+                  <button type="button" onclick="addPlayerToTeam('${team.id}')" class="px-3 py-2 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-extrabold text-xs hover:bg-[#00E676] hover:text-black transition active:scale-95 shrink-0">
                     +
                   </button>
                 </div>
@@ -2078,4 +2277,5 @@
     };
   </script>
 </body>
+
 </html>
