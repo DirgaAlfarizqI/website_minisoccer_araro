@@ -737,36 +737,33 @@
         body.innerHTML = `
           <div>
             <h3 class="text-base font-extrabold text-white">Login Admin / Wasit</h3>
-            <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Saat ini Anda di <strong class="text-sky-400">Mode Tamu</strong> (lihat live skor). Masukkan PIN Admin untuk mengatur skor.</p>
+            <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Saat ini Anda di <strong class="text-sky-400">Mode Tamu</strong> (lihat live skor). Masukkan PIN Admin untuk mengatur skor & HTM.</p>
           </div>
-          <div class="space-y-2">
-            <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="12" autocomplete="off"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminPin();}"
-              placeholder="Masukkan PIN Admin..."
-              class="w-full text-center tracking-widest font-extrabold bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-3 py-2.5 text-sm text-white placeholder-neutral-500 outline-none" />
-            <p id="admin-pin-error" class="text-[11px] font-bold text-red-400 hidden">PIN salah, silakan coba lagi.</p>
-          </div>
-          <div class="flex gap-2 pt-1">
-            <button type="button" onclick="closeAdminModal()"
-              class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
-              Batal
-            </button>
-            <button type="button" onclick="submitAdminPin()"
-              class="flex-1 py-2.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] text-black font-black text-xs active:scale-95 transition">
-              Masuk
-            </button>
-          </div>
+          <form onsubmit="event.preventDefault(); submitAdminPin();" class="space-y-3">
+            <div class="space-y-2">
+              <div class="relative">
+                <input id="admin-pin-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                  placeholder="Masukkan PIN Admin"
+                  class="w-full text-center tracking-[0.2em] font-extrabold bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-4 py-3 text-base text-white placeholder-neutral-500 outline-none" />
+              </div>
+              <p id="admin-pin-error" class="text-[11px] font-bold text-red-400 hidden">PIN salah, silakan coba lagi.</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="closeAdminModal()"
+                class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
+                Batal
+              </button>
+              <button id="admin-pin-submit" type="submit"
+                class="flex-1 py-2.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] text-black font-black text-xs active:scale-95 transition">
+                Masuk
+              </button>
+            </div>
+          </form>
         `;
       }
       const modal = document.getElementById('admin-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      if (!isAdmin) {
-        setTimeout(() => {
-          const inp = document.getElementById('admin-pin-input');
-          if (inp) inp.focus();
-        }, 60);
-      }
     }
 
     function closeAdminModal() {
@@ -775,11 +772,36 @@
       modal.classList.remove('flex');
     }
 
+    async function callSupabaseRpc(fnName, args) {
+      if (sbClient) {
+        const { data, error } = await sbClient.rpc(fnName, args);
+        if (error) throw error;
+        return data;
+      }
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(args)
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        const err = new Error(errBody.message || `HTTP ${res.status}`);
+        err.code = errBody.code;
+        throw err;
+      }
+      return res.json();
+    }
+
     async function submitAdminPin() {
       const inp = document.getElementById('admin-pin-input');
       const err = document.getElementById('admin-pin-error');
+      const btn = document.getElementById('admin-pin-submit');
       if (!inp) return;
-      const entered = inp.value.trim();
+      const entered = inp.value.replace(/\s+/g, '').trim();
       if (!entered) {
         if (err) {
           err.textContent = 'Masukkan PIN terlebih dahulu.';
@@ -791,14 +813,14 @@
 
       if (err) err.classList.add('hidden');
       inp.disabled = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Memeriksa...';
+      }
 
       try {
-        let valid = false;
-        if (sbClient) {
-          const { data, error } = await sbClient.rpc('verify_admin_pin', { p_pin: entered });
-          if (error) throw error;
-          valid = data === true;
-        }
+        const data = await callSupabaseRpc('verify_admin_pin', { p_pin: entered });
+        const valid = data === true;
 
         if (valid) {
           isAdmin = true;
@@ -813,6 +835,10 @@
             err.classList.remove('hidden');
           }
           inp.disabled = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Masuk';
+          }
           inp.value = '';
           inp.focus();
         }
@@ -823,6 +849,10 @@
           err.classList.remove('hidden');
         }
         inp.disabled = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Masuk';
+        }
         inp.focus();
       }
     }
@@ -924,7 +954,7 @@
     }
 
     async function flushCloudSave() {
-      if (!sbClient || !isAdmin || !adminPin) return;
+      if (!isAdmin || !adminPin) return;
       if (cloudSaving) {
         cloudSaveQueued = true;
         return;
@@ -933,29 +963,24 @@
       cloudSaveQueued = false;
       try {
         const payload = getSerializableState();
-        const { data, error } = await sbClient.rpc('save_tournament_state', {
+        const data = await callSupabaseRpc('save_tournament_state', {
           p_id: TOURNAMENT_ID,
           p_pin: adminPin,
           p_data: payload
         });
-        if (error) {
-          console.error('Gagal sinkron ke server:', error);
-          if (error.code === '42501') {
-            isAdmin = false;
-            adminPin = '';
-            try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
-            render();
-            showToast('Sesi Admin berakhir, silakan login ulang');
-          } else {
-            cloudSyncStatus = 'offline';
-          }
-        } else {
-          if (data) lastCloudUpdatedAt = data;
-          cloudSyncStatus = 'live';
-        }
+        if (data) lastCloudUpdatedAt = data;
+        cloudSyncStatus = 'live';
       } catch (e) {
         console.error('Gagal sinkron ke server:', e);
-        cloudSyncStatus = 'offline';
+        if (e && e.code === '42501') {
+          isAdmin = false;
+          adminPin = '';
+          try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (err) {}
+          render();
+          showToast('Sesi Admin berakhir, silakan login ulang');
+        } else {
+          cloudSyncStatus = 'offline';
+        }
       } finally {
         cloudSaving = false;
         if (cloudSaveQueued) {
@@ -971,7 +996,7 @@
       } catch (e) {
         console.error('Gagal menyimpan data:', e);
       }
-      if (isAdmin && adminPin && sbClient) {
+      if (isAdmin && adminPin) {
         if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
         cloudSaveTimer = setTimeout(() => {
           cloudSaveTimer = null;
@@ -981,18 +1006,28 @@
     }
 
     async function fetchCloudState(silent = true) {
-      if (!sbClient) {
-        cloudSyncStatus = 'offline';
-        return;
-      }
       try {
-        const { data, error } = await sbClient
-          .from('tournament_state')
-          .select('data, updated_at')
-          .eq('id', TOURNAMENT_ID)
-          .maybeSingle();
+        let data = null;
+        if (sbClient) {
+          const res = await sbClient
+            .from('tournament_state')
+            .select('data, updated_at')
+            .eq('id', TOURNAMENT_ID)
+            .maybeSingle();
+          if (res.error) throw res.error;
+          data = res.data;
+        } else {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/tournament_state?id=eq.${TOURNAMENT_ID}&select=data,updated_at`, {
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          data = Array.isArray(rows) ? rows[0] : null;
+        }
 
-        if (error) throw error;
         cloudSyncStatus = 'live';
 
         if (data && data.data && Object.keys(data.data).length > 0) {
@@ -1012,42 +1047,39 @@
     }
 
     function initCloudSync() {
-      if (!sbClient) {
-        cloudSyncStatus = 'offline';
-        return;
-      }
-
       fetchCloudState(false);
 
       // Realtime subscription for instant cross-device score updates
-      sbClient
-        .channel('achilles-live-sync')
-        .on(
-          'postgres_changes',
-          {
-            event: '*',
-            schema: 'public',
-            table: 'tournament_state',
-            filter: `id=eq.${TOURNAMENT_ID}`
-          },
-          (payload) => {
-            const row = payload && payload.new;
-            if (!row || !row.data || Object.keys(row.data).length === 0) return;
-            if (row.updated_at && row.updated_at === lastCloudUpdatedAt) return;
-            lastCloudUpdatedAt = row.updated_at || lastCloudUpdatedAt;
-            cloudSyncStatus = 'live';
-            if (applyStatePayload(row.data)) {
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState())); } catch (e) {}
-              render();
+      if (sbClient) {
+        sbClient
+          .channel('achilles-live-sync')
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'tournament_state',
+              filter: `id=eq.${TOURNAMENT_ID}`
+            },
+            (payload) => {
+              const row = payload && payload.new;
+              if (!row || !row.data || Object.keys(row.data).length === 0) return;
+              if (row.updated_at && row.updated_at === lastCloudUpdatedAt) return;
+              lastCloudUpdatedAt = row.updated_at || lastCloudUpdatedAt;
+              cloudSyncStatus = 'live';
+              if (applyStatePayload(row.data)) {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState())); } catch (e) {}
+                render();
+              }
             }
-          }
-        )
-        .subscribe((status) => {
-          if (status === 'SUBSCRIBED') {
-            cloudSyncStatus = 'live';
-            if (!isAdmin) render();
-          }
-        });
+          )
+          .subscribe((status) => {
+            if (status === 'SUBSCRIBED') {
+              cloudSyncStatus = 'live';
+              if (!isAdmin) render();
+            }
+          });
+      }
 
       // Refresh when returning to tab (important for mobile browsers waking from sleep)
       document.addEventListener('visibilitychange', () => {
@@ -3060,14 +3092,14 @@
           const gk = isGK(p);
           if (!isAdmin) {
             return `
-                      <div class="flex items-center justify-between py-2.5 px-1.5">
-                        <div class="flex items-center gap-3 min-w-0">
-                          <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${paid ? 'bg-[#00E676] border-[#00E676] text-black' : 'border-neutral-700 bg-[#1A1A1A]'}">
-                            ${paid ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                          </div>
+                      <div class="flex items-center justify-between py-2.5 px-1.5 gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
                           <span class="text-xs font-semibold truncate ${paid ? 'text-neutral-500 line-through' : 'text-white'}">${idx + 1}. ${escapeHtml(p)}</span>
                         </div>
-                        <span class="text-[10px] font-extrabold tabular-nums px-2 py-0.5 rounded-md shrink-0 ${gk ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-[#1A1A1A] text-neutral-300 border border-[#222222]'}">${gk ? '35k' : '40k'}</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-md ${paid ? 'bg-[#00E676]/15 text-[#00E676] border border-[#00E676]/35' : 'bg-[#1A1A1A] text-slate-400 border border-[#222222]'}">${paid ? 'Lunas' : 'Belum'}</span>
+                          <span class="text-[10px] font-extrabold tabular-nums px-2 py-0.5 rounded-md ${gk ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-[#1A1A1A] text-neutral-300 border border-[#222222]'}">${gk ? '35k' : '40k'}</span>
+                        </div>
                       </div>
                     `;
           }
