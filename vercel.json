@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/achilles_minisoccer_cup.html",
+      "destination": "/index.html"
+    }
+  ]
+}
