@@ -7,6 +7,8 @@
   <title>Achilles Minisoccer Cup • Real-Time WIB Edition</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS Client (Pinned v2) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -193,14 +195,23 @@
         </div>
       </div>
 
-      <button type="button" onclick="openInfoModal()" aria-label="Info & Pengaturan"
-        class="p-2.5 rounded-2xl bg-[#16202B]/90 border border-slate-400/15 hover:border-[#00E676]/50 active:scale-95 text-slate-300 hover:text-white transition shrink-0">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="role-toggle-btn" onclick="openAdminModal()"
+          class="px-2.5 py-2 rounded-2xl bg-[#16202B]/90 border border-slate-400/15 hover:border-[#00E676]/50 active:scale-95 text-slate-300 hover:text-white text-[11px] font-extrabold transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Admin</span>
+        </button>
+        <button type="button" onclick="openInfoModal()" aria-label="Info & Pengaturan"
+          class="p-2.5 rounded-2xl bg-[#16202B]/90 border border-slate-400/15 hover:border-[#00E676]/50 active:scale-95 text-slate-300 hover:text-white transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- Fresh Glass KPI Stat Cards -->
@@ -419,16 +430,16 @@
           </div>
         </div>
 
-        <div class="pt-2 border-t border-[#222222] space-y-2">
-          <button onclick="playWhistle(); showToast('Tes Bunyi Peluit Wasit');"
+        <div id="info-admin-actions" class="pt-2 border-t border-[#222222] space-y-2 hidden">
+          <button type="button" onclick="playWhistle(); showToast('Tes Bunyi Peluit Wasit');"
             class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 text-[#00E676] font-bold text-xs transition active:scale-95">
             Tes Bunyi Peluit Wasit
           </button>
-          <button onclick="openResetConfirm()"
+          <button type="button" onclick="openResetConfirm()"
             class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 font-bold text-xs transition active:scale-95">
             Reset Semua Data Turnamen
           </button>
-          <p class="text-[10px] text-neutral-500 text-center">Semua data & timer aktif tersimpan otomatis di memori HP.
+          <p class="text-[10px] text-neutral-500 text-center">Semua data & timer aktif tersimpan otomatis di memori perangkat.
           </p>
         </div>
       </div>
@@ -572,6 +583,22 @@
       </div>
     </div>
 
+    <!-- Admin Login / Mode Switch Modal -->
+    <div id="admin-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+      <div
+        class="bg-[#121212] border border-[#00E676]/35 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-2xl bg-[#00E676]/15 border border-[#00E676]/30 text-[#00E676] flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div id="admin-modal-body" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -579,7 +606,15 @@
     // 1. INITIAL DATA & CONSTANTS
     // ==========================================
     const STORAGE_KEY = 'achilles_minisoccer_realtime_wib_v3';
+    const ADMIN_SESSION_KEY = 'achilles_admin_pin_v1';
+    const SUPABASE_URL = 'https://szkfkwmpkggsxgotijwy.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z24Eask1UZXkfpyflXq1Jw_QMxdWw-T';
+    const TOURNAMENT_ID = 'achilles_2026';
     const MATCH_DURATION_MS = 10 * 60 * 1000; // 10 menit (600.000 ms)
+
+    const sbClient = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
 
     const DEFAULT_TEAMS = [
       { id: 'A', name: 'Team A', group: 'A', subtitle: '', players: ['Ndhoi', 'Dhani', 'Fahmi', 'Dion', 'Doni', 'Wahyu WD', 'Ricko (GK)', 'Guntur'] },
@@ -634,6 +669,173 @@
     let pendingDeletePlayer = null; // { teamId, idx } for delete player confirmation modal
     let isDrawing = false;
     let isFocusMinimized = false;
+    let isAdmin = false;
+    let adminPin = '';
+    let cloudSyncStatus = 'syncing'; // 'live' | 'syncing' | 'offline'
+    let cloudSaveTimer = null;
+    let cloudSaving = false;
+    let cloudSaveQueued = false;
+    let lastCloudUpdatedAt = null;
+
+    function loadAdminSession() {
+      try {
+        const savedPin = sessionStorage.getItem(ADMIN_SESSION_KEY);
+        if (savedPin) {
+          adminPin = savedPin;
+          isAdmin = true;
+        }
+      } catch (e) {
+        isAdmin = false;
+        adminPin = '';
+      }
+    }
+
+    function requireAdmin() {
+      if (isAdmin) return true;
+      showToast('Mode Tamu - Login Admin untuk mengatur skor');
+      return false;
+    }
+
+    function updateRoleUI() {
+      const btn = document.getElementById('role-toggle-btn');
+      if (btn) {
+        if (isAdmin) {
+          btn.className = 'px-2.5 py-2 rounded-2xl bg-[#00E676]/15 border border-[#00E676]/45 hover:bg-[#00E676]/25 active:scale-95 text-[#00E676] text-[11px] font-extrabold transition flex items-center gap-1.5';
+          btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#00E676]"></span><span>Admin</span>`;
+        } else {
+          btn.className = 'px-2.5 py-2 rounded-2xl bg-[#16202B]/90 border border-slate-400/15 hover:border-[#00E676]/50 active:scale-95 text-slate-300 hover:text-white text-[11px] font-extrabold transition flex items-center gap-1.5';
+          btn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Admin</span>`;
+        }
+      }
+      const infoAdmin = document.getElementById('info-admin-actions');
+      if (infoAdmin) {
+        infoAdmin.classList.toggle('hidden', !isAdmin);
+      }
+    }
+
+    function openAdminModal() {
+      const body = document.getElementById('admin-modal-body');
+      if (!body) return;
+      if (isAdmin) {
+        body.innerHTML = `
+          <div>
+            <h3 class="text-base font-extrabold text-white">Mode Admin Aktif</h3>
+            <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Anda memiliki akses penuh untuk mengatur timer, skor, undian grup, pemain, dan HTM.</p>
+          </div>
+          <div class="space-y-2 pt-1">
+            <button type="button" onclick="logoutAdmin()"
+              class="w-full py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-400 font-extrabold text-xs active:scale-95 transition">
+              Keluar ke Mode Tamu
+            </button>
+            <button type="button" onclick="closeAdminModal()"
+              class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
+              Tutup
+            </button>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div>
+            <h3 class="text-base font-extrabold text-white">Login Admin / Wasit</h3>
+            <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Saat ini Anda di <strong class="text-sky-400">Mode Tamu</strong> (lihat live skor). Masukkan PIN Admin untuk mengatur skor.</p>
+          </div>
+          <div class="space-y-2">
+            <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="12" autocomplete="off"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminPin();}"
+              placeholder="Masukkan PIN Admin..."
+              class="w-full text-center tracking-widest font-extrabold bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-3 py-2.5 text-sm text-white placeholder-neutral-500 outline-none" />
+            <p id="admin-pin-error" class="text-[11px] font-bold text-red-400 hidden">PIN salah, silakan coba lagi.</p>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeAdminModal()"
+              class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
+              Batal
+            </button>
+            <button type="button" onclick="submitAdminPin()"
+              class="flex-1 py-2.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] text-black font-black text-xs active:scale-95 transition">
+              Masuk
+            </button>
+          </div>
+        `;
+      }
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (!isAdmin) {
+        setTimeout(() => {
+          const inp = document.getElementById('admin-pin-input');
+          if (inp) inp.focus();
+        }, 60);
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitAdminPin() {
+      const inp = document.getElementById('admin-pin-input');
+      const err = document.getElementById('admin-pin-error');
+      if (!inp) return;
+      const entered = inp.value.trim();
+      if (!entered) {
+        if (err) {
+          err.textContent = 'Masukkan PIN terlebih dahulu.';
+          err.classList.remove('hidden');
+        }
+        inp.focus();
+        return;
+      }
+
+      if (err) err.classList.add('hidden');
+      inp.disabled = true;
+
+      try {
+        let valid = false;
+        if (sbClient) {
+          const { data, error } = await sbClient.rpc('verify_admin_pin', { p_pin: entered });
+          if (error) throw error;
+          valid = data === true;
+        }
+
+        if (valid) {
+          isAdmin = true;
+          adminPin = entered;
+          try { sessionStorage.setItem(ADMIN_SESSION_KEY, entered); } catch (e) {}
+          closeAdminModal();
+          render();
+          showToast('Mode Admin aktif - tersinkron ke Live');
+        } else {
+          if (err) {
+            err.textContent = 'PIN salah, silakan coba lagi.';
+            err.classList.remove('hidden');
+          }
+          inp.disabled = false;
+          inp.value = '';
+          inp.focus();
+        }
+      } catch (e) {
+        console.error('Gagal verifikasi PIN:', e);
+        if (err) {
+          err.textContent = 'Gagal terhubung ke server. Cek koneksi internet.';
+          err.classList.remove('hidden');
+        }
+        inp.disabled = false;
+        inp.focus();
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      adminPin = '';
+      isFocusMinimized = true;
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+      closeAdminModal();
+      render();
+      showToast('Beralih ke Mode Tamu (Penonton)');
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -650,68 +852,216 @@
       return Math.min(99, Math.max(0, Math.floor(n)));
     }
 
+    function applyStatePayload(parsed) {
+      if (!parsed || typeof parsed !== 'object') return false;
+      let applied = false;
+      if (Array.isArray(parsed.teams) && parsed.teams.length > 0) {
+        state.teams = parsed.teams.map(t => ({
+          ...t,
+          players: Array.isArray(t.players) ? t.players.filter(p => typeof p === 'string' && p.trim()) : []
+        }));
+        applied = true;
+      }
+      if (Array.isArray(parsed.matches) && parsed.matches.length > 0) {
+        state.matches = parsed.matches.map(m => ({
+          ...m,
+          homeScore: sanitizeScore(m.homeScore),
+          awayScore: sanitizeScore(m.awayScore),
+          finished: !!m.finished
+        }));
+        applied = true;
+      }
+      if (parsed.knockout && typeof parsed.knockout === 'object') {
+        ['sf1', 'sf2', 'final'].forEach(key => {
+          if (parsed.knockout[key]) {
+            const k = parsed.knockout[key];
+            const cleanTitle = typeof k.title === 'string'
+              ? k.title.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').trim()
+              : '';
+            state.knockout[key] = {
+              ...DEFAULT_KNOCKOUT[key],
+              ...k,
+              title: cleanTitle || DEFAULT_KNOCKOUT[key].title,
+              homeScore: sanitizeScore(k.homeScore),
+              awayScore: sanitizeScore(k.awayScore),
+              finished: !!k.finished,
+              penWinner: k.penWinner === 'home' || k.penWinner === 'away' ? k.penWinner : null
+            };
+          }
+        });
+        applied = true;
+      }
+      if (parsed.paidPlayers && typeof parsed.paidPlayers === 'object' && !Array.isArray(parsed.paidPlayers)) {
+        state.paidPlayers = parsed.paidPlayers;
+      }
+      if (parsed.activeTimer && typeof parsed.activeTimer === 'object' && parsed.activeTimer.id) {
+        state.activeTimer = parsed.activeTimer;
+      } else if ('activeTimer' in parsed) {
+        state.activeTimer = null;
+      }
+      return applied;
+    }
+
+    function getSerializableState() {
+      return {
+        teams: state.teams,
+        matches: state.matches,
+        knockout: state.knockout,
+        paidPlayers: state.paidPlayers,
+        activeTimer: state.activeTimer
+      };
+    }
+
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed.teams) && parsed.teams.length > 0) {
-            state.teams = parsed.teams.map(t => ({
-              ...t,
-              players: Array.isArray(t.players) ? t.players.filter(p => typeof p === 'string' && p.trim()) : []
-            }));
-          }
-          if (Array.isArray(parsed.matches) && parsed.matches.length > 0) {
-            state.matches = parsed.matches.map(m => ({
-              ...m,
-              homeScore: sanitizeScore(m.homeScore),
-              awayScore: sanitizeScore(m.awayScore),
-              finished: !!m.finished
-            }));
-          }
-          if (parsed.knockout && typeof parsed.knockout === 'object') {
-            ['sf1', 'sf2', 'final'].forEach(key => {
-              if (parsed.knockout[key]) {
-                const k = parsed.knockout[key];
-                const cleanTitle = typeof k.title === 'string'
-                  ? k.title.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').trim()
-                  : '';
-                state.knockout[key] = {
-                  ...DEFAULT_KNOCKOUT[key],
-                  ...k,
-                  title: cleanTitle || DEFAULT_KNOCKOUT[key].title,
-                  homeScore: sanitizeScore(k.homeScore),
-                  awayScore: sanitizeScore(k.awayScore),
-                  finished: !!k.finished,
-                  penWinner: k.penWinner === 'home' || k.penWinner === 'away' ? k.penWinner : null
-                };
-              }
-            });
-          }
-          if (parsed.paidPlayers && typeof parsed.paidPlayers === 'object' && !Array.isArray(parsed.paidPlayers)) {
-            state.paidPlayers = parsed.paidPlayers;
-          }
-          if (parsed.activeTimer && typeof parsed.activeTimer === 'object' && parsed.activeTimer.id) {
-            state.activeTimer = parsed.activeTimer;
-          }
+          applyStatePayload(JSON.parse(saved));
         }
       } catch (e) {
         console.error('Gagal memuat data:', e);
       }
     }
 
+    async function flushCloudSave() {
+      if (!sbClient || !isAdmin || !adminPin) return;
+      if (cloudSaving) {
+        cloudSaveQueued = true;
+        return;
+      }
+      cloudSaving = true;
+      cloudSaveQueued = false;
+      try {
+        const payload = getSerializableState();
+        const { data, error } = await sbClient.rpc('save_tournament_state', {
+          p_id: TOURNAMENT_ID,
+          p_pin: adminPin,
+          p_data: payload
+        });
+        if (error) {
+          console.error('Gagal sinkron ke server:', error);
+          if (error.code === '42501') {
+            isAdmin = false;
+            adminPin = '';
+            try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+            render();
+            showToast('Sesi Admin berakhir, silakan login ulang');
+          } else {
+            cloudSyncStatus = 'offline';
+          }
+        } else {
+          if (data) lastCloudUpdatedAt = data;
+          cloudSyncStatus = 'live';
+        }
+      } catch (e) {
+        console.error('Gagal sinkron ke server:', e);
+        cloudSyncStatus = 'offline';
+      } finally {
+        cloudSaving = false;
+        if (cloudSaveQueued) {
+          cloudSaveQueued = false;
+          flushCloudSave();
+        }
+      }
+    }
+
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          teams: state.teams,
-          matches: state.matches,
-          knockout: state.knockout,
-          paidPlayers: state.paidPlayers,
-          activeTimer: state.activeTimer
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState()));
       } catch (e) {
         console.error('Gagal menyimpan data:', e);
       }
+      if (isAdmin && adminPin && sbClient) {
+        if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = setTimeout(() => {
+          cloudSaveTimer = null;
+          flushCloudSave();
+        }, 120);
+      }
+    }
+
+    async function fetchCloudState(silent = true) {
+      if (!sbClient) {
+        cloudSyncStatus = 'offline';
+        return;
+      }
+      try {
+        const { data, error } = await sbClient
+          .from('tournament_state')
+          .select('data, updated_at')
+          .eq('id', TOURNAMENT_ID)
+          .maybeSingle();
+
+        if (error) throw error;
+        cloudSyncStatus = 'live';
+
+        if (data && data.data && Object.keys(data.data).length > 0) {
+          if (data.updated_at && data.updated_at === lastCloudUpdatedAt) return;
+          lastCloudUpdatedAt = data.updated_at || lastCloudUpdatedAt;
+          if (applyStatePayload(data.data)) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState())); } catch (e) {}
+            render();
+          }
+        } else if (!silent) {
+          render();
+        }
+      } catch (e) {
+        console.error('Gagal mengambil data live:', e);
+        cloudSyncStatus = 'offline';
+      }
+    }
+
+    function initCloudSync() {
+      if (!sbClient) {
+        cloudSyncStatus = 'offline';
+        return;
+      }
+
+      fetchCloudState(false);
+
+      // Realtime subscription for instant cross-device score updates
+      sbClient
+        .channel('achilles-live-sync')
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'tournament_state',
+            filter: `id=eq.${TOURNAMENT_ID}`
+          },
+          (payload) => {
+            const row = payload && payload.new;
+            if (!row || !row.data || Object.keys(row.data).length === 0) return;
+            if (row.updated_at && row.updated_at === lastCloudUpdatedAt) return;
+            lastCloudUpdatedAt = row.updated_at || lastCloudUpdatedAt;
+            cloudSyncStatus = 'live';
+            if (applyStatePayload(row.data)) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getSerializableState())); } catch (e) {}
+              render();
+            }
+          }
+        )
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            cloudSyncStatus = 'live';
+            if (!isAdmin) render();
+          }
+        });
+
+      // Refresh when returning to tab (important for mobile browsers waking from sleep)
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          fetchCloudState(true);
+        }
+      });
+
+      // Lightweight polling fallback every 20s in case mobile OS suspends WebSocket
+      setInterval(() => {
+        if (document.visibilityState === 'visible' && !cloudSaving) {
+          fetchCloudState(true);
+        }
+      }, 20000);
     }
 
     // ==========================================
@@ -840,6 +1190,7 @@
     }
 
     function requestStartMatch(type, id) {
+      if (!requireAdmin()) return;
       // Request notification permission politely on user gesture
       try {
         if ('Notification' in window && Notification.permission === 'default') {
@@ -921,6 +1272,7 @@
     }
 
     function togglePauseActiveMatch() {
+      if (!requireAdmin()) return;
       const t = state.activeTimer;
       if (!t) return;
       if (t.paused) {
@@ -942,6 +1294,7 @@
     }
 
     function addExtraMinuteToActive() {
+      if (!requireAdmin()) return;
       const t = state.activeTimer;
       if (!t) return;
       if (t.paused) {
@@ -959,6 +1312,7 @@
     }
 
     function finishActiveMatch(showMsg = true) {
+      if (!requireAdmin()) return;
       if (!state.activeTimer) return;
       const { type, id, startWIB } = state.activeTimer;
       const endWIB = formatWIB(new Date(), false);
@@ -997,6 +1351,7 @@
     }
 
     function openCancelMatchModal(type, id) {
+      if (!requireAdmin()) return;
       pendingCancelTarget = { type, id };
       let homeName = '', awayName = '', label = '';
 
@@ -1296,11 +1651,17 @@
           </div>
 
           <div class="flex items-center justify-between gap-2">
-            <!-- Score Quick Control -->
+            <!-- Score Quick Control (Admin) or Live Score Display (Guest) -->
             <div class="flex items-center gap-1.5 min-w-0">
-              <button type="button" title="Tambah +1 gol" onclick="adjustActiveScore('home', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${escapeHtml(info.homeName)}</button>
-              <span class="text-lg font-black tabular-nums text-white px-1">${info.homeScore}-${info.awayScore}</span>
-              <button type="button" title="Tambah +1 gol" onclick="adjustActiveScore('away', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${escapeHtml(info.awayName)}</button>
+              ${isAdmin ? `
+                <button type="button" title="Tambah +1 gol" onclick="adjustActiveScore('home', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${escapeHtml(info.homeName)}</button>
+                <span class="text-lg font-black tabular-nums text-white px-1">${info.homeScore}-${info.awayScore}</span>
+                <button type="button" title="Tambah +1 gol" onclick="adjustActiveScore('away', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${escapeHtml(info.awayName)}</button>
+              ` : `
+                <span class="text-xs font-extrabold text-white truncate max-w-[82px]">${escapeHtml(info.homeName)}</span>
+                <span class="text-lg font-black tabular-nums text-[#00E676] px-1.5">${info.homeScore} - ${info.awayScore}</span>
+                <span class="text-xs font-extrabold text-white truncate max-w-[82px]">${escapeHtml(info.awayName)}</span>
+              `}
             </div>
 
             <!-- Big Countdown -->
@@ -1311,23 +1672,25 @@
             <div id="active-progress-bar" class="h-full bg-[#00E676] transition-all duration-300" style="width: ${pct}%"></div>
           </div>
 
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="openFocusMode()" class="px-2.5 py-1.5 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-extrabold text-[11px] active:scale-95 transition">
-              Fokus
-            </button>
-            <button type="button" onclick="togglePauseActiveMatch()" class="flex-1 py-1.5 rounded-lg ${t.paused ? 'bg-[#00E676] text-black' : 'bg-amber-400/20 border border-amber-400/40 text-amber-300'} font-extrabold text-[11px] active:scale-95 transition">
-              ${t.paused ? 'Lanjut' : 'Pause'}
-            </button>
-            <button type="button" onclick="addExtraMinuteToActive()" class="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#222222] text-[#00E676] font-extrabold text-[11px] active:scale-95 transition">
-              +1m
-            </button>
-            <button type="button" onclick="openCancelMatchModal('${t.type}', '${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-400 font-extrabold text-[11px] active:scale-95 transition">
-              Batal
-            </button>
-            <button type="button" onclick="finishActiveMatch(true)" class="flex-1 py-1.5 rounded-lg bg-[#00E676] text-black font-black text-[11px] active:scale-95 transition">
-              Selesai
-            </button>
-          </div>
+          ${isAdmin ? `
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openFocusMode()" class="px-2.5 py-1.5 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-extrabold text-[11px] active:scale-95 transition">
+                Fokus
+              </button>
+              <button type="button" onclick="togglePauseActiveMatch()" class="flex-1 py-1.5 rounded-lg ${t.paused ? 'bg-[#00E676] text-black' : 'bg-amber-400/20 border border-amber-400/40 text-amber-300'} font-extrabold text-[11px] active:scale-95 transition">
+                ${t.paused ? 'Lanjut' : 'Pause'}
+              </button>
+              <button type="button" onclick="addExtraMinuteToActive()" class="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#222222] text-[#00E676] font-extrabold text-[11px] active:scale-95 transition">
+                +1m
+              </button>
+              <button type="button" onclick="openCancelMatchModal('${t.type}', '${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-400 font-extrabold text-[11px] active:scale-95 transition">
+                Batal
+              </button>
+              <button type="button" onclick="finishActiveMatch(true)" class="flex-1 py-1.5 rounded-lg bg-[#00E676] text-black font-black text-[11px] active:scale-95 transition">
+                Selesai
+              </button>
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -1348,7 +1711,7 @@
       if (!overlay) return;
 
       const info = getActiveMatchInfo();
-      if (!info || !state.activeTimer || isFocusMinimized) {
+      if (!isAdmin || !info || !state.activeTimer || isFocusMinimized) {
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
         overlay.innerHTML = '';
@@ -1519,9 +1882,9 @@
       const hasB = state.matches.some(m => m.group === 'B' && m.finished);
 
       const sf1Home = hasA ? standA[0].name : 'Juara Grup A';
-      const sf1Away = hasB ? standB[1].name : 'Runner-up Grup B';
+      const sf1Away = hasA ? standA[1].name : 'Runner-up Grup A';
       const sf2Home = hasB ? standB[0].name : 'Juara Grup B';
-      const sf2Away = hasA ? standA[1].name : 'Runner-up Grup A';
+      const sf2Away = hasB ? standB[1].name : 'Runner-up Grup B';
 
       function getWinner(key, h, a) {
         const k = state.knockout[key];
@@ -1550,6 +1913,7 @@
     // 7. SCORE & TEAM ACTIONS
     // ==========================================
     function updateMatchScore(matchId, side, delta) {
+      if (!requireAdmin()) return;
       const m = state.matches.find(x => x.id === matchId);
       if (!m) return;
       const key = side === 'home' ? 'homeScore' : 'awayScore';
@@ -1567,6 +1931,7 @@
     }
 
     function updateKnockoutScore(key, side, delta) {
+      if (!requireAdmin()) return;
       const k = state.knockout[key];
       if (!k) return;
       const field = side === 'home' ? 'homeScore' : 'awayScore';
@@ -1580,6 +1945,7 @@
     }
 
     function setKnockoutPenWinner(key, side) {
+      if (!requireAdmin()) return;
       const k = state.knockout[key];
       if (!k) return;
       k.penWinner = side;
@@ -1588,6 +1954,7 @@
     }
 
     function togglePlayerPaid(teamId, idx) {
+      if (!requireAdmin()) return;
       const key = `${teamId}_${idx}`;
       state.paidPlayers[key] = !state.paidPlayers[key];
       saveState();
@@ -1600,6 +1967,7 @@
     }
 
     function addPlayerToTeam(teamId) {
+      if (!requireAdmin()) return;
       const input = document.getElementById(`add-player-${teamId}`);
       const gkCheck = document.getElementById(`add-gk-${teamId}`);
       if (!input) return;
@@ -1644,6 +2012,7 @@
     }
 
     function openDeletePlayerModal(teamId, idx) {
+      if (!requireAdmin()) return;
       const team = getTeamById(teamId);
       if (!team || idx < 0 || idx >= team.players.length) return;
       pendingDeletePlayer = { teamId, idx };
@@ -1810,6 +2179,7 @@
     }
 
     function openDrawModal() {
+      if (!requireAdmin()) return;
       renderDrawModalGroups(false, false);
       const statusEl = document.getElementById('draw-status-text');
       if (statusEl) {
@@ -2037,8 +2407,8 @@
         text += `${m.num}. ${m.estTime} | [Grup ${m.group}] ${getTeamLabel(m.home)} vs ${getTeamLabel(m.away)}\n`;
       });
       text += `\n*FASE GUGUR*\n`;
-      text += `• 22.00 - 22.10 | SEMIFINAL 1 (Juara A vs Runner-up B)\n`;
-      text += `• 22.15 - 22.25 | SEMIFINAL 2 (Juara B vs Runner-up A)\n`;
+      text += `• 22.00 - 22.10 | SEMIFINAL 1 (Juara A vs Runner-up A)\n`;
+      text += `• 22.15 - 22.25 | SEMIFINAL 2 (Juara B vs Runner-up B)\n`;
       text += `• 22.30 - 22.40 | GRAND FINAL\n`;
       text += `• 22.40 - 23.00 | Trophy Ceremony & Foto Bersama`;
       copyText(text, 'Hasil Undian & Jadwal tersalin untuk WA!');
@@ -2053,6 +2423,7 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
     function openResetConfirm() {
+      if (!requireAdmin()) return;
       closeInfoModal();
       const m = document.getElementById('reset-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
@@ -2132,21 +2503,27 @@
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676] text-black text-[10px] font-black uppercase">
                   <span class="w-1.5 h-1.5 rounded-full bg-black live-dot"></span> LIVE
                 </span>
-                <button type="button" onclick="openCancelMatchModal('group', '${m.id}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
-                  Batal
-                </button>
+                ${isAdmin ? `
+                  <button type="button" onclick="openCancelMatchModal('group', '${m.id}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
+                    Batal
+                  </button>
+                ` : ''}
               </div>
             ` : m.finished ? `
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">SELESAI</span>
-                <button type="button" onclick="openCancelMatchModal('group', '${m.id}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
-                  Batal
-                </button>
+                ${isAdmin ? `
+                  <button type="button" onclick="openCancelMatchModal('group', '${m.id}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
+                    Batal
+                  </button>
+                ` : ''}
               </div>
-            ` : `
+            ` : isAdmin ? `
               <button type="button" onclick="requestStartMatch('group', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition">
                 Mulai Match
               </button>
+            ` : `
+              <span class="px-2 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-slate-400 text-[10px] font-bold uppercase">Jadwal</span>
             `}
           </div>
 
@@ -2154,22 +2531,30 @@
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-2">
               <span class="text-sm font-black text-white text-center">${escapeHtml(getTeamLabel(m.home))}</span>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="updateMatchScore('${m.id}', 'home', -1)" ${m.homeScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
-                <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.homeScore}</span>
-                <button type="button" onclick="updateMatchScore('${m.id}', 'home', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
-              </div>
+              ${isAdmin ? `
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="updateMatchScore('${m.id}', 'home', -1)" ${m.homeScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
+                  <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.homeScore}</span>
+                  <button type="button" onclick="updateMatchScore('${m.id}', 'home', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
+                </div>
+              ` : `
+                <span class="text-3xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-slate-300'}">${m.finished || isLive || m.homeScore > 0 || m.awayScore > 0 ? m.homeScore : '-'}</span>
+              `}
             </div>
 
             <div class="text-[11px] font-black text-neutral-600 px-1">VS</div>
 
             <div class="flex flex-col items-center gap-2">
               <span class="text-sm font-black text-white text-center">${escapeHtml(getTeamLabel(m.away))}</span>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="updateMatchScore('${m.id}', 'away', -1)" ${m.awayScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
-                <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.awayScore}</span>
-                <button type="button" onclick="updateMatchScore('${m.id}', 'away', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
-              </div>
+              ${isAdmin ? `
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="updateMatchScore('${m.id}', 'away', -1)" ${m.awayScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
+                  <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.awayScore}</span>
+                  <button type="button" onclick="updateMatchScore('${m.id}', 'away', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
+                </div>
+              ` : `
+                <span class="text-3xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-slate-300'}">${m.finished || isLive || m.homeScore > 0 || m.awayScore > 0 ? m.awayScore : '-'}</span>
+              `}
             </div>
           </div>
         </div>
@@ -2186,14 +2571,26 @@
 
       let html = `
         <!-- Live Drawing & Copy Schedule Action Bar -->
-        <div class="grid grid-cols-[1fr_auto] gap-2">
-          <button type="button" onclick="openDrawModal()" class="py-2.5 px-3 rounded-xl bg-[#00E676]/15 border border-[#00E676]/50 hover:bg-[#00E676]/25 active:scale-[0.98] text-[#00E676] font-black text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition">
-            Acak Grup & Jadwal
-          </button>
-          <button type="button" onclick="copyDrawToWA()" title="Salin Hasil Undian & Jadwal ke WA" class="py-2.5 px-3 rounded-xl bg-[#121212] border border-[#222222] hover:border-[#00E676]/40 active:scale-[0.98] text-neutral-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-            Salin WA
-          </button>
-        </div>
+        ${isAdmin ? `
+          <div class="grid grid-cols-[1fr_auto] gap-2">
+            <button type="button" onclick="openDrawModal()" class="py-2.5 px-3 rounded-xl bg-[#00E676]/15 border border-[#00E676]/50 hover:bg-[#00E676]/25 active:scale-[0.98] text-[#00E676] font-black text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition">
+              Acak Grup & Jadwal
+            </button>
+            <button type="button" onclick="copyDrawToWA()" title="Salin Hasil Undian & Jadwal ke WA" class="py-2.5 px-3 rounded-xl bg-[#121212] border border-[#222222] hover:border-[#00E676]/40 active:scale-[0.98] text-neutral-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              Salin WA
+            </button>
+          </div>
+        ` : `
+          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full ${cloudSyncStatus === 'live' ? 'bg-[#00E676] live-dot' : cloudSyncStatus === 'offline' ? 'bg-amber-400' : 'bg-sky-400'} shrink-0"></span>
+              <span class="text-[11px] font-bold text-slate-300 truncate">Mode Tamu • ${cloudSyncStatus === 'live' ? 'Live Sync Aktif' : cloudSyncStatus === 'offline' ? 'Mode Offline' : 'Menghubungkan Live...'}</span>
+            </div>
+            <button type="button" onclick="copyDrawToWA()" class="px-2.5 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/40 text-slate-300 font-bold text-[10px] shrink-0 transition">
+              Salin WA
+            </button>
+          </div>
+        `}
 
         <!-- Filter Pills -->
         <div class="grid grid-cols-4 gap-1.5">
@@ -2357,47 +2754,61 @@
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676] text-black text-[10px] font-black uppercase">
                   <span class="w-1.5 h-1.5 rounded-full bg-black live-dot"></span> LIVE
                 </span>
-                <button type="button" onclick="openCancelMatchModal('knockout', '${key}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
-                  Batal
-                </button>
+                ${isAdmin ? `
+                  <button type="button" onclick="openCancelMatchModal('knockout', '${key}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
+                    Batal
+                  </button>
+                ` : ''}
               </div>
             ` : k.finished ? `
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">SELESAI</span>
-                <button type="button" onclick="openCancelMatchModal('knockout', '${key}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
-                  Batal
-                </button>
+                ${isAdmin ? `
+                  <button type="button" onclick="openCancelMatchModal('knockout', '${key}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
+                    Batal
+                  </button>
+                ` : ''}
               </div>
-            ` : `
+            ` : isAdmin ? `
               <button type="button" onclick="requestStartMatch('knockout', '${key}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition shrink-0">
                 Mulai Match
               </button>
+            ` : `
+              <span class="px-2 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-slate-400 text-[10px] font-bold uppercase shrink-0">Jadwal</span>
             `}
           </div>
 
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-2">
               <span class="text-xs font-extrabold text-white text-center leading-tight">${escapeHtml(matchup.home)}</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="updateKnockoutScore('${key}', 'home', -1)" ${k.homeScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
-                <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.homeScore}</span>
-                <button type="button" onclick="updateKnockoutScore('${key}', 'home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
-              </div>
+              ${isAdmin ? `
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="updateKnockoutScore('${key}', 'home', -1)" ${k.homeScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
+                  <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.homeScore}</span>
+                  <button type="button" onclick="updateKnockoutScore('${key}', 'home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
+                </div>
+              ` : `
+                <span class="text-3xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-slate-300'}">${k.finished || isLive || k.homeScore > 0 || k.awayScore > 0 ? k.homeScore : '-'}</span>
+              `}
             </div>
 
             <div class="text-[11px] font-black text-neutral-600">VS</div>
 
             <div class="flex flex-col items-center gap-2">
               <span class="text-xs font-extrabold text-white text-center leading-tight">${escapeHtml(matchup.away)}</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="updateKnockoutScore('${key}', 'away', -1)" ${k.awayScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
-                <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.awayScore}</span>
-                <button type="button" onclick="updateKnockoutScore('${key}', 'away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
-              </div>
+              ${isAdmin ? `
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="updateKnockoutScore('${key}', 'away', -1)" ${k.awayScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
+                  <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.awayScore}</span>
+                  <button type="button" onclick="updateKnockoutScore('${key}', 'away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
+                </div>
+              ` : `
+                <span class="text-3xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-slate-300'}">${k.finished || isLive || k.homeScore > 0 || k.awayScore > 0 ? k.awayScore : '-'}</span>
+              `}
             </div>
           </div>
 
-          ${isTied && (isLive || k.finished) ? `
+          ${isTied && (isLive || k.finished) ? (isAdmin ? `
             <div class="pt-2.5 border-t border-[#222222]">
               <p class="text-[10px] text-[#00E676] font-bold uppercase tracking-wider text-center mb-2">Skor Seri — Pilih Pemenang Adu Penalti:</p>
               <div class="grid grid-cols-2 gap-2">
@@ -2409,7 +2820,13 @@
                 </button>
               </div>
             </div>
-          ` : ''}
+          ` : k.penWinner ? `
+            <div class="pt-2.5 border-t border-[#222222] text-center">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-[#00E676]/15 border border-[#00E676]/35 text-[#00E676] text-[10px] font-extrabold">
+                Menang Adu Penalti: ${escapeHtml(k.penWinner === 'home' ? matchup.home : matchup.away)}
+              </span>
+            </div>
+          ` : '') : ''}
         </div>
       `;
     }
@@ -2481,7 +2898,7 @@
           <div class="flex items-center justify-between border-b border-[#222222] pb-2">
             <div>
               <h2 class="text-xs font-black uppercase tracking-wider text-white">Bracket Fase Gugur</h2>
-              <p class="text-[10px] text-neutral-500">Tap kotak match untuk atur skor & timer</p>
+              <p class="text-[10px] text-neutral-500">${isAdmin ? 'Tap kotak match untuk atur skor & timer' : 'Tap kotak match untuk lihat detail skor'}</p>
             </div>
             <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#00E676]/15 text-[#00E676] border border-[#00E676]/30">Top 4</span>
           </div>
@@ -2541,7 +2958,7 @@
           ${banner}
           ${renderVisualBracket(m)}
           <div class="flex items-center justify-between px-1 pt-1">
-            <span class="text-[10px] font-black uppercase tracking-wider text-neutral-400">Kontrol Skor & Timer</span>
+            <span class="text-[10px] font-black uppercase tracking-wider text-neutral-400">${isAdmin ? 'Kontrol Skor & Timer' : 'Detail Pertandingan'}</span>
             <span class="text-[10px] font-semibold text-neutral-500">1 x 10 Menit</span>
           </div>
           ${renderKnockoutCard('sf1', m.sf1)}
@@ -2641,6 +3058,19 @@
                   ` : team.players.map((p, idx) => {
           const paid = !!state.paidPlayers[`${team.id}_${idx}`];
           const gk = isGK(p);
+          if (!isAdmin) {
+            return `
+                      <div class="flex items-center justify-between py-2.5 px-1.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${paid ? 'bg-[#00E676] border-[#00E676] text-black' : 'border-neutral-700 bg-[#1A1A1A]'}">
+                            ${paid ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                          </div>
+                          <span class="text-xs font-semibold truncate ${paid ? 'text-neutral-500 line-through' : 'text-white'}">${idx + 1}. ${escapeHtml(p)}</span>
+                        </div>
+                        <span class="text-[10px] font-extrabold tabular-nums px-2 py-0.5 rounded-md shrink-0 ${gk ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-[#1A1A1A] text-neutral-300 border border-[#222222]'}">${gk ? '35k' : '40k'}</span>
+                      </div>
+                    `;
+          }
           return `
                       <div class="flex items-center gap-1.5 py-1.5">
                         <button type="button" onclick="togglePlayerPaid('${team.id}', ${idx})" class="flex-1 min-w-0 text-left flex items-center justify-between py-1 px-1.5 rounded-lg cursor-pointer hover:bg-[#1A1A1A] transition">
@@ -2662,17 +3092,19 @@
         }).join('')}
                 </div>
 
-                <!-- Add Player Inline Form with GK Toggle -->
-                <div class="flex items-center gap-1.5 pt-2 border-t border-[#222222]">
-                  <input id="add-player-${team.id}" type="text" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();addPlayerToTeam('${team.id}');}" placeholder="Nama pemain baru..." class="flex-1 min-w-0 bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 outline-none" />
-                  <label class="flex items-center gap-1 px-2 py-2 rounded-xl bg-[#1A1A1A] border border-[#222222] text-[10px] font-bold text-amber-400 cursor-pointer shrink-0">
-                    <input id="add-gk-${team.id}" type="checkbox" class="accent-[#00E676]" />
-                    GK
-                  </label>
-                  <button type="button" onclick="addPlayerToTeam('${team.id}')" class="px-3 py-2 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-extrabold text-xs hover:bg-[#00E676] hover:text-black transition active:scale-95 shrink-0">
-                    +
-                  </button>
-                </div>
+                ${isAdmin ? `
+                  <!-- Add Player Inline Form with GK Toggle -->
+                  <div class="flex items-center gap-1.5 pt-2 border-t border-[#222222]">
+                    <input id="add-player-${team.id}" type="text" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();addPlayerToTeam('${team.id}');}" placeholder="Nama pemain baru..." class="flex-1 min-w-0 bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 outline-none" />
+                    <label class="flex items-center gap-1 px-2 py-2 rounded-xl bg-[#1A1A1A] border border-[#222222] text-[10px] font-bold text-amber-400 cursor-pointer shrink-0">
+                      <input id="add-gk-${team.id}" type="checkbox" class="accent-[#00E676]" />
+                      GK
+                    </label>
+                    <button type="button" onclick="addPlayerToTeam('${team.id}')" class="px-3 py-2 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-extrabold text-xs hover:bg-[#00E676] hover:text-black transition active:scale-95 shrink-0">
+                      +
+                    </button>
+                  </div>
+                ` : ''}
               </div>
             ` : ''}
           </div>
@@ -2687,6 +3119,7 @@
     // 10. MAIN RENDER & INIT
     // ==========================================
     function render() {
+      updateRoleUI();
       renderTelemetryStrip();
       renderActiveMatchBanner();
       renderFocusMatchOverlay();
@@ -2704,9 +3137,11 @@
     }
 
     window.onload = function () {
+      loadAdminSession();
       loadState();
       updateWIBClock();
       render();
+      initCloudSync();
       setInterval(masterTick, 250);
     };
   </script>
