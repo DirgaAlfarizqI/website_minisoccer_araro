@@ -618,13 +618,13 @@
       : null;
 
     const DEFAULT_TEAMS = [
-      { id: 'A', name: 'TIM A (TIM NDHOI)', group: 'A', subtitle: '', players: ['Ndhoi', 'Dhani', 'Fahmi', 'Dion', 'Doni', 'Wahyu WD', 'Ricko (GK)', 'Guntur'] },
-      { id: 'B', name: 'TIM B (Rezeki Sulaiman)', group: 'A', subtitle: '', players: ['Bokip', 'Vines', 'Rully', 'Yori', 'Yudi', 'Wawan', 'Hanafi', 'Nando'] },
+      { id: 'A', name: 'Team A', group: 'A', subtitle: 'TIM NDHOI', players: ['Ndhoi', 'Dhani', 'Fahmi', 'Dion', 'Doni', 'Wahyu WD', 'Ricko (GK)', 'Guntur'] },
+      { id: 'B', name: 'Team B', group: 'A', subtitle: 'Rezeki Sulaiman', players: ['Bokip', 'Vines', 'Rully', 'Yori', 'Yudi', 'Wawan', 'Hanafi', 'Nando'] },
       { id: 'C', name: 'Team C', group: 'A', subtitle: '', players: ['Ferry', 'Yohan', 'Ferry ot', 'Beakk', 'Tangguh', 'Riko', 'Peang', 'Kebo'] },
       { id: 'D', name: 'Team D', group: 'A', subtitle: '', players: ['Joe', 'Fadil', 'Andre', 'Faiz', 'Bagoes', 'Ozil', 'Iga'] },
       { id: 'E', name: 'Team E', group: 'B', subtitle: '', players: ['Argy', 'Sam', 'Maol', 'Mijad', 'Najrel', 'Dirga', 'Fadlur', 'Mirja'] },
-      { id: 'F', name: 'TIM F (TIM ZEIN)', group: 'B', subtitle: '', players: ['Uden', 'Bimo', 'Anra', 'Awan', 'Zein', 'Fatan', 'Unknow (GK)'] },
-      { id: 'G', name: 'TIM G (TIM ARI)', group: 'B', subtitle: '', players: ['Bagas', 'Hirzi', 'Qafri', 'Zidan', 'Ando (GK)', 'Ari', 'Reno'] },
+      { id: 'F', name: 'Team F', group: 'B', subtitle: 'TIM ZEIN', players: ['Uden', 'Bimo', 'Anra', 'Awan', 'Zein', 'Fatan', 'Unknow (GK)'] },
+      { id: 'G', name: 'Team G', group: 'B', subtitle: 'TIM ARI', players: ['Bagas', 'Hirzi', 'Qafri', 'Zidan', 'Ando (GK)', 'Ari', 'Reno'] },
       { id: 'H', name: 'Team H', group: 'B', subtitle: '', players: ['Fandi', 'Kori (GK)', 'Yoga', 'Yogik', 'Rio', 'Zuhud', 'Buyud', 'Rizky'] }
     ];
 
@@ -1590,6 +1590,16 @@
     function getTeamLabel(id) {
       const t = getTeamById(id);
       return t ? t.name : '-';
+    }
+
+    function getTeamSubtitle(id) {
+      const t = getTeamById(id);
+      return t && t.subtitle ? t.subtitle : '';
+    }
+
+    function getTeamSubtitleByName(name) {
+      const t = state.teams.find(x => x.name === name);
+      return t && t.subtitle ? t.subtitle : '';
     }
 
     function isGK(name) {
@@ -2574,7 +2584,10 @@
           <!-- Score Row -->
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-2">
-              <span class="text-sm font-black text-white text-center">${escapeHtml(getTeamLabel(m.home))}</span>
+              <div class="text-center">
+                <span class="block text-sm font-black text-white leading-tight">${escapeHtml(getTeamLabel(m.home))}</span>
+                ${getTeamSubtitle(m.home) ? `<span class="block text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">${escapeHtml(getTeamSubtitle(m.home))}</span>` : ''}
+              </div>
               ${isAdmin ? `
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="updateMatchScore('${m.id}', 'home', -1)" ${m.homeScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
@@ -2589,7 +2602,10 @@
             <div class="text-[11px] font-black text-neutral-600 px-1">VS</div>
 
             <div class="flex flex-col items-center gap-2">
-              <span class="text-sm font-black text-white text-center">${escapeHtml(getTeamLabel(m.away))}</span>
+              <div class="text-center">
+                <span class="block text-sm font-black text-white leading-tight">${escapeHtml(getTeamLabel(m.away))}</span>
+                ${getTeamSubtitle(m.away) ? `<span class="block text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">${escapeHtml(getTeamSubtitle(m.away))}</span>` : ''}
+              </div>
               ${isAdmin ? `
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="updateMatchScore('${m.id}', 'away', -1)" ${m.awayScore <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center ${m.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
@@ -2819,7 +2835,10 @@
 
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-2">
-              <span class="text-xs font-extrabold text-white text-center leading-tight">${escapeHtml(matchup.home)}</span>
+              <div class="text-center">
+                <span class="block text-xs font-extrabold text-white leading-tight">${escapeHtml(matchup.home)}</span>
+                ${getTeamSubtitleByName(matchup.home) ? `<span class="block text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">${escapeHtml(getTeamSubtitleByName(matchup.home))}</span>` : ''}
+              </div>
               ${isAdmin ? `
                 <div class="flex items-center gap-1.5">
                   <button type="button" onclick="updateKnockoutScore('${key}', 'home', -1)" ${k.homeScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.homeScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
@@ -2834,7 +2853,10 @@
             <div class="text-[11px] font-black text-neutral-600">VS</div>
 
             <div class="flex flex-col items-center gap-2">
-              <span class="text-xs font-extrabold text-white text-center leading-tight">${escapeHtml(matchup.away)}</span>
+              <div class="text-center">
+                <span class="block text-xs font-extrabold text-white leading-tight">${escapeHtml(matchup.away)}</span>
+                ${getTeamSubtitleByName(matchup.away) ? `<span class="block text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">${escapeHtml(getTeamSubtitleByName(matchup.away))}</span>` : ''}
+              </div>
               ${isAdmin ? `
                 <div class="flex items-center gap-1.5">
                   <button type="button" onclick="updateKnockoutScore('${key}', 'away', -1)" ${k.awayScore <= 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold ${k.awayScore <= 0 ? 'opacity-40 cursor-not-allowed' : ''}">−</button>
@@ -2913,11 +2935,17 @@
             </div>
             <div class="divide-y divide-[#242424]">
               <div class="px-2 py-1.5 flex items-center justify-between gap-1.5 ${homeWon ? 'bg-[#00E676]/10' : ''}">
-                <span class="text-[10px] font-bold truncate ${homeWon ? 'text-[#00E676]' : awayWon ? 'text-neutral-500' : 'text-white'}">${escapeHtml(matchup.home)}</span>
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold truncate leading-tight ${homeWon ? 'text-[#00E676]' : awayWon ? 'text-neutral-500' : 'text-white'}">${escapeHtml(matchup.home)}</span>
+                  ${getTeamSubtitleByName(matchup.home) ? `<span class="block text-[8px] font-semibold text-slate-400 truncate leading-tight">${escapeHtml(getTeamSubtitleByName(matchup.home))}</span>` : ''}
+                </div>
                 <span class="text-[11px] font-black tabular-nums shrink-0 ${homeWon ? 'text-[#00E676]' : awayWon ? 'text-neutral-500' : 'text-neutral-300'}">${homeScoreText}</span>
               </div>
               <div class="px-2 py-1.5 flex items-center justify-between gap-1.5 ${awayWon ? 'bg-[#00E676]/10' : ''}">
-                <span class="text-[10px] font-bold truncate ${awayWon ? 'text-[#00E676]' : homeWon ? 'text-neutral-500' : 'text-white'}">${escapeHtml(matchup.away)}</span>
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold truncate leading-tight ${awayWon ? 'text-[#00E676]' : homeWon ? 'text-neutral-500' : 'text-white'}">${escapeHtml(matchup.away)}</span>
+                  ${getTeamSubtitleByName(matchup.away) ? `<span class="block text-[8px] font-semibold text-slate-400 truncate leading-tight">${escapeHtml(getTeamSubtitleByName(matchup.away))}</span>` : ''}
+                </div>
                 <span class="text-[11px] font-black tabular-nums shrink-0 ${awayWon ? 'text-[#00E676]' : homeWon ? 'text-neutral-500' : 'text-neutral-300'}">${awayScoreText}</span>
               </div>
             </div>
@@ -3095,8 +3123,9 @@
                   ${team.id}
                 </span>
                 <div>
-                  <p class="text-sm font-black text-white leading-tight">${team.name} ${team.subtitle ? `<span class="text-xs font-normal text-neutral-400">(${team.subtitle})</span>` : ''}</p>
-                  <p class="text-[11px] text-neutral-500 font-semibold">Grup ${team.group} • ${formatCompactRupiah(teamCollected)}/${formatCompactRupiah(teamTarget)}</p>
+                  <p class="text-sm font-black text-white leading-tight">${escapeHtml(team.name)}</p>
+                  ${team.subtitle ? `<p class="text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">${escapeHtml(team.subtitle)}</p>` : ''}
+                  <p class="text-[11px] text-neutral-500 font-semibold mt-0.5">Grup ${team.group} • ${formatCompactRupiah(teamCollected)}/${formatCompactRupiah(teamTarget)}</p>
                 </div>
               </div>
               <div class="flex items-center gap-2">
