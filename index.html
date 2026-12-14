@@ -646,7 +646,8 @@
     const DEFAULT_KNOCKOUT = {
       sf1: { id: 'sf1', title: 'Semifinal 1', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
       sf2: { id: 'sf2', title: 'Semifinal 2', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
-      final: { id: 'final', title: 'GRAND FINAL', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null }
+      third: { id: 'third', title: 'Perebutan Juara 3', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
+      final: { id: 'final', title: 'GRAND FINAL • JUARA 1 & 2', estTime: '21 Des 2026', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null }
     };
 
     // ==========================================
@@ -903,22 +904,21 @@
         applied = true;
       }
       if (parsed.knockout && typeof parsed.knockout === 'object') {
-        ['sf1', 'sf2', 'final'].forEach(key => {
+        ['sf1', 'sf2', 'third', 'final'].forEach(key => {
           if (parsed.knockout[key]) {
             const k = parsed.knockout[key];
-            const cleanTitle = typeof k.title === 'string'
-              ? k.title.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').trim()
-              : '';
             state.knockout[key] = {
               ...DEFAULT_KNOCKOUT[key],
               ...k,
-              title: cleanTitle || DEFAULT_KNOCKOUT[key].title,
+              title: DEFAULT_KNOCKOUT[key].title,
               estTime: DEFAULT_KNOCKOUT[key].estTime,
               homeScore: sanitizeScore(k.homeScore),
               awayScore: sanitizeScore(k.awayScore),
               finished: !!k.finished,
               penWinner: k.penWinner === 'home' || k.penWinner === 'away' ? k.penWinner : null
             };
+          } else {
+            state.knockout[key] = JSON.parse(JSON.stringify(DEFAULT_KNOCKOUT[key]));
           }
         });
         applied = true;
@@ -1631,13 +1631,13 @@
       if (!strip) return;
 
       const groupDone = state.matches.filter(m => m.finished).length;
-      const koDone = ['sf1', 'sf2', 'final'].filter(k => state.knockout[k].finished).length;
+      const koDone = ['sf1', 'sf2', 'third', 'final'].filter(k => state.knockout[k] && state.knockout[k].finished).length;
       const totalMatchesDone = groupDone + koDone;
 
       let totalGoals = 0;
       state.matches.forEach(m => { if (m.finished) totalGoals += (m.homeScore + m.awayScore); });
-      ['sf1', 'sf2', 'final'].forEach(k => {
-        if (state.knockout[k].finished) totalGoals += (state.knockout[k].homeScore + state.knockout[k].awayScore);
+      ['sf1', 'sf2', 'third', 'final'].forEach(k => {
+        if (state.knockout[k] && state.knockout[k].finished) totalGoals += (state.knockout[k].homeScore + state.knockout[k].awayScore);
       });
 
       const htm = getHTMStats();
@@ -1645,7 +1645,7 @@
       strip.innerHTML = `
         <div class="bg-[#121212] border border-[#222222] rounded-2xl px-2.5 py-2.5 text-center">
           <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Match Selesai</p>
-          <p class="text-base font-black tabular-nums text-white mt-0.5">${totalMatchesDone}<span class="text-slate-500 text-xs font-bold">/15</span></p>
+          <p class="text-base font-black tabular-nums text-white mt-0.5">${totalMatchesDone}<span class="text-slate-500 text-xs font-bold">/16</span></p>
         </div>
         <div class="bg-[#121212] border border-[#222222] rounded-2xl px-2.5 py-2.5 text-center">
           <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Total Gol</p>
@@ -1932,14 +1932,23 @@
 
       const sf1Winner = getWinner('sf1', sf1Home, sf1Away);
       const sf2Winner = getWinner('sf2', sf2Home, sf2Away);
+      const sf1Loser = sf1Winner ? (sf1Winner === sf1Home ? sf1Away : sf1Home) : null;
+      const sf2Loser = sf2Winner ? (sf2Winner === sf2Home ? sf2Away : sf2Home) : null;
+
+      const thirdHome = sf1Loser || 'Kalah SF 1';
+      const thirdAway = sf2Loser || 'Kalah SF 2';
+      const thirdWinner = getWinner('third', thirdHome, thirdAway);
+
       const finalHome = sf1Winner || 'Pemenang SF 1';
       const finalAway = sf2Winner || 'Pemenang SF 2';
       const champion = getWinner('final', finalHome, finalAway);
+      const runnerUp = champion ? (champion === finalHome ? finalAway : finalHome) : null;
 
       return {
         sf1: { home: sf1Home, away: sf1Away, winner: sf1Winner },
         sf2: { home: sf2Home, away: sf2Away, winner: sf2Winner },
-        final: { home: finalHome, away: finalAway, winner: champion }
+        third: { home: thirdHome, away: thirdAway, winner: thirdWinner },
+        final: { home: finalHome, away: finalAway, winner: champion, runnerUp }
       };
     }
 
@@ -2205,9 +2214,9 @@
     function hasLiveOrScoredMatches() {
       if (state.activeTimer) return true;
       const anyGroup = state.matches.some(m => m.finished || m.homeScore > 0 || m.awayScore > 0 || m.actualStartWIB);
-      const anyKO = ['sf1', 'sf2', 'final'].some(k => {
+      const anyKO = ['sf1', 'sf2', 'third', 'final'].some(k => {
         const ko = state.knockout[k];
-        return ko.finished || ko.homeScore > 0 || ko.awayScore > 0 || ko.actualStartWIB || ko.penWinner;
+        return ko && (ko.finished || ko.homeScore > 0 || ko.awayScore > 0 || ko.actualStartWIB || ko.penWinner);
       });
       return anyGroup || anyKO;
     }
@@ -2443,7 +2452,8 @@
       text += `\n*FASE GUGUR (Senin, 21 Desember 2026)*\n`;
       text += `• SEMIFINAL 1 (Juara A vs Runner-up B)\n`;
       text += `• SEMIFINAL 2 (Juara B vs Runner-up A)\n`;
-      text += `• GRAND FINAL\n`;
+      text += `• PEREBUTAN JUARA 3 (Kalah SF 1 vs Kalah SF 2)\n`;
+      text += `• GRAND FINAL • PEREBUTAN JUARA 1 & 2 (Pemenang SF 1 vs Pemenang SF 2)\n`;
       text += `• Trophy Ceremony & Foto Bersama`;
       copyText(text, 'Hasil Undian & Jadwal tersalin untuk WA!');
     }
@@ -2645,6 +2655,7 @@
           <div class="space-y-3">
             ${renderKnockoutCard('sf1', matchups.sf1)}
             ${renderKnockoutCard('sf2', matchups.sf2)}
+            ${renderKnockoutCard('third', matchups.third)}
             ${renderKnockoutCard('final', matchups.final, true)}
           </div>
           <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
@@ -2916,6 +2927,7 @@
 
       const sf1Done = !!m.sf1.winner;
       const sf2Done = !!m.sf2.winner;
+      const thirdDone = !!m.third.winner;
       const finalDone = !!m.final.winner;
       const topLine = sf1Done ? '#00E676' : '#2E2E2E';
       const botLine = sf2Done ? '#00E676' : '#2E2E2E';
@@ -2950,13 +2962,25 @@
               </svg>
             </div>
 
-            <!-- Right Column: Grand Final & Champion -->
+            <!-- Right Column: Grand Final (Juara 1 & 2) & Champion -->
             <div class="flex flex-col justify-center gap-2">
-              ${renderNode('final', 'Grand Final', m.final, true)}
+              ${renderNode('final', 'Final • Juara 1 & 2', m.final, true)}
               <div class="rounded-xl border ${finalDone ? 'border-[#00E676] bg-[#00E676]/15' : 'border-[#242424] bg-[#161616]'} px-2.5 py-2 text-center">
-                <p class="text-[8px] font-black uppercase tracking-widest ${finalDone ? 'text-[#00E676]' : 'text-neutral-500'}">Champion</p>
+                <p class="text-[8px] font-black uppercase tracking-widest ${finalDone ? 'text-[#00E676]' : 'text-neutral-500'}">Juara 1 (Champion)</p>
                 <p class="text-[11px] font-black truncate mt-0.5 ${finalDone ? 'text-white' : 'text-neutral-500'}">${finalDone ? escapeHtml(m.final.winner) : 'Menunggu Final'}</p>
               </div>
+            </div>
+          </div>
+
+          <!-- 3rd Place Playoff Strip -->
+          <div class="pt-2.5 border-t border-[#222222] grid grid-cols-[1fr_24px_1fr] items-center">
+            ${renderNode('third', 'Perebutan Juara 3', m.third)}
+            <div class="flex items-center justify-center">
+              <div class="w-full h-0.5 ${thirdDone ? 'bg-amber-400' : 'bg-[#2E2E2E]'}"></div>
+            </div>
+            <div class="rounded-xl border ${thirdDone ? 'border-amber-400/60 bg-amber-400/10' : 'border-[#242424] bg-[#161616]'} px-2.5 py-2 text-center">
+              <p class="text-[8px] font-black uppercase tracking-widest ${thirdDone ? 'text-amber-400' : 'text-neutral-500'}">Juara 3</p>
+              <p class="text-[11px] font-black truncate mt-0.5 ${thirdDone ? 'text-white' : 'text-neutral-500'}">${thirdDone ? escapeHtml(m.third.winner) : 'Menunggu Match'}</p>
             </div>
           </div>
         </div>
@@ -2968,14 +2992,18 @@
       let banner = '';
       if (m.final.winner) {
         banner = `
-          <div class="bg-gradient-to-b from-[#00E676]/25 to-[#121212] border border-[#00E676] rounded-2xl p-5 text-center space-y-1.5 shadow-[0_0_28px_rgba(0,230,118,0.22)]">
+          <div class="bg-gradient-to-b from-[#00E676]/25 to-[#121212] border border-[#00E676] rounded-2xl p-5 text-center space-y-2 shadow-[0_0_28px_rgba(0,230,118,0.22)]">
             <div class="w-12 h-12 rounded-2xl bg-[#00E676]/20 border border-[#00E676]/40 text-[#00E676] trophy-bounce inline-flex items-center justify-center mx-auto">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-14h10v4a5 5 0 01-10 0V7zm10 1h2a2 2 0 010 4h-2M7 8H5a2 2 0 000 4h2" />
               </svg>
             </div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-[#00E676]">Champion • Trophy Ceremony</p>
+            <p class="text-[10px] font-black uppercase tracking-widest text-[#00E676]">Juara 1 • Champion</p>
             <h2 class="text-2xl font-black text-white uppercase">${escapeHtml(m.final.winner)}</h2>
+            <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
+              ${m.final.runnerUp ? `<span class="px-2.5 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] text-[10px] font-bold text-slate-300">Juara 2: <strong class="text-white">${escapeHtml(m.final.runnerUp)}</strong></span>` : ''}
+              ${m.third.winner ? `<span class="px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/30 text-[10px] font-bold text-amber-300">Juara 3: <strong class="text-white">${escapeHtml(m.third.winner)}</strong></span>` : ''}
+            </div>
             <p class="text-xs text-neutral-400">Achilles Minisoccer Cup • 21 Des 2026</p>
           </div>
         `;
@@ -2991,6 +3019,7 @@
           </div>
           ${renderKnockoutCard('sf1', m.sf1)}
           ${renderKnockoutCard('sf2', m.sf2)}
+          ${renderKnockoutCard('third', m.third)}
           ${renderKnockoutCard('final', m.final, true)}
           <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
             <span class="font-bold text-neutral-400 tabular-nums">21 Des 2026</span>
