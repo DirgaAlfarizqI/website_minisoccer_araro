@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Achilles Minisoccer Cup • Real-Time WIB Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            stravaBg: '#000000',
+            stravaCard: '#121212',
+            stravaElevated: '#1A1A1A',
+            stravaBorder: '#222222',
+            stravaGreen: '#00E676',
+            stravaGreenDark: '#00C853',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #000000;
+      color: #ffffff;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #222222;
+      border-radius: 9999px;
+    }
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulse-live 1.4s infinite ease-in-out;
+    }
+    @keyframes pulse-alert {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); border-color: #ef4444; }
+      50% { box-shadow: 0 0 24px 4px rgba(239, 68, 68, 0.25); border-color: #f87171; }
+    }
+    .alert-pulse {
+      animation: pulse-alert 1.1s infinite ease-in-out;
+    }
+    @keyframes bounce-trophy {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .trophy-bounce {
+      animation: bounce-trophy 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex justify-center">
+
+  <!-- Mobile-First App Shell -->
+  <div class="w-full max-w-md min-h-screen bg-black flex flex-col relative pb-24 border-x border-[#222222]">
+
+    <!-- Top Sticky App Bar with Live WIB Clock -->
+    <header class="sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-[#222222] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#00E676] flex items-center justify-center shadow-[0_0_16px_rgba(0,230,118,0.28)] shrink-0">
+          <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm font-black tracking-tight text-white uppercase truncate">Achilles Cup</h1>
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#00E676]/15 border border-[#00E676]/40 text-[9px] font-extrabold text-[#00E676] tracking-wider uppercase shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#00E676] live-dot"></span>
+              LIVE
+            </span>
+          </div>
+          <!-- Live Real-Time WIB Clock -->
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span id="wib-clock" class="text-[11px] font-extrabold text-[#00E676] tabular-nums tracking-tight">--:--:-- WIB</span>
+            <span class="text-[10px] text-neutral-500 font-medium truncate">• 14 Des 2026 • 19.00–23.00 • Jln. Sunggal</span>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="openInfoModal()" aria-label="Info & Pengaturan" class="p-2 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 active:scale-95 text-neutral-300 hover:text-white transition shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Strava-Style Telemetry / KPI Stat Strip -->
+    <section id="telemetry-strip" class="grid grid-cols-3 divide-x divide-[#222222] bg-[#121212] border-b border-[#222222] px-2 py-2.5">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Sticky Active Match Telemetry Banner (Visible when a match is live) -->
+    <section id="active-match-banner" class="sticky top-[61px] z-20 hidden bg-[#0B1610]/95 backdrop-blur-md border-b border-[#00E676]/40 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.7)]">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Main Dynamic Content -->
+    <main id="app-content" class="flex-1 px-4 py-4 space-y-4">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- Signature Strava-Style Fixed Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#0A0A0A]/95 backdrop-blur-lg border-t border-[#222222] px-2 pt-1 pb-2 flex justify-around items-center">
+      <button onclick="switchTab('jadwal')" id="nav-jadwal" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide uppercase">Jadwal</span>
+      </button>
+      <button onclick="switchTab('klasemen')" id="nav-klasemen" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide uppercase">Klasemen</span>
+      </button>
+      <button onclick="switchTab('bagan')" id="nav-bagan" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide uppercase">Bagan</span>
+      </button>
+      <button onclick="switchTab('tim')" id="nav-tim" class="nav-btn relative flex flex-col items-center justify-center w-1/4 py-1.5 transition">
+        <span class="nav-indicator absolute -top-1 w-8 h-0.5 rounded-full bg-[#00E676] opacity-0 transition-opacity"></span>
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide uppercase">Tim & HTM</span>
+      </button>
+    </nav>
+
+    <!-- Non-Blocking Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+      <div class="bg-[#00E676] text-black font-extrabold text-xs px-4 py-2.5 rounded-full shadow-[0_0_20px_rgba(0,230,118,0.45)] flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="toast-msg">Tersalin!</span>
+      </div>
+    </div>
+
+    <!-- TIME'S UP Full-Screen Alert Overlay -->
+    <div id="timeup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+      <div class="bg-[#121212] border-2 border-red-500 alert-pulse rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/40 text-red-400 text-[11px] font-black uppercase tracking-widest">
+          ⏱️ WAKTU HABIS!
+        </div>
+        <div>
+          <h2 class="text-xl font-black text-white uppercase tracking-tight">Pertandingan Selesai!</h2>
+          <p id="timeup-meta" class="text-xs text-neutral-400 font-semibold mt-1 tabular-nums">--</p>
+        </div>
+
+        <!-- Final Score Adjustment inside Alert -->
+        <div id="timeup-score-box" class="bg-[#1A1A1A] border border-[#222222] rounded-2xl p-4">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <button onclick="finishActiveMatchFromModal()" class="w-full py-3.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-xs uppercase tracking-wider transition">
+            ✓ Simpan & Selesaikan Match
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="addExtraTimeFromModal()" class="w-full py-3 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 active:scale-95 text-[#00E676] font-extrabold text-xs uppercase tracking-wider transition">
+              +1 Menit
+            </button>
+            <button onclick="cancelActiveMatchFromModal()" class="w-full py-3 rounded-xl bg-red-500/15 border border-red-500/40 hover:bg-red-500/25 active:scale-95 text-red-400 font-extrabold text-xs uppercase tracking-wider transition">
+              ✕ Batalkan Match
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancel Match Confirmation Modal -->
+    <div id="cancel-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+      <div class="bg-[#121212] border border-red-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-white">Batalkan Pertandingan?</h3>
+          <p id="cancel-match-desc" class="text-xs text-neutral-400 mt-1.5 leading-relaxed">Timer, jam mulai aktual, dan skor pertandingan ini akan di-reset kembali ke status Belum Mulai (0 - 0).</p>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button onclick="closeCancelMatchModal()" class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
+            Kembali
+          </button>
+          <button onclick="confirmCancelMatch()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs active:scale-95 transition">
+            Ya, Batalkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Switch Active Match Warning Modal -->
+    <div id="switch-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+      <div class="bg-[#121212] border border-amber-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+        <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-white">Ada Match Sedang Berjalan</h3>
+          <p id="switch-match-desc" class="text-xs text-neutral-400 mt-1">Selesaikan match yang sedang aktif terlebih dahulu sebelum memulai match baru.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button onclick="confirmSwitchAndStart()" class="w-full py-2.5 rounded-xl bg-[#00E676] text-black font-black text-xs active:scale-95 transition">
+            Selesaikan Match Lama & Mulai Baru
+          </button>
+          <button onclick="closeSwitchMatchModal()" class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs">
+            Batal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info & Settings Modal -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+      <div class="bg-[#121212] border border-[#222222] rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-[#222222] pb-3">
+          <h2 class="text-sm font-black uppercase tracking-wider text-white">Info & Pengaturan</h2>
+          <button onclick="closeInfoModal()" class="p-1.5 rounded-lg bg-[#1A1A1A] text-neutral-400 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs text-neutral-300">
+          <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
+            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">📍 Lokasi & Waktu</p>
+            <p class="font-semibold text-white">Achilles Minisoccer, Jln. Sunggal</p>
+            <p>Senin, 14 Desember 2026 | 19.00 – 23.00 WIB</p>
+          </div>
+
+          <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
+            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">⏱️ Sistem Timer Real-Time WIB</p>
+            <p>• Klik <strong>▶ Mulai Match</strong> saat wasit meniup peluit kickoff.</p>
+            <p>• Jam mulai & target selesai otomatis tercatat sesuai waktu WIB.</p>
+            <p>• Durasi 10 menit berjalan akurat meski layar HP mati.</p>
+            <p>• Bunyi peluit & notifikasi muncul otomatis saat 10 menit habis.</p>
+          </div>
+
+          <div class="bg-[#1A1A1A] border border-[#222222] rounded-xl p-3 space-y-1">
+            <p class="font-bold text-[#00E676] uppercase text-[10px] tracking-wider">🎁 HTM & Include</p>
+            <p>• Pemain: <strong class="text-white">Rp40.000</strong> | Kiper (GK): <strong class="text-white">Rp35.000</strong></p>
+            <p>• DANA: <strong class="text-[#00E676]">Sandro Sihombing</strong></p>
+            <p>• Include: 📸 Fotografer, 🏆 Trophy Ceremony, 💧 Air Mineral, ⚽ Wasit.</p>
+          </div>
+
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 space-y-1 text-amber-200">
+            <p class="font-bold text-amber-400 uppercase text-[10px] tracking-wider">⚠️ Catatan Sportivitas</p>
+            <p>1. Yang ngelist izin bertanggung jawab ya 🙏</p>
+            <p>2. Bermain tetap fun, jangan main kasar & berantem.</p>
+            <p>3. Setiap tim bertanggung jawab melalui Captain Team.</p>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[#222222] space-y-2">
+          <button onclick="playWhistle(); showToast('🔊 Tes Bunyi Peluit Wasit');" class="w-full py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-[#00E676]/50 text-[#00E676] font-bold text-xs transition active:scale-95">
+            🔊 Tes Bunyi Peluit Wasit
+          </button>
+          <button onclick="openResetConfirm()" class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 font-bold text-xs transition active:scale-95">
+            Reset Semua Data Turnamen
+          </button>
+          <p class="text-[10px] text-neutral-500 text-center">Semua data & timer aktif tersimpan otomatis di memori HP.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+      <div class="bg-[#121212] border border-red-500/40 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-white">Reset Semua Data?</h3>
+          <p class="text-xs text-neutral-400 mt-1">Skor pertandingan, timer aktif, bagan semifinal/final, pemain tambahan, dan checklist HTM akan dikembalikan ke awal.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="closeResetConfirm()" class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs">Batal</button>
+          <button onclick="confirmResetData()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-extrabold text-xs">Ya, Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Drawing (Acak Grup & Jadwal) Modal -->
+    <div id="draw-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+      <div class="bg-[#121212] border border-[#00E676]/40 rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-[#222222] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🎲</span>
+            <div>
+              <h2 class="text-sm font-black uppercase tracking-wider text-white">Undian Grup & Jadwal</h2>
+              <p class="text-[10px] text-neutral-400">Live Drawing • Data HTM tetap aman</p>
+            </div>
+          </div>
+          <button onclick="closeDrawModal()" class="p-1.5 rounded-lg bg-[#1A1A1A] text-neutral-400 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live Rolling Preview Box -->
+        <div id="draw-preview-box" class="grid grid-cols-2 gap-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <p id="draw-status-text" class="text-[11px] text-center text-neutral-400 font-semibold">
+          Pilih mode undian di bawah ini. Jadwal otomatis berselang-seling Grup A & B.
+        </p>
+
+        <!-- 3 Clear Drawing Actions -->
+        <div class="space-y-2">
+          <button id="btn-draw-full" onclick="requestDrawAction('full')" class="w-full py-3 px-3 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-[0.98] text-black font-black text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
+            <span>🎲</span> Acak Grup A & B + Jadwal
+          </button>
+          <button id="btn-draw-schedule" onclick="requestDrawAction('schedule')" class="w-full py-2.5 px-3 rounded-xl bg-[#1A1A1A] border border-[#00E676]/40 hover:bg-[#00E676]/10 active:scale-[0.98] text-[#00E676] font-extrabold text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
+            <span>🔀</span> Acak Jadwal Saja (Siapa Jumpa Siapa)
+          </button>
+          <button id="btn-draw-default" onclick="requestDrawAction('default')" class="w-full py-2.5 px-3 rounded-xl bg-[#1A1A1A] border border-[#222222] hover:border-neutral-500 active:scale-[0.98] text-neutral-300 font-bold text-xs transition flex items-center justify-center gap-2">
+            <span>↺</span> Reset ke Default (A–D / E–H)
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-[#222222]">
+          <button onclick="copyDrawToWA()" class="w-full py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 font-extrabold text-xs uppercase tracking-wide transition flex items-center justify-center gap-2">
+            <span>📋</span> Salin Hasil Undian & Jadwal ke WA
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawing Safety Confirmation Modal -->
+    <div id="draw-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+      <div class="bg-[#121212] border border-amber-500/50 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-white">Sudah Ada Skor / Match Aktif!</h3>
+          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+            Mengacak ulang akan me-reset skor pertandingan & bagan semifinal/final. <strong class="text-[#00E676]">Data pemain & HTM tetap aman.</strong> Lanjutkan?
+          </p>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button onclick="closeDrawConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#222222] text-neutral-300 font-bold text-xs active:scale-95 transition">
+            Batal
+          </button>
+          <button onclick="confirmDrawAction()" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs active:scale-95 transition">
+            Ya, Acak Ulang
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. INITIAL DATA & CONSTANTS
+    // ==========================================
+    const STORAGE_KEY = 'achilles_minisoccer_realtime_wib_v3';
+    const MATCH_DURATION_MS = 10 * 60 * 1000; // 10 menit (600.000 ms)
+
+    const DEFAULT_TEAMS = [
+      { id: 'A', name: 'Team A', group: 'A', subtitle: '', players: ['Ndhoi', 'Dhani', 'Fahmi', 'Dion', 'Doni', 'Wahyu WD', 'Ricko (GK)', 'Guntur'] },
+      { id: 'B', name: 'Team B', group: 'A', subtitle: 'Rezeki Sulaiman', players: ['Bokip', 'Vines', 'Rully', 'Yori', 'Yudi', 'Wawan', 'Hanafi', 'Nando'] },
+      { id: 'C', name: 'Team C', group: 'A', subtitle: '', players: ['Ferry', 'Yohan', 'Ferry ot', 'Beakk', 'Tangguh', 'Riko', 'Peang', 'Kebo'] },
+      { id: 'D', name: 'Team D', group: 'A', subtitle: '', players: ['Joe', 'Fadil', 'Andre', 'Faiz', 'Bagoes', 'Ozil', 'Iga'] },
+      { id: 'E', name: 'Team E', group: 'B', subtitle: '', players: ['Argy', 'Sam', 'Maol', 'Mijad', 'Najrel', 'Dirga', 'Fadlur', 'Mirja'] },
+      { id: 'F', name: 'Team F', group: 'B', subtitle: '', players: ['Uden', 'Bimo', 'Anra', 'Awan', 'Zein', 'Fatan', 'Unknow (GK)'] },
+      { id: 'G', name: 'Team G', group: 'B', subtitle: '', players: ['Bagas', 'Hirzi', 'Qafri', 'Zidan', 'Ando (GK)', 'Ari', 'Reno'] },
+      { id: 'H', name: 'Team H', group: 'B', subtitle: '', players: ['Fandi', 'Kori (GK)', 'Yoga', 'Yogik', 'Rio', 'Zuhud', 'Buyud', 'Rizky'] }
+    ];
+
+    const DEFAULT_MATCHES = [
+      { id: 'm1',  num: 1,  estTime: '19.15 - 19.25', group: 'A', home: 'A', away: 'B', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm2',  num: 2,  estTime: '19.28 - 19.38', group: 'B', home: 'E', away: 'F', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm3',  num: 3,  estTime: '19.41 - 19.51', group: 'A', home: 'C', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm4',  num: 4,  estTime: '19.54 - 20.04', group: 'B', home: 'G', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm5',  num: 5,  estTime: '20.07 - 20.17', group: 'A', home: 'A', away: 'C', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm6',  num: 6,  estTime: '20.20 - 20.30', group: 'B', home: 'E', away: 'G', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm7',  num: 7,  estTime: '20.33 - 20.43', group: 'A', home: 'B', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm8',  num: 8,  estTime: '20.46 - 20.56', group: 'B', home: 'F', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm9',  num: 9,  estTime: '20.59 - 21.09', group: 'A', home: 'A', away: 'D', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm10', num: 10, estTime: '21.12 - 21.22', group: 'B', home: 'E', away: 'H', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm11', num: 11, estTime: '21.25 - 21.35', group: 'A', home: 'B', away: 'C', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null },
+      { id: 'm12', num: 12, estTime: '21.38 - 21.48', group: 'B', home: 'F', away: 'G', homeScore: 0, awayScore: 0, finished: false, actualStartWIB: null, actualEndWIB: null }
+    ];
+
+    const DEFAULT_KNOCKOUT = {
+      sf1:   { id: 'sf1',   title: 'Semifinal 1',   estTime: '22.00 - 22.10', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
+      sf2:   { id: 'sf2',   title: 'Semifinal 2',   estTime: '22.15 - 22.25', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null },
+      final: { id: 'final', title: 'GRAND FINAL 🏆', estTime: '22.30 - 22.40', homeScore: 0, awayScore: 0, finished: false, penWinner: null, actualStartWIB: null, actualEndWIB: null }
+    };
+
+    // ==========================================
+    // 2. STATE & PERSISTENCE
+    // ==========================================
+    let state = {
+      teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
+      matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
+      knockout: JSON.parse(JSON.stringify(DEFAULT_KNOCKOUT)),
+      paidPlayers: {},
+      // activeTimer tracks the currently running match using real-time Date.now()
+      activeTimer: null, // { type: 'group'|'knockout', id: string, startTimestamp: number, targetEndTimestamp: number, paused: boolean, remainingMsWhenPaused: number, startWIB: string, targetEndWIB: string, alerted: boolean }
+      activeTab: 'jadwal',
+      matchFilter: 'ALL',
+      expandedTeams: { A: true }
+    };
+
+    let pendingStartRequest = null; // { type, id } if user tries to start another match while one is active
+    let pendingCancelTarget = null; // { type, id } for cancel match confirmation modal
+    let pendingDrawAction = null;   // 'full' | 'schedule' | 'default'
+    let isDrawing = false;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.teams) state.teams = parsed.teams;
+          if (parsed.matches) state.matches = parsed.matches;
+          if (parsed.knockout) state.knockout = parsed.knockout;
+          if (parsed.paidPlayers) state.paidPlayers = parsed.paidPlayers;
+          if (parsed.activeTimer) state.activeTimer = parsed.activeTimer;
+        }
+      } catch (e) {
+        console.error('Gagal memuat data:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          teams: state.teams,
+          matches: state.matches,
+          knockout: state.knockout,
+          paidPlayers: state.paidPlayers,
+          activeTimer: state.activeTimer
+        }));
+      } catch (e) {
+        console.error('Gagal menyimpan data:', e);
+      }
+    }
+
+    // ==========================================
+    // 3. REAL-TIME WIB FORMATTERS & CLOCK
+    // ==========================================
+    function formatWIB(dateObj, includeSeconds = false) {
+      try {
+        const opts = {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        };
+        if (includeSeconds) opts.second = '2-digit';
+        return new Intl.DateTimeFormat('id-ID', opts).format(dateObj).replace(/\./g, ':') + ' WIB';
+      } catch (e) {
+        // Fallback UTC+7
+        const utc = dateObj.getTime() + (dateObj.getTimezoneOffset() * 60000);
+        const wib = new Date(utc + (7 * 3600000));
+        const h = String(wib.getHours()).padStart(2, '0');
+        const m = String(wib.getMinutes()).padStart(2, '0');
+        const s = String(wib.getSeconds()).padStart(2, '0');
+        return includeSeconds ? `${h}:${m}:${s} WIB` : `${h}:${m} WIB`;
+      }
+    }
+
+    function formatMMSS(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateWIBClock() {
+      const el = document.getElementById('wib-clock');
+      if (el) el.textContent = formatWIB(new Date(), true);
+    }
+
+    // ==========================================
+    // 4. WEB AUDIO REFEREE WHISTLE & VIBRATION
+    // ==========================================
+    function playWhistle() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        // Triple referee whistle + final chime
+        const pattern = [
+          { start: 0.0,  dur: 0.25, freq: 2650 },
+          { start: 0.35, dur: 0.25, freq: 2650 },
+          { start: 0.70, dur: 0.65, freq: 2800 },
+          { start: 1.45, dur: 0.40, freq: 1046 }
+        ];
+        pattern.forEach(p => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = p.freq > 2000 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(p.freq, ctx.currentTime + p.start);
+          gain.gain.setValueAtTime(0.01, ctx.currentTime + p.start);
+          gain.gain.linearRampToValueAtTime(0.35, ctx.currentTime + p.start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + p.start + p.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + p.start);
+          osc.stop(ctx.currentTime + p.start + p.dur);
+        });
+      } catch (e) {
+        console.error('Audio error:', e);
+      }
+
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([300, 150, 300, 150, 500]);
+        }
+      } catch (e) {}
+    }
+
+    function sendBrowserNotification(title, body) {
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body });
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 5. PER-MATCH REAL-TIME TIMER ENGINE
+    // ==========================================
+    function getActiveMatchInfo() {
+      if (!state.activeTimer) return null;
+      const { type, id } = state.activeTimer;
+      if (type === 'group') {
+        const m = state.matches.find(x => x.id === id);
+        if (!m) return null;
+        return {
+          type, id, obj: m,
+          label: `Grup ${m.group} • Match #${m.num}`,
+          homeName: getTeamLabel(m.home),
+          awayName: getTeamLabel(m.away),
+          homeScore: m.homeScore,
+          awayScore: m.awayScore
+        };
+      } else {
+        const k = state.knockout[id];
+        const matchups = getKnockoutMatchups();
+        if (!k || !matchups[id]) return null;
+        return {
+          type, id, obj: k,
+          label: k.title,
+          homeName: matchups[id].home,
+          awayName: matchups[id].away,
+          homeScore: k.homeScore,
+          awayScore: k.awayScore
+        };
+      }
+    }
+
+    function getRemainingMs() {
+      const t = state.activeTimer;
+      if (!t) return 0;
+      if (t.paused) return Math.max(0, t.remainingMsWhenPaused);
+      return Math.max(0, t.targetEndTimestamp - Date.now());
+    }
+
+    function requestStartMatch(type, id) {
+      // Request notification permission politely on user gesture
+      try {
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission();
+        }
+      } catch (e) {}
+
+      // Check if another match is already active
+      if (state.activeTimer && !(state.activeTimer.type === type && state.activeTimer.id === id)) {
+        pendingStartRequest = { type, id };
+        const info = getActiveMatchInfo();
+        const desc = document.getElementById('switch-match-desc');
+        if (desc && info) {
+          desc.textContent = `${info.homeName} vs ${info.awayName} (${info.label}) sedang berjalan. Ingin selesaikan match lama dan mulai match baru ini?`;
+        }
+        const modal = document.getElementById('switch-match-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        return;
+      }
+
+      startMatchNow(type, id);
+    }
+
+    function closeSwitchMatchModal() {
+      pendingStartRequest = null;
+      const modal = document.getElementById('switch-match-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmSwitchAndStart() {
+      if (!pendingStartRequest) return;
+      const { type, id } = pendingStartRequest;
+      finishActiveMatch(false); // Finish old match cleanly
+      closeSwitchMatchModal();
+      startMatchNow(type, id);
+    }
+
+    function startMatchNow(type, id) {
+      const now = Date.now();
+      const targetEnd = now + MATCH_DURATION_MS;
+      const startWIB = formatWIB(new Date(now), false);
+      const targetEndWIB = formatWIB(new Date(targetEnd), false);
+
+      // Record start time on match object
+      if (type === 'group') {
+        const m = state.matches.find(x => x.id === id);
+        if (m) {
+          m.finished = false;
+          m.actualStartWIB = startWIB;
+          m.actualEndWIB = null;
+        }
+      } else {
+        const k = state.knockout[id];
+        if (k) {
+          k.finished = false;
+          k.actualStartWIB = startWIB;
+          k.actualEndWIB = null;
+        }
+      }
+
+      state.activeTimer = {
+        type,
+        id,
+        startTimestamp: now,
+        targetEndTimestamp: targetEnd,
+        paused: false,
+        remainingMsWhenPaused: MATCH_DURATION_MS,
+        startWIB,
+        targetEndWIB,
+        alerted: false
+      };
+
+      saveState();
+      render();
+      showToast(`▶ Match dimulai (${startWIB})`);
+    }
+
+    function togglePauseActiveMatch() {
+      const t = state.activeTimer;
+      if (!t) return;
+      if (t.paused) {
+        // Resume
+        const now = Date.now();
+        t.targetEndTimestamp = now + t.remainingMsWhenPaused;
+        t.targetEndWIB = formatWIB(new Date(t.targetEndTimestamp), false);
+        t.paused = false;
+        showToast('▶ Timer dilanjutkan');
+      } else {
+        // Pause
+        t.remainingMsWhenPaused = Math.max(0, t.targetEndTimestamp - Date.now());
+        t.paused = true;
+        showToast('⏸ Timer dijeda');
+      }
+      saveState();
+      renderActiveMatchBanner();
+    }
+
+    function addExtraMinuteToActive() {
+      const t = state.activeTimer;
+      if (!t) return;
+      if (t.paused) {
+        t.remainingMsWhenPaused += 60000;
+      } else {
+        const base = Math.max(Date.now(), t.targetEndTimestamp);
+        t.targetEndTimestamp = base + 60000;
+        t.targetEndWIB = formatWIB(new Date(t.targetEndTimestamp), false);
+      }
+      t.alerted = false;
+      saveState();
+      renderActiveMatchBanner();
+      showToast('+1 Menit waktu tambahan');
+    }
+
+    function finishActiveMatch(showMsg = true) {
+      if (!state.activeTimer) return;
+      const { type, id, startWIB } = state.activeTimer;
+      const endWIB = formatWIB(new Date(), false);
+
+      if (type === 'group') {
+        const m = state.matches.find(x => x.id === id);
+        if (m) {
+          m.finished = true;
+          if (!m.actualStartWIB) m.actualStartWIB = startWIB;
+          m.actualEndWIB = endWIB;
+        }
+      } else {
+        const k = state.knockout[id];
+        if (k) {
+          k.finished = true;
+          if (!k.actualStartWIB) k.actualStartWIB = startWIB;
+          k.actualEndWIB = endWIB;
+        }
+      }
+
+      state.activeTimer = null;
+      closeTimeUpModal();
+      saveState();
+      render();
+      if (showMsg) showToast(`✓ Match selesai (${endWIB})`);
+    }
+
+    function openCancelMatchModal(type, id) {
+      pendingCancelTarget = { type, id };
+      let homeName = '', awayName = '', label = '';
+
+      if (type === 'group') {
+        const m = state.matches.find(x => x.id === id);
+        if (!m) return;
+        homeName = getTeamLabel(m.home);
+        awayName = getTeamLabel(m.away);
+        label = `Grup ${m.group} #${m.num}`;
+      } else {
+        const k = state.knockout[id];
+        const matchups = getKnockoutMatchups();
+        if (!k || !matchups[id]) return;
+        homeName = matchups[id].home;
+        awayName = matchups[id].away;
+        label = k.title;
+      }
+
+      const desc = document.getElementById('cancel-match-desc');
+      if (desc) {
+        desc.innerHTML = `Timer, jam mulai aktual, dan skor untuk <strong class="text-white">${homeName} vs ${awayName}</strong> (${label}) akan di-reset kembali ke status <strong class="text-neutral-200">Belum Mulai (0 - 0)</strong>.`;
+      }
+
+      const modal = document.getElementById('cancel-match-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCancelMatchModal() {
+      pendingCancelTarget = null;
+      const modal = document.getElementById('cancel-match-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmCancelMatch() {
+      if (!pendingCancelTarget) return;
+      const { type, id } = pendingCancelTarget;
+
+      if (state.activeTimer && state.activeTimer.type === type && state.activeTimer.id === id) {
+        state.activeTimer = null;
+        closeTimeUpModal();
+      }
+
+      if (type === 'group') {
+        const m = state.matches.find(x => x.id === id);
+        if (m) {
+          m.homeScore = 0;
+          m.awayScore = 0;
+          m.finished = false;
+          m.actualStartWIB = null;
+          m.actualEndWIB = null;
+        }
+      } else {
+        const k = state.knockout[id];
+        if (k) {
+          k.homeScore = 0;
+          k.awayScore = 0;
+          k.finished = false;
+          k.penWinner = null;
+          k.actualStartWIB = null;
+          k.actualEndWIB = null;
+        }
+      }
+
+      closeCancelMatchModal();
+      saveState();
+      render();
+      showToast('Pertandingan dibatalkan & dikembalikan ke jadwal');
+    }
+
+    function cancelActiveMatchFromModal() {
+      if (!state.activeTimer) return;
+      const { type, id } = state.activeTimer;
+      closeTimeUpModal();
+      openCancelMatchModal(type, id);
+    }
+
+    // Master 250ms tick loop for accurate WIB clock & countdown
+    function masterTick() {
+      updateWIBClock();
+
+      if (state.activeTimer && !state.activeTimer.paused) {
+        const rem = getRemainingMs();
+        const countdownEl = document.getElementById('active-countdown');
+        const barEl = document.getElementById('active-progress-bar');
+
+        if (countdownEl) {
+          countdownEl.textContent = formatMMSS(rem);
+          if (rem <= 60000 && rem > 0) {
+            countdownEl.classList.add('text-amber-400');
+            countdownEl.classList.remove('text-[#00E676]', 'text-red-500');
+          } else if (rem === 0) {
+            countdownEl.classList.add('text-red-500');
+            countdownEl.classList.remove('text-[#00E676]', 'text-amber-400');
+          } else {
+            countdownEl.classList.add('text-[#00E676]');
+            countdownEl.classList.remove('text-amber-400', 'text-red-500');
+          }
+        }
+        if (barEl) {
+          const pct = Math.min(100, Math.max(0, (rem / MATCH_DURATION_MS) * 100));
+          barEl.style.width = `${pct}%`;
+        }
+
+        // Trigger 10-minute completion alert once
+        if (rem <= 0 && !state.activeTimer.alerted) {
+          state.activeTimer.alerted = true;
+          saveState();
+          triggerTimeUpAlert();
+        }
+      }
+    }
+
+    function triggerTimeUpAlert() {
+      playWhistle();
+      const info = getActiveMatchInfo();
+      if (!info) return;
+
+      const nowWIB = formatWIB(new Date(), false);
+      showToast(`⏱️ WAKTU HABIS! ${info.homeName} vs ${info.awayName}`);
+      sendBrowserNotification(
+        '⏱️ WAKTU HABIS! Pertandingan Selesai',
+        `${info.homeName} ${info.homeScore} - ${info.awayScore} ${info.awayName} (${state.activeTimer.startWIB} - ${nowWIB})`
+      );
+
+      renderTimeUpModal();
+      const modal = document.getElementById('timeup-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderTimeUpModal() {
+      const info = getActiveMatchInfo();
+      if (!info || !state.activeTimer) return;
+      const nowWIB = formatWIB(new Date(), false);
+      const meta = document.getElementById('timeup-meta');
+      const box = document.getElementById('timeup-score-box');
+
+      if (meta) {
+        meta.textContent = `${info.label} • ${state.activeTimer.startWIB.replace(' WIB', '')} – ${nowWIB}`;
+      }
+      if (box) {
+        box.innerHTML = `
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs font-black text-white">${info.homeName}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="adjustActiveScore('home', -1)" class="w-8 h-8 rounded-lg bg-[#121212] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <span class="w-6 text-center text-2xl font-black tabular-nums text-[#00E676]">${info.homeScore}</span>
+                <button onclick="adjustActiveScore('home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/20 border border-[#00E676]/50 text-[#00E676] font-bold">+</button>
+              </div>
+            </div>
+            <span class="text-xs font-black text-neutral-600">VS</span>
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs font-black text-white">${info.awayName}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="adjustActiveScore('away', -1)" class="w-8 h-8 rounded-lg bg-[#121212] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <span class="w-6 text-center text-2xl font-black tabular-nums text-[#00E676]">${info.awayScore}</span>
+                <button onclick="adjustActiveScore('away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/20 border border-[#00E676]/50 text-[#00E676] font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function closeTimeUpModal() {
+      const modal = document.getElementById('timeup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function finishActiveMatchFromModal() {
+      finishActiveMatch(true);
+    }
+
+    function addExtraTimeFromModal() {
+      closeTimeUpModal();
+      addExtraMinuteToActive();
+    }
+
+    function adjustActiveScore(side, delta) {
+      if (!state.activeTimer) return;
+      const { type, id } = state.activeTimer;
+      if (type === 'group') updateMatchScore(id, side, delta);
+      else updateKnockoutScore(id, side, delta);
+      renderTimeUpModal();
+    }
+
+    // ==========================================
+    // 6. HELPERS (TELEMETRY, STANDINGS, HTM)
+    // ==========================================
+    function getTeamById(id) {
+      return state.teams.find(t => t.id === id);
+    }
+
+    function getTeamLabel(id) {
+      const t = getTeamById(id);
+      return t ? t.name : '-';
+    }
+
+    function isGK(name) {
+      return name.toUpperCase().includes('(GK)');
+    }
+
+    function getPlayerFee(name) {
+      return isGK(name) ? 35000 : 40000;
+    }
+
+    function formatRupiah(num) {
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    function formatCompactRupiah(num) {
+      if (num >= 1000000) return 'Rp' + (num / 1000000).toFixed(2).replace('.', ',') + 'jt';
+      if (num >= 1000) return 'Rp' + Math.round(num / 1000) + 'k';
+      return 'Rp' + num;
+    }
+
+    function getHTMStats() {
+      let totalTarget = 0, totalCollected = 0, totalPlayers = 0, totalPaid = 0;
+      state.teams.forEach(team => {
+        team.players.forEach((p, idx) => {
+          const fee = getPlayerFee(p);
+          totalTarget += fee;
+          totalPlayers++;
+          if (state.paidPlayers[`${team.id}_${idx}`]) {
+            totalCollected += fee;
+            totalPaid++;
+          }
+        });
+      });
+      return { totalTarget, totalCollected, totalPlayers, totalPaid };
+    }
+
+    function renderTelemetryStrip() {
+      const strip = document.getElementById('telemetry-strip');
+      if (!strip) return;
+
+      const groupDone = state.matches.filter(m => m.finished).length;
+      const koDone = ['sf1', 'sf2', 'final'].filter(k => state.knockout[k].finished).length;
+      const totalMatchesDone = groupDone + koDone;
+
+      let totalGoals = 0;
+      state.matches.forEach(m => { if (m.finished) totalGoals += (m.homeScore + m.awayScore); });
+      ['sf1', 'sf2', 'final'].forEach(k => {
+        if (state.knockout[k].finished) totalGoals += (state.knockout[k].homeScore + state.knockout[k].awayScore);
+      });
+
+      const htm = getHTMStats();
+
+      strip.innerHTML = `
+        <div class="text-center px-1">
+          <p class="text-[9px] font-bold uppercase tracking-wider text-neutral-500">Match Selesai</p>
+          <p class="text-sm font-black tabular-nums text-white mt-0.5">${totalMatchesDone}<span class="text-neutral-500 text-xs">/15</span></p>
+        </div>
+        <div class="text-center px-1">
+          <p class="text-[9px] font-bold uppercase tracking-wider text-neutral-500">Total Gol</p>
+          <p class="text-sm font-black tabular-nums text-[#00E676] mt-0.5">${totalGoals}</p>
+        </div>
+        <div class="text-center px-1">
+          <p class="text-[9px] font-bold uppercase tracking-wider text-neutral-500">HTM Masuk</p>
+          <p class="text-sm font-black tabular-nums text-white mt-0.5">${formatCompactRupiah(htm.totalCollected)}</p>
+        </div>
+      `;
+    }
+
+    function renderActiveMatchBanner() {
+      const banner = document.getElementById('active-match-banner');
+      if (!banner) return;
+
+      const info = getActiveMatchInfo();
+      if (!info || !state.activeTimer) {
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+        return;
+      }
+
+      const rem = getRemainingMs();
+      const pct = Math.min(100, Math.max(0, (rem / MATCH_DURATION_MS) * 100));
+      const t = state.activeTimer;
+
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full ${t.paused ? 'bg-amber-400' : 'bg-[#00E676] live-dot'}"></span>
+              <span class="text-[10px] font-black uppercase tracking-wider text-[#00E676]">${info.label}</span>
+            </div>
+            <span class="text-[10px] font-bold text-neutral-400 tabular-nums">Mulai ${t.startWIB} • Target ${t.targetEndWIB}</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <!-- Score Quick Control -->
+            <div class="flex items-center gap-1.5 min-w-0">
+              <button onclick="adjustActiveScore('home', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${info.homeName}</button>
+              <span class="text-lg font-black tabular-nums text-white px-1">${info.homeScore}-${info.awayScore}</span>
+              <button onclick="adjustActiveScore('away', 1)" class="px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] active:scale-95 text-[11px] font-extrabold text-white truncate max-w-[78px]">${info.awayName}</button>
+            </div>
+
+            <!-- Big Countdown -->
+            <div id="active-countdown" class="text-2xl font-black tabular-nums tracking-tight ${rem === 0 ? 'text-red-500' : t.paused ? 'text-amber-400' : 'text-[#00E676]'}">${formatMMSS(rem)}</div>
+          </div>
+
+          <div class="w-full h-1 bg-[#222222] rounded-full overflow-hidden">
+            <div id="active-progress-bar" class="h-full bg-[#00E676] transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="togglePauseActiveMatch()" class="flex-1 py-1.5 rounded-lg ${t.paused ? 'bg-[#00E676] text-black' : 'bg-amber-400/20 border border-amber-400/40 text-amber-300'} font-extrabold text-[11px] active:scale-95 transition">
+              ${t.paused ? '▶ Lanjut' : '⏸ Pause'}
+            </button>
+            <button onclick="addExtraMinuteToActive()" class="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#222222] text-[#00E676] font-extrabold text-[11px] active:scale-95 transition">
+              +1m
+            </button>
+            <button onclick="openCancelMatchModal('${t.type}', '${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-400 font-extrabold text-[11px] active:scale-95 transition">
+              ✕ Batal
+            </button>
+            <button onclick="finishActiveMatch(true)" class="flex-1 py-1.5 rounded-lg bg-[#00E676] text-black font-black text-[11px] active:scale-95 transition">
+              ✓ Selesai
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function calculateStandings(group) {
+      const teams = state.teams.filter(t => t.group === group).map(t => ({
+        id: t.id, name: t.name, subtitle: t.subtitle,
+        played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, gd: 0, points: 0
+      }));
+      const map = {};
+      teams.forEach(t => map[t.id] = t);
+
+      state.matches.filter(m => m.group === group && m.finished).forEach(m => {
+        const home = map[m.home], away = map[m.away];
+        if (!home || !away) return;
+        home.played++; away.played++;
+        home.gf += m.homeScore; home.ga += m.awayScore;
+        away.gf += m.awayScore; away.ga += m.homeScore;
+        if (m.homeScore > m.awayScore) { home.won++; home.points += 3; away.lost++; }
+        else if (m.homeScore < m.awayScore) { away.won++; away.points += 3; home.lost++; }
+        else { home.drawn++; away.drawn++; home.points += 1; away.points += 1; }
+      });
+
+      teams.forEach(t => { t.gd = t.gf - t.ga; });
+      teams.sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.gd !== a.gd) return b.gd - a.gd;
+        if (b.gf !== a.gf) return b.gf - a.gf;
+        return a.name.localeCompare(b.name);
+      });
+      return teams;
+    }
+
+    function getKnockoutMatchups() {
+      const standA = calculateStandings('A');
+      const standB = calculateStandings('B');
+      const hasA = state.matches.some(m => m.group === 'A' && m.finished);
+      const hasB = state.matches.some(m => m.group === 'B' && m.finished);
+
+      const sf1Home = hasA ? standA[0].name : 'Juara Grup A';
+      const sf1Away = hasB ? standB[1].name : 'Runner-up Grup B';
+      const sf2Home = hasB ? standB[0].name : 'Juara Grup B';
+      const sf2Away = hasA ? standA[1].name : 'Runner-up Grup A';
+
+      function getWinner(key, h, a) {
+        const k = state.knockout[key];
+        if (!k.finished) return null;
+        if (k.homeScore > k.awayScore) return h;
+        if (k.awayScore > k.homeScore) return a;
+        if (k.penWinner === 'home') return h;
+        if (k.penWinner === 'away') return a;
+        return null;
+      }
+
+      const sf1Winner = getWinner('sf1', sf1Home, sf1Away);
+      const sf2Winner = getWinner('sf2', sf2Home, sf2Away);
+      const finalHome = sf1Winner || 'Pemenang SF 1';
+      const finalAway = sf2Winner || 'Pemenang SF 2';
+      const champion = getWinner('final', finalHome, finalAway);
+
+      return {
+        sf1: { home: sf1Home, away: sf1Away, winner: sf1Winner },
+        sf2: { home: sf2Home, away: sf2Away, winner: sf2Winner },
+        final: { home: finalHome, away: finalAway, winner: champion }
+      };
+    }
+
+    // ==========================================
+    // 7. SCORE & TEAM ACTIONS
+    // ==========================================
+    function updateMatchScore(matchId, side, delta) {
+      const m = state.matches.find(x => x.id === matchId);
+      if (!m) return;
+      if (side === 'home') m.homeScore = Math.max(0, m.homeScore + delta);
+      else m.awayScore = Math.max(0, m.awayScore + delta);
+      saveState();
+      render();
+    }
+
+    function setMatchFilter(f) {
+      state.matchFilter = f;
+      render();
+    }
+
+    function updateKnockoutScore(key, side, delta) {
+      const k = state.knockout[key];
+      if (!k) return;
+      if (side === 'home') k.homeScore = Math.max(0, k.homeScore + delta);
+      else k.awayScore = Math.max(0, k.awayScore + delta);
+      if (k.homeScore !== k.awayScore) k.penWinner = null;
+      saveState();
+      render();
+    }
+
+    function setKnockoutPenWinner(key, side) {
+      const k = state.knockout[key];
+      if (!k) return;
+      k.penWinner = side;
+      saveState();
+      render();
+    }
+
+    function togglePlayerPaid(teamId, idx) {
+      const key = `${teamId}_${idx}`;
+      state.paidPlayers[key] = !state.paidPlayers[key];
+      saveState();
+      render();
+    }
+
+    function toggleTeamExpand(teamId) {
+      state.expandedTeams[teamId] = !state.expandedTeams[teamId];
+      render();
+    }
+
+    function addPlayerToTeam(teamId) {
+      const input = document.getElementById(`add-player-${teamId}`);
+      const gkCheck = document.getElementById(`add-gk-${teamId}`);
+      if (!input) return;
+      let name = input.value.trim();
+      if (!name) {
+        showToast('Masukkan nama pemain dulu');
+        return;
+      }
+      if (gkCheck && gkCheck.checked && !isGK(name)) {
+        name += ' (GK)';
+      }
+      const team = getTeamById(teamId);
+      if (!team) return;
+      team.players.push(name);
+      saveState();
+      render();
+      showToast(`${name} ditambahkan ke ${team.name}`);
+    }
+
+    function copyText(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || 'Tersalin ke Clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin');
+      }
+    }
+
+    function copyStandingsToWA() {
+      const standA = calculateStandings('A');
+      const standB = calculateStandings('B');
+      let text = `🏆 *UPDATE KLASEMEN ACHILLES CUP*\n📅 Senin, 14 Des 2026 | 19.00–23.00 WIB\n\n*GRUP A*\n`;
+      standA.forEach((t, i) => {
+        text += `${i < 2 ? '✅' : '▫️'} ${i + 1}. ${t.name} | M:${t.played} | SG:${t.gd >= 0 ? '+' + t.gd : t.gd} | *${t.points} Poin*\n`;
+      });
+      text += `\n*GRUP B*\n`;
+      standB.forEach((t, i) => {
+        text += `${i < 2 ? '✅' : '▫️'} ${i + 1}. ${t.name} | M:${t.played} | SG:${t.gd >= 0 ? '+' + t.gd : t.gd} | *${t.points} Poin*\n`;
+      });
+      const done = state.matches.filter(m => m.finished);
+      if (done.length > 0) {
+        text += `\n⚽ *HASIL MATCH*\n`;
+        done.forEach(m => {
+          const timeInfo = m.actualStartWIB ? ` (${m.actualStartWIB.replace(' WIB','')}-${(m.actualEndWIB||'').replace(' WIB','')})` : '';
+          text += `• [Grup ${m.group}] ${getTeamLabel(m.home)} ${m.homeScore} - ${m.awayScore} ${getTeamLabel(m.away)}${timeInfo}\n`;
+        });
+      }
+      copyText(text, 'Klasemen tersalin untuk WA!');
+    }
+
+    function copyHTMToWA() {
+      const htm = getHTMStats();
+      let details = '';
+      state.teams.forEach(team => {
+        const sub = team.subtitle ? ` (${team.subtitle})` : '';
+        details += `\n*${team.name}${sub}*\n`;
+        team.players.forEach((p, idx) => {
+          const paid = !!state.paidPlayers[`${team.id}_${idx}`];
+          details += `${idx + 1}. ${p} ${paid ? '✅' : '⬜'}\n`;
+        });
+      });
+      let text = `💰 *REKAP HTM ACHILLES CUP*\n`;
+      text += `Terkumpul: *${formatRupiah(htm.totalCollected)}* / ${formatRupiah(htm.totalTarget)}\n`;
+      text += `Lunas: *${htm.totalPaid}/${htm.totalPlayers}* pemain\n`;
+      text += `DANA: *Sandro Sihombing* (Pemain 40k | GK 35k)\n`;
+      text += details;
+      copyText(text, 'Rekap HTM tersalin untuk WA!');
+    }
+
+    // ==========================================
+    // 7B. LIVE DRAWING (ACAK GRUP & JADWAL)
+    // ==========================================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function hasLiveOrScoredMatches() {
+      if (state.activeTimer) return true;
+      const anyGroup = state.matches.some(m => m.finished || m.homeScore > 0 || m.awayScore > 0 || m.actualStartWIB);
+      const anyKO = ['sf1', 'sf2', 'final'].some(k => {
+        const ko = state.knockout[k];
+        return ko.finished || ko.homeScore > 0 || ko.awayScore > 0 || ko.actualStartWIB;
+      });
+      return anyGroup || anyKO;
+    }
+
+    function openDrawModal() {
+      renderDrawModalGroups(false, false);
+      const statusEl = document.getElementById('draw-status-text');
+      if (statusEl) {
+        statusEl.textContent = 'Pilih mode undian di bawah ini. Jadwal otomatis berselang-seling Grup A & B.';
+        statusEl.className = 'text-[11px] text-center text-neutral-400 font-semibold';
+      }
+      const m = document.getElementById('draw-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDrawModal() {
+      if (isDrawing) return;
+      const m = document.getElementById('draw-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderDrawModalGroups(isRolling = false, locked = false, customA = null, customB = null) {
+      const box = document.getElementById('draw-preview-box');
+      if (!box) return;
+
+      const groupA = customA || state.teams.filter(t => t.group === 'A');
+      const groupB = customB || state.teams.filter(t => t.group === 'B');
+      const borderClass = locked
+        ? 'border-[#00E676] bg-[#00E676]/10 shadow-[0_0_16px_rgba(0,230,118,0.2)]'
+        : isRolling
+          ? 'border-amber-400/60 bg-[#1A1A1A]'
+          : 'border-[#222222] bg-[#1A1A1A]';
+
+      const renderCol = (title, teams) => `
+        <div class="rounded-xl border p-3 space-y-2 transition-all duration-200 ${borderClass}">
+          <div class="flex items-center justify-between border-b border-[#222222] pb-1.5">
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#00E676]">${title}</span>
+            <span class="text-[9px] font-bold text-neutral-500">4 Tim</span>
+          </div>
+          <div class="space-y-1.5">
+            ${teams.map((t, i) => `
+              <div class="flex items-center gap-2 text-xs font-bold ${isRolling ? 'text-amber-300' : 'text-white'}">
+                <span class="w-4 h-4 rounded bg-[#121212] border border-[#222222] text-[9px] font-black text-neutral-400 flex items-center justify-center shrink-0">${i + 1}</span>
+                <span class="truncate">${t.name}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      box.innerHTML = renderCol('Grup A', groupA) + renderCol('Grup B', groupB);
+    }
+
+    function requestDrawAction(action) {
+      if (isDrawing) return;
+      if (hasLiveOrScoredMatches()) {
+        pendingDrawAction = action;
+        const m = document.getElementById('draw-confirm-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      } else {
+        executeDrawWithAnimation(action);
+      }
+    }
+
+    function closeDrawConfirmModal() {
+      pendingDrawAction = null;
+      const m = document.getElementById('draw-confirm-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmDrawAction() {
+      const action = pendingDrawAction;
+      closeDrawConfirmModal();
+      if (action) executeDrawWithAnimation(action);
+    }
+
+    function buildAlternatingSchedule(groupAIds, groupBIds) {
+      // Standard 4-team round-robin (3 rounds x 2 matches per group)
+      const makeRounds = (ids) => {
+        const [t0, t1, t2, t3] = ids;
+        const rounds = [
+          [[t0, t1], [t2, t3]],
+          [[t0, t2], [t1, t3]],
+          [[t0, t3], [t1, t2]]
+        ];
+        return shuffleArray(rounds).map(r =>
+          shuffleArray(r).map(pair => (Math.random() < 0.5 ? pair : [pair[1], pair[0]]))
+        );
+      };
+
+      const roundsA = makeRounds(groupAIds);
+      const roundsB = makeRounds(groupBIds);
+      const newMatches = [];
+      let matchIdx = 0;
+
+      // Interleave Grup A and Grup B so no team ever plays back-to-back
+      for (let r = 0; r < 3; r++) {
+        for (let m = 0; m < 2; m++) {
+          const baseA = DEFAULT_MATCHES[matchIdx];
+          newMatches.push({
+            id: baseA.id,
+            num: baseA.num,
+            estTime: baseA.estTime,
+            group: 'A',
+            home: roundsA[r][m][0],
+            away: roundsA[r][m][1],
+            homeScore: 0,
+            awayScore: 0,
+            finished: false,
+            actualStartWIB: null,
+            actualEndWIB: null
+          });
+          matchIdx++;
+
+          const baseB = DEFAULT_MATCHES[matchIdx];
+          newMatches.push({
+            id: baseB.id,
+            num: baseB.num,
+            estTime: baseB.estTime,
+            group: 'B',
+            home: roundsB[r][m][0],
+            away: roundsB[r][m][1],
+            homeScore: 0,
+            awayScore: 0,
+            finished: false,
+            actualStartWIB: null,
+            actualEndWIB: null
+          });
+          matchIdx++;
+        }
+      }
+      return newMatches;
+    }
+
+    function executeDrawWithAnimation(action) {
+      isDrawing = true;
+      const statusEl = document.getElementById('draw-status-text');
+      if (statusEl) {
+        statusEl.textContent = action === 'default' ? 'Mengembalikan ke pengaturan default...' : '🎲 Mengacak undian secara live...';
+        statusEl.className = 'text-[11px] text-center text-amber-400 font-extrabold';
+      }
+
+      if (action === 'default') {
+        // Restore default groups (A-D in A, E-H in B) while preserving rosters & HTM
+        state.teams.forEach(t => {
+          t.group = ['A', 'B', 'C', 'D'].includes(t.id) ? 'A' : 'B';
+        });
+        state.matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES));
+        state.knockout = JSON.parse(JSON.stringify(DEFAULT_KNOCKOUT));
+        state.activeTimer = null;
+        closeTimeUpModal();
+        saveState();
+        isDrawing = false;
+        renderDrawModalGroups(false, true);
+        if (statusEl) {
+          statusEl.textContent = '✓ Grup & Jadwal dikembalikan ke Default (A–D / E–H).';
+          statusEl.className = 'text-[11px] text-center text-[#00E676] font-extrabold';
+        }
+        render();
+        showToast('↺ Grup & Jadwal dikembalikan ke Default');
+        return;
+      }
+
+      // 900ms live rolling roulette animation
+      const ticks = 10;
+      let count = 0;
+      const interval = setInterval(() => {
+        count++;
+        if (action === 'full') {
+          const temp = shuffleArray(state.teams);
+          renderDrawModalGroups(true, false, temp.slice(0, 4), temp.slice(4, 8));
+        } else {
+          const curA = shuffleArray(state.teams.filter(t => t.group === 'A'));
+          const curB = shuffleArray(state.teams.filter(t => t.group === 'B'));
+          renderDrawModalGroups(true, false, curA, curB);
+        }
+
+        if (count >= ticks) {
+          clearInterval(interval);
+
+          let groupAIds, groupBIds;
+          if (action === 'full') {
+            const shuffled = shuffleArray(state.teams);
+            const gA = shuffled.slice(0, 4);
+            const gB = shuffled.slice(4, 8);
+            gA.forEach(t => { t.group = 'A'; });
+            gB.forEach(t => { t.group = 'B'; });
+            groupAIds = gA.map(t => t.id);
+            groupBIds = gB.map(t => t.id);
+          } else {
+            groupAIds = shuffleArray(state.teams.filter(t => t.group === 'A').map(t => t.id));
+            groupBIds = shuffleArray(state.teams.filter(t => t.group === 'B').map(t => t.id));
+          }
+
+          state.matches = buildAlternatingSchedule(groupAIds, groupBIds);
+          state.knockout = JSON.parse(JSON.stringify(DEFAULT_KNOCKOUT));
+          state.activeTimer = null;
+          closeTimeUpModal();
+          saveState();
+
+          isDrawing = false;
+          renderDrawModalGroups(false, true);
+          if (statusEl) {
+            statusEl.textContent = action === 'full'
+              ? '✅ Undian Grup A & B + 12 Jadwal baru terkunci!'
+              : '✅ Jadwal baru (Siapa Jumpa Siapa) terkunci!';
+            statusEl.className = 'text-[11px] text-center text-[#00E676] font-extrabold';
+          }
+          render();
+          showToast(action === 'full' ? '🎲 Grup & Jadwal berhasil diacak!' : '🔀 Jadwal pertandingan berhasil diacak!');
+        }
+      }, 90);
+    }
+
+    function copyDrawToWA() {
+      const gA = state.teams.filter(t => t.group === 'A').map(t => t.name).join(' | ');
+      const gB = state.teams.filter(t => t.group === 'B').map(t => t.name).join(' | ');
+      let text = `🎲 *HASIL UNDIAN & JADWAL ACHILLES CUP*\n`;
+      text += `📅 Senin, 14 Desember 2026 | ⏰ 19.00 – 23.00 WIB\n`;
+      text += `📍 Achilles Minisoccer, Jln. Sunggal\n\n`;
+      text += `*PEMBAGIAN GRUP*\n`;
+      text += `• *Grup A:* ${gA}\n`;
+      text += `• *Grup B:* ${gB}\n\n`;
+      text += `*JADWAL FASE GRUP (1 x 10 Menit)*\n`;
+      state.matches.forEach(m => {
+        text += `${m.num}. ${m.estTime} | [Grup ${m.group}] ${getTeamLabel(m.home)} vs ${getTeamLabel(m.away)}\n`;
+      });
+      text += `\n*FASE GUGUR*\n`;
+      text += `• 22.00 - 22.10 | SEMIFINAL 1 (Juara A vs Runner-up B)\n`;
+      text += `• 22.15 - 22.25 | SEMIFINAL 2 (Juara B vs Runner-up A)\n`;
+      text += `• 22.30 - 22.40 | GRAND FINAL 🏆\n`;
+      text += `• 22.40 - 23.00 | Trophy Ceremony & Foto Bersama 📸`;
+      copyText(text, 'Hasil Undian & Jadwal tersalin untuk WA!');
+    }
+
+    function openInfoModal() {
+      const m = document.getElementById('info-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeInfoModal() {
+      const m = document.getElementById('info-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function openResetConfirm() {
+      closeInfoModal();
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeResetConfirm() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function confirmResetData() {
+      state.teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
+      state.matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES));
+      state.knockout = JSON.parse(JSON.stringify(DEFAULT_KNOCKOUT));
+      state.paidPlayers = {};
+      state.activeTimer = null;
+      saveState();
+      closeResetConfirm();
+      closeTimeUpModal();
+      render();
+      showToast('Semua data berhasil di-reset!');
+    }
+
+    // ==========================================
+    // 9. TAB RENDERERS
+    // ==========================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function updateNavStyles() {
+      ['jadwal', 'klasemen', 'bagan', 'tim'].forEach(t => {
+        const el = document.getElementById(`nav-${t}`);
+        if (!el) return;
+        const ind = el.querySelector('.nav-indicator');
+        if (state.activeTab === t) {
+          el.classList.add('text-[#00E676]');
+          el.classList.remove('text-neutral-500');
+          if (ind) ind.classList.remove('opacity-0');
+        } else {
+          el.classList.remove('text-[#00E676]');
+          el.classList.add('text-neutral-500');
+          if (ind) ind.classList.add('opacity-0');
+        }
+      });
+    }
+
+    function renderGroupMatchCard(m) {
+      const isLive = state.activeTimer && state.activeTimer.type === 'group' && state.activeTimer.id === m.id;
+      const badgeClass = m.group === 'A'
+        ? 'bg-[#00E676]/15 text-[#00E676] border-[#00E676]/30'
+        : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+      let timeDisplay = `<span class="text-[11px] font-semibold text-neutral-500 tabular-nums">Est. ${m.estTime}</span>`;
+      if (isLive) {
+        timeDisplay = `<span class="text-[11px] font-extrabold text-[#00E676] tabular-nums">Mulai ${state.activeTimer.startWIB}</span>`;
+      } else if (m.finished && m.actualStartWIB) {
+        timeDisplay = `<span class="text-[11px] font-bold text-[#00E676] tabular-nums">${m.actualStartWIB.replace(' WIB','')} - ${m.actualEndWIB || ''}</span>`;
+      }
+
+      return `
+        <div class="bg-[#121212] border ${isLive ? 'border-[#00E676] shadow-[0_0_20px_rgba(0,230,118,0.18)]' : m.finished ? 'border-[#00E676]/40' : 'border-[#222222]'} rounded-2xl p-4 space-y-3.5 transition">
+          <!-- Card Header -->
+          <div class="flex items-center justify-between border-b border-[#222222] pb-2.5 gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md border ${badgeClass}">Grup ${m.group} #${m.num}</span>
+              ${timeDisplay}
+            </div>
+            ${isLive ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676] text-black text-[10px] font-black uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-black live-dot"></span> LIVE
+                </span>
+                <button onclick="openCancelMatchModal('group', '${m.id}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
+                  ✕ Batal
+                </button>
+              </div>
+            ` : m.finished ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">✓ SELESAI</span>
+                <button onclick="openCancelMatchModal('group', '${m.id}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
+                  ✕ Batal
+                </button>
+              </div>
+            ` : `
+              <button onclick="requestStartMatch('group', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition">
+                ▶ Mulai Match
+              </button>
+            `}
+          </div>
+
+          <!-- Score Row -->
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-sm font-black text-white text-center">${getTeamLabel(m.home)}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="updateMatchScore('${m.id}', 'home', -1)" class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center">−</button>
+                <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.homeScore}</span>
+                <button onclick="updateMatchScore('${m.id}', 'home', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <div class="text-[11px] font-black text-neutral-600 px-1">VS</div>
+
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-sm font-black text-white text-center">${getTeamLabel(m.away)}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="updateMatchScore('${m.id}', 'away', -1)" class="w-9 h-9 rounded-xl bg-[#1A1A1A] border border-[#222222] active:scale-90 text-neutral-200 font-bold text-lg flex items-center justify-center">−</button>
+                <span class="w-7 text-center text-2xl font-black tabular-nums ${m.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${m.awayScore}</span>
+                <button onclick="updateMatchScore('${m.id}', 'away', 1)" class="w-9 h-9 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 active:scale-90 text-[#00E676] font-bold text-lg flex items-center justify-center">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderJadwalTab() {
+      const filters = [
+        { id: 'ALL', label: 'Semua' },
+        { id: 'A', label: 'Grup A' },
+        { id: 'B', label: 'Grup B' },
+        { id: 'KO', label: 'Knockout' }
+      ];
+
+      let html = `
+        <!-- Live Drawing & Copy Schedule Action Bar -->
+        <div class="grid grid-cols-[1fr_auto] gap-2">
+          <button onclick="openDrawModal()" class="py-2.5 px-3 rounded-xl bg-[#00E676]/15 border border-[#00E676]/50 hover:bg-[#00E676]/25 active:scale-[0.98] text-[#00E676] font-black text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition">
+            <span>🎲</span> Acak Grup & Jadwal
+          </button>
+          <button onclick="copyDrawToWA()" title="Salin Hasil Undian & Jadwal ke WA" class="py-2.5 px-3 rounded-xl bg-[#121212] border border-[#222222] hover:border-[#00E676]/40 active:scale-[0.98] text-neutral-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <span>📋</span> WA
+          </button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="grid grid-cols-4 gap-1.5">
+          ${filters.map(f => {
+            const active = state.matchFilter === f.id;
+            return `<button onclick="setMatchFilter('${f.id}')" class="py-2 rounded-xl text-[11px] font-extrabold tracking-wide transition ${active ? 'bg-[#00E676] text-black' : 'bg-[#121212] text-neutral-400 border border-[#222222] hover:text-white'}">${f.label}</button>`;
+          }).join('')}
+        </div>
+      `;
+
+      if (state.matchFilter === 'KO') {
+        const matchups = getKnockoutMatchups();
+        html += `
+          <div class="space-y-3">
+            ${renderKnockoutCard('sf1', matchups.sf1)}
+            ${renderKnockoutCard('sf2', matchups.sf2)}
+            ${renderKnockoutCard('final', matchups.final, true)}
+          </div>
+        `;
+        return html;
+      }
+
+      if (state.matchFilter === 'ALL') {
+        html += `
+          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-neutral-400 tabular-nums">19.00 - 19.15</span>
+            <span class="font-semibold text-neutral-200">Pembukaan, Briefing & Rompi</span>
+          </div>
+        `;
+      }
+
+      const filtered = state.matches.filter(m => state.matchFilter === 'ALL' ? true : m.group === state.matchFilter);
+      html += `<div class="space-y-3">`;
+      filtered.forEach(m => { html += renderGroupMatchCard(m); });
+      html += `</div>`;
+
+      if (state.matchFilter === 'ALL') {
+        const matchups = getKnockoutMatchups();
+        html += `
+          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-neutral-400 tabular-nums">21.48 - 22.00</span>
+            <span class="font-semibold text-[#00E676]">Rekap Klasemen & Istirahat</span>
+          </div>
+          <div class="space-y-3">
+            ${renderKnockoutCard('sf1', matchups.sf1)}
+            ${renderKnockoutCard('sf2', matchups.sf2)}
+            ${renderKnockoutCard('final', matchups.final, true)}
+          </div>
+          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-neutral-400 tabular-nums">22.40 - 23.00</span>
+            <span class="font-semibold text-[#00E676]">🏆 Trophy Ceremony & Foto Bersama</span>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    function renderStandingsTable(groupName, data) {
+      return `
+        <div class="bg-[#121212] border border-[#222222] rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 bg-[#1A1A1A] border-b border-[#222222] flex items-center justify-between">
+            <h2 class="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#00E676]"></span>
+              Klasemen Grup ${groupName}
+            </h2>
+            <span class="text-[10px] font-bold text-[#00E676] uppercase">Top 2 Lolos</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-[10px] font-bold text-neutral-500 uppercase border-b border-[#222222]">
+                  <th class="py-2.5 pl-3 pr-1 w-7">#</th>
+                  <th class="py-2.5 px-1">Tim</th>
+                  <th class="py-2.5 px-1 text-center">Main</th>
+                  <th class="py-2.5 px-1 text-center">M</th>
+                  <th class="py-2.5 px-1 text-center">S</th>
+                  <th class="py-2.5 px-1 text-center">K</th>
+                  <th class="py-2.5 px-1 text-center">SG</th>
+                  <th class="py-2.5 pl-1 pr-3 text-center text-white">Poin</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#222222]/70 text-xs">
+                ${data.map((t, idx) => {
+                  const isQual = idx < 2;
+                  return `
+                    <tr class="${isQual ? 'bg-[#00E676]/[0.06]' : ''}">
+                      <td class="py-3 pl-3 pr-1 font-extrabold tabular-nums ${isQual ? 'text-[#00E676]' : 'text-neutral-500'}">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-1 h-4 rounded-full ${isQual ? 'bg-[#00E676]' : 'bg-transparent'}"></span>
+                          ${idx + 1}
+                        </div>
+                      </td>
+                      <td class="py-3 px-1">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-bold text-white">${t.name}</span>
+                          ${isQual ? '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-[#00E676]/20 text-[#00E676] uppercase">LOLOS</span>' : ''}
+                        </div>
+                        ${t.subtitle ? `<span class="block text-[10px] text-neutral-500">${t.subtitle}</span>` : ''}
+                      </td>
+                      <td class="py-3 px-1 text-center text-neutral-300 tabular-nums">${t.played}</td>
+                      <td class="py-3 px-1 text-center text-neutral-300 tabular-nums">${t.won}</td>
+                      <td class="py-3 px-1 text-center text-neutral-500 tabular-nums">${t.drawn}</td>
+                      <td class="py-3 px-1 text-center text-neutral-500 tabular-nums">${t.lost}</td>
+                      <td class="py-3 px-1 text-center font-bold tabular-nums ${t.gd > 0 ? 'text-[#00E676]' : t.gd < 0 ? 'text-red-400' : 'text-neutral-500'}">${t.gd > 0 ? '+' + t.gd : t.gd}</td>
+                      <td class="py-3 pl-1 pr-3 text-center font-black text-sm tabular-nums ${isQual ? 'text-[#00E676]' : 'text-white'}">${t.points}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKlasemenTab() {
+      return `
+        <div class="space-y-4">
+          <button onclick="copyStandingsToWA()" class="w-full py-3 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-[0.98] text-black font-black text-xs tracking-wide uppercase flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Salin Klasemen ke WhatsApp
+          </button>
+
+          ${renderStandingsTable('A', calculateStandings('A'))}
+          ${renderStandingsTable('B', calculateStandings('B'))}
+
+          <p class="text-[11px] text-neutral-500 text-center px-2">
+            Hanya menghitung match berstatus SELESAI. Tie-breaker: Poin → Selisih Gol (SG) → Gol Masuk.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderKnockoutCard(key, matchup, isFinal = false) {
+      const k = state.knockout[key];
+      const isLive = state.activeTimer && state.activeTimer.type === 'knockout' && state.activeTimer.id === key;
+      const isTied = k.homeScore === k.awayScore;
+
+      let timeDisplay = `<span class="text-[11px] text-neutral-500 font-semibold tabular-nums ml-1.5">Est. ${k.estTime}</span>`;
+      if (isLive) {
+        timeDisplay = `<span class="text-[11px] text-[#00E676] font-extrabold tabular-nums ml-1.5">Mulai ${state.activeTimer.startWIB}</span>`;
+      } else if (k.finished && k.actualStartWIB) {
+        timeDisplay = `<span class="text-[11px] text-[#00E676] font-bold tabular-nums ml-1.5">${k.actualStartWIB.replace(' WIB','')} - ${k.actualEndWIB || ''}</span>`;
+      }
+
+      return `
+        <div class="bg-[#121212] border ${isLive ? 'border-[#00E676] shadow-[0_0_20px_rgba(0,230,118,0.2)]' : isFinal ? 'border-[#00E676]/60' : k.finished ? 'border-[#00E676]/40' : 'border-[#222222]'} rounded-2xl p-4 space-y-3.5 transition">
+          <div class="flex items-center justify-between border-b border-[#222222] pb-2.5 gap-2">
+            <div class="flex items-center flex-wrap">
+              <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${isFinal ? 'bg-[#00E676] text-black' : 'bg-[#00E676]/15 text-[#00E676]'}">${k.title}</span>
+              ${timeDisplay}
+            </div>
+            ${isLive ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676] text-black text-[10px] font-black uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-black live-dot"></span> LIVE
+                </span>
+                <button onclick="openCancelMatchModal('knockout', '${key}')" class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-400 text-[10px] font-extrabold active:scale-95 transition">
+                  ✕ Batal
+                </button>
+              </div>
+            ` : k.finished ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2 py-0.5 rounded-md bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-[10px] font-black uppercase">✓ SELESAI</span>
+                <button onclick="openCancelMatchModal('knockout', '${key}')" title="Batalkan / Reset Match" class="px-1.5 py-0.5 rounded-md bg-[#1A1A1A] border border-[#222222] text-neutral-400 hover:text-red-400 hover:border-red-500/40 text-[10px] font-bold transition">
+                  ✕ Batal
+                </button>
+              </div>
+            ` : `
+              <button onclick="requestStartMatch('knockout', '${key}')" class="px-3 py-1.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-95 text-black font-black text-[11px] tracking-wide transition shrink-0">
+                ▶ Mulai Match
+              </button>
+            `}
+          </div>
+
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs font-extrabold text-white text-center leading-tight">${matchup.home}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="updateKnockoutScore('${key}', 'home', -1)" class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.homeScore}</span>
+                <button onclick="updateKnockoutScore('${key}', 'home', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
+              </div>
+            </div>
+
+            <div class="text-[11px] font-black text-neutral-600">VS</div>
+
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs font-extrabold text-white text-center leading-tight">${matchup.away}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="updateKnockoutScore('${key}', 'away', -1)" class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#222222] text-neutral-200 font-bold">−</button>
+                <span class="w-6 text-center text-2xl font-black tabular-nums ${k.finished || isLive ? 'text-[#00E676]' : 'text-white'}">${k.awayScore}</span>
+                <button onclick="updateKnockoutScore('${key}', 'away', 1)" class="w-8 h-8 rounded-lg bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-bold">+</button>
+              </div>
+            </div>
+          </div>
+
+          ${isTied ? `
+            <div class="pt-2.5 border-t border-[#222222]">
+              <p class="text-[10px] text-[#00E676] font-bold uppercase tracking-wider text-center mb-2">Skor Seri — Pilih Pemenang Adu Penalti:</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setKnockoutPenWinner('${key}', 'home')" class="py-2 px-2 rounded-xl text-[11px] font-extrabold border transition ${k.penWinner === 'home' ? 'bg-[#00E676] text-black border-[#00E676]' : 'bg-[#1A1A1A] text-neutral-300 border-[#222222]'}">
+                  ⚽ ${matchup.home}
+                </button>
+                <button onclick="setKnockoutPenWinner('${key}', 'away')" class="py-2 px-2 rounded-xl text-[11px] font-extrabold border transition ${k.penWinner === 'away' ? 'bg-[#00E676] text-black border-[#00E676]' : 'bg-[#1A1A1A] text-neutral-300 border-[#222222]'}">
+                  ⚽ ${matchup.away}
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderBaganTab() {
+      const m = getKnockoutMatchups();
+      let banner = '';
+      if (m.final.winner) {
+        banner = `
+          <div class="bg-gradient-to-b from-[#00E676]/25 to-[#121212] border border-[#00E676] rounded-2xl p-5 text-center space-y-1.5 shadow-[0_0_28px_rgba(0,230,118,0.22)]">
+            <div class="text-5xl trophy-bounce inline-block">🏆</div>
+            <p class="text-[10px] font-black uppercase tracking-widest text-[#00E676]">Champion • Trophy Ceremony</p>
+            <h2 class="text-2xl font-black text-white uppercase">${m.final.winner}</h2>
+            <p class="text-xs text-neutral-400">Achilles Minisoccer Cup • 14 Des 2026</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4">
+          ${banner}
+          ${renderKnockoutCard('sf1', m.sf1)}
+          ${renderKnockoutCard('sf2', m.sf2)}
+          <div class="flex justify-center">
+            <div class="w-0.5 h-4 bg-[#222222]"></div>
+          </div>
+          ${renderKnockoutCard('final', m.final, true)}
+          <div class="bg-[#121212] border border-[#222222] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-neutral-400 tabular-nums">22.40 - 23.00</span>
+            <span class="font-semibold text-[#00E676]">🏆 Trophy Ceremony & Foto Bersama</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimTab() {
+      const htm = getHTMStats();
+      const pct = htm.totalTarget > 0 ? Math.round((htm.totalCollected / htm.totalTarget) * 100) : 0;
+
+      let html = `
+        <!-- Strava-Style Activity Goal Progress Card -->
+        <div class="bg-[#121212] border border-[#222222] rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400">Target HTM Terkumpul</p>
+              <p class="text-2xl font-black tabular-nums text-[#00E676] mt-0.5">${formatRupiah(htm.totalCollected)}</p>
+              <p class="text-[11px] text-neutral-400">dari <span class="text-white font-bold tabular-nums">${formatRupiah(htm.totalTarget)}</span></p>
+            </div>
+            <div class="text-right">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-[#00E676]/15 text-[#00E676] font-black text-xs tabular-nums">${htm.totalPaid}/${htm.totalPlayers} Lunas</span>
+              <p class="text-[10px] text-neutral-400 font-bold mt-1 tabular-nums">${pct}% Tercapai</p>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 bg-[#222222] rounded-full overflow-hidden">
+            <div class="h-full bg-[#00E676] rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#222222] text-[11px]">
+            <div class="bg-[#1A1A1A] rounded-xl p-2.5 border border-[#222222]">
+              <p class="text-neutral-400 text-[10px]">DANA Pembayaran</p>
+              <p class="font-extrabold text-white">Sandro Sihombing</p>
+            </div>
+            <div class="bg-[#1A1A1A] rounded-xl p-2.5 border border-[#222222]">
+              <p class="text-neutral-400 text-[10px]">Tarif HTM</p>
+              <p class="font-extrabold text-[#00E676]">40k • GK 35k</p>
+            </div>
+          </div>
+
+          <button onclick="copyHTMToWA()" class="w-full py-2.5 rounded-xl bg-[#00E676] hover:bg-[#00C853] active:scale-[0.98] text-black font-black text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Salin Rekap HTM ke WA
+          </button>
+        </div>
+
+        <!-- 8 Teams Accordion -->
+        <div class="space-y-2.5">
+      `;
+
+      state.teams.forEach(team => {
+        const isOpen = !!state.expandedTeams[team.id];
+        let paidCount = 0, teamCollected = 0, teamTarget = 0;
+        team.players.forEach((p, i) => {
+          const fee = getPlayerFee(p);
+          teamTarget += fee;
+          if (state.paidPlayers[`${team.id}_${i}`]) {
+            paidCount++;
+            teamCollected += fee;
+          }
+        });
+        const allPaid = team.players.length > 0 && paidCount === team.players.length;
+
+        html += `
+          <div class="bg-[#121212] border ${allPaid ? 'border-[#00E676]/50' : 'border-[#222222]'} rounded-2xl overflow-hidden">
+            <button onclick="toggleTeamExpand('${team.id}')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-[#1A1A1A] transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#00E676]/15 text-[#00E676] font-black text-xs flex items-center justify-center border border-[#00E676]/30">
+                  ${team.id}
+                </span>
+                <div>
+                  <p class="text-sm font-black text-white leading-tight">${team.name} ${team.subtitle ? `<span class="text-xs font-normal text-neutral-400">(${team.subtitle})</span>` : ''}</p>
+                  <p class="text-[11px] text-neutral-500 font-semibold">Grup ${team.group} • ${formatCompactRupiah(teamCollected)}/${formatCompactRupiah(teamTarget)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-black tabular-nums px-2 py-0.5 rounded-md ${allPaid ? 'bg-[#00E676] text-black' : 'bg-[#1A1A1A] text-neutral-300 border border-[#222222]'}">${paidCount}/${team.players.length}</span>
+                <svg class="w-4 h-4 text-neutral-500 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            ${isOpen ? `
+              <div class="px-3 pb-3 pt-1 border-t border-[#222222] space-y-2">
+                <div class="divide-y divide-[#222222]/60">
+                  ${team.players.map((p, idx) => {
+                    const paid = !!state.paidPlayers[`${team.id}_${idx}`];
+                    const gk = isGK(p);
+                    return `
+                      <label onclick="togglePlayerPaid('${team.id}', ${idx})" class="flex items-center justify-between py-2.5 px-1.5 rounded-lg cursor-pointer hover:bg-[#1A1A1A] transition">
+                        <div class="flex items-center gap-3">
+                          <div class="w-5 h-5 rounded-md border flex items-center justify-center transition ${paid ? 'bg-[#00E676] border-[#00E676] text-black' : 'border-neutral-600 bg-[#1A1A1A]'}">
+                            ${paid ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                          </div>
+                          <span class="text-xs font-semibold ${paid ? 'text-neutral-500 line-through' : 'text-white'}">${idx + 1}. ${p}</span>
+                        </div>
+                        <span class="text-[10px] font-extrabold tabular-nums px-2 py-0.5 rounded-md ${gk ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-[#1A1A1A] text-neutral-300 border border-[#222222]'}">${gk ? '35k' : '40k'}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Add Player Inline Form with GK Toggle -->
+                <div class="flex items-center gap-1.5 pt-2 border-t border-[#222222]">
+                  <input id="add-player-${team.id}" type="text" placeholder="Nama pemain baru..." class="flex-1 min-w-0 bg-[#1A1A1A] border border-[#222222] focus:border-[#00E676] rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 outline-none" />
+                  <label class="flex items-center gap-1 px-2 py-2 rounded-xl bg-[#1A1A1A] border border-[#222222] text-[10px] font-bold text-amber-400 cursor-pointer shrink-0">
+                    <input id="add-gk-${team.id}" type="checkbox" class="accent-[#00E676]" />
+                    GK
+                  </label>
+                  <button onclick="addPlayerToTeam('${team.id}')" class="px-3 py-2 rounded-xl bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] font-extrabold text-xs hover:bg-[#00E676] hover:text-black transition active:scale-95 shrink-0">
+                    +
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      return html;
+    }
+
+    // ==========================================
+    // 10. MAIN RENDER & INIT
+    // ==========================================
+    function render() {
+      renderTelemetryStrip();
+      renderActiveMatchBanner();
+      const container = document.getElementById('app-content');
+      if (state.activeTab === 'jadwal') {
+        container.innerHTML = renderJadwalTab();
+      } else if (state.activeTab === 'klasemen') {
+        container.innerHTML = renderKlasemenTab();
+      } else if (state.activeTab === 'bagan') {
+        container.innerHTML = renderBaganTab();
+      } else if (state.activeTab === 'tim') {
+        container.innerHTML = renderTimTab();
+      }
+      updateNavStyles();
+    }
+
+    window.onload = function () {
+      loadState();
+      updateWIBClock();
+      render();
+      setInterval(masterTick, 250);
+    };
+  </script>
+</body>
+</html>
