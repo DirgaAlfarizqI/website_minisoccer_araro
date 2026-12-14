@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Achilles Minisoccer Cup • Real-Time WIB Edition</title>
+  <title>ARARO CUP • Real-Time WIB Edition</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Supabase JS Client (Pinned v2) -->
@@ -179,7 +179,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm font-extrabold tracking-tight text-white uppercase truncate">Achilles Cup</h1>
+            <h1 class="text-sm font-extrabold tracking-tight text-white uppercase truncate">ARARO CUP</h1>
             <span
               class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E676]/12 border border-[#00E676]/35 text-[9px] font-extrabold text-[#00E676] tracking-wider uppercase shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-[#00E676] live-dot"></span>
@@ -2161,7 +2161,7 @@
     function copyStandingsToWA() {
       const standA = calculateStandings('A');
       const standB = calculateStandings('B');
-      let text = `*UPDATE KLASEMEN ACHILLES CUP*\nSenin, 14 Des 2026 | 19.00–23.00 WIB\n\n*GRUP A*\n`;
+      let text = `*UPDATE KLASEMEN ARARO CUP*\nSenin, 14 Des 2026 | 19.00–23.00 WIB\n\n*GRUP A*\n`;
       standA.forEach((t, i) => {
         text += `${i < 2 ? '[Lolos]' : '-'} ${i + 1}. ${t.name} | M:${t.played} | SG:${t.gd >= 0 ? '+' + t.gd : t.gd} | *${t.points} Poin*\n`;
       });
@@ -2191,7 +2191,7 @@
           details += `${idx + 1}. ${p} ${paid ? '[Lunas]' : '[Belum]'}\n`;
         });
       });
-      let text = `*REKAP HTM ACHILLES CUP*\n`;
+      let text = `*REKAP HTM ARARO CUP*\n`;
       text += `Terkumpul: *${formatRupiah(htm.totalCollected)}* / ${formatRupiah(htm.totalTarget)}\n`;
       text += `Lunas: *${htm.totalPaid}/${htm.totalPlayers}* pemain\n`;
       text += `DANA: *Sandro Sihombing* (Pemain 40k | GK 35k)\n`;
@@ -2439,7 +2439,7 @@
     function copyDrawToWA() {
       const gA = state.teams.filter(t => t.group === 'A').map(t => t.name).join(' | ');
       const gB = state.teams.filter(t => t.group === 'B').map(t => t.name).join(' | ');
-      let text = `*HASIL UNDIAN & JADWAL ACHILLES CUP*\n`;
+      let text = `*HASIL UNDIAN & JADWAL ARARO CUP*\n`;
       text += `Senin, 14 Desember 2026 | 19.00 – 23.00 WIB\n`;
       text += `Achilles Minisoccer, Jln. Sunggal\n\n`;
       text += `*PEMBAGIAN GRUP*\n`;
@@ -3004,7 +3004,7 @@
               ${m.final.runnerUp ? `<span class="px-2.5 py-1 rounded-lg bg-[#1A1A1A] border border-[#222222] text-[10px] font-bold text-slate-300">Juara 2: <strong class="text-white">${escapeHtml(m.final.runnerUp)}</strong></span>` : ''}
               ${m.third.winner ? `<span class="px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/30 text-[10px] font-bold text-amber-300">Juara 3: <strong class="text-white">${escapeHtml(m.third.winner)}</strong></span>` : ''}
             </div>
-            <p class="text-xs text-neutral-400">Achilles Minisoccer Cup • 21 Des 2026</p>
+            <p class="text-xs text-neutral-400">ARARO CUP • 21 Des 2026</p>
           </div>
         `;
       }
